@@ -21,6 +21,7 @@ def glance(items):
 
 
 def case(page, slug, title, dek, hero, hero_alt, items, body, description):
+    items = items + [("Classroom materials", f'<a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     page(f"cases/{slug}.html", f"{title} | Teaching the Historical Sciences", f"""
 <div class="case-head">
   <p class="crumb"><a href="{{r}}cases/index.html">Case studies</a></p>
@@ -48,6 +49,7 @@ def build(page):
     cascadia(page)
     mitochondria(page)
     dinosaurs(page)
+    scablands(page)
     classroom(page)
     many_ways(page)
 
@@ -488,6 +490,7 @@ def classroom(page):
 </div>
 <div class="prose">
   <p>Historical reasoning isn't a separate unit. It's a way of thinking students can practice whenever they ask how we know what happened in the past, whether in Earth science, life science, or space science. The routines below are short, repeatable, and work with almost any case. Each one makes a strategy from the <a href="{{r}}historical-sciences.html">reasoning toolkit</a> visible to students.</p>
+  <p><strong>Printable materials:</strong> every case has a set of evidence cards to cut out and hand out one at a time, and there are <a href="{{r}}templates.html">blank templates</a> for the competing hypotheses chart and the evidence convergence map.</p>
 
   <h2>Teaching routines</h2>
   <ol class="routines">
@@ -624,3 +627,100 @@ def many_ways(page):
   <p class="credit">Image credits: Crater Lake aerial view (banner), Mike Doukas, USGS. Copalis ghost forest, USGS. Crater Lake and Wizard Island, David E. Wieprecht, USGS. 2004 Indian Ocean tsunami travel time map, NOAA. All public domain.</p>
 </div>
 """, description="Oral histories, Indigenous knowledge, and epistemic justice in teaching the historical sciences.")
+
+
+# ===================================================================== Channeled Scablands
+
+def scablands(page):
+    alts = table(
+        ["Explanation", "What it claims", "What the evidence showed"],
+        [["Slow erosion by ordinary rivers", "Rivers and streams carved the channels gradually over very long times", "The channels, dry waterfalls, and gravel bars are far larger than any ordinary river could make, and many channels have no river at all"],
+         ["Glaciers", "Ice sheets scraped out the channels", "Many of the features are shaped by flowing water, and much of the scabland lies beyond where the ice sheets reached"],
+         ["One great flood (Bretz, 1923)", "A single catastrophic flood swept across the plateau", "Explained the landforms, but Bretz couldn't say where so much water came from"],
+         ["Many floods from glacial Lake Missoula", "An ice-dammed lake in Montana filled and burst again and again", "Giant ripples, the lake's old shorelines, and dozens of stacked flood layers separated by non-flood sediment"]])
+    body = f"""
+    <h2>The puzzle</h2>
+    <p>Eastern Washington is dry country, covered in rich, wind-blown soil over dark volcanic basalt. But cut into that landscape is something strange: a branching maze of deep canyons with no rivers in them, cliffs shaped like enormous waterfalls with no water flowing over them, long tracts where the soil has been stripped away down to bare rock, and huge mounds of gravel. Geologist J Harlen Bretz named this landscape the Channeled Scabland.</p>
+    <p>In the early 1900s, most geologists explained landscapes with slow, gradual processes acting over long stretches of time. The idea that the present is the key to the past, and that the processes we see today are enough to explain the rocks, had been a foundation of geology since the 1800s. So when Bretz looked at the scablands and saw the work of a flood bigger than anything in human experience, he was proposing something most of his colleagues considered unscientific.</p>
+    {figure("{USGS}thumbnails/image/gc19.jpg", "Scalloped basalt cliffs of Dry Falls above a small lake", "Dry Falls, Washington: the cliffs of an ancient waterfall, about 350 feet high and 3 miles wide. USGS Geology and Ecology of National Parks (public domain).")}
+
+    <h2>The traces</h2>
+    <ul>
+      <li><strong>Dry coulees.</strong> Deep canyons cut into basalt, such as the Grand Coulee, many with no river in them today.</li>
+      <li><strong>Dry Falls.</strong> A 350-foot-high, 3-mile-wide set of scalloped cliffs where water once poured over, with a lake at the base that marks the old plunge pool.</li>
+      <li><strong>Scoured basalt.</strong> Long, branching tracts where the soil has been stripped away, leaving bare, broken rock.</li>
+      <li><strong>Giant current ripples.</strong> In western Montana and in the scablands, ridges of gravel tens of feet high, spaced like the ripples in a sandy streambed.</li>
+      <li><strong>Stranded boulders.</strong> Boulders of rock that doesn't belong in the region, carried far from their source.</li>
+      <li><strong>Old shorelines.</strong> Horizontal lines etched into the hills around Missoula, Montana, marking the levels of a lake that no longer exists.</li>
+      <li><strong>Stacked flood layers.</strong> In valleys of southern Washington, about 40 layers of flood-laid sand and silt, stacked one on top of another.</li>
+    </ul>
+
+    <h2>Competing explanations</h2>
+    {alts}
+
+    <h2>How the evidence came together</h2>
+    <ol class="timeline">
+      <li><span class="when">1923: An outrageous hypothesis</span>After two summers of fieldwork, Bretz published his conclusion that a catastrophic flood had carved the coulees, dry waterfalls, and scoured basalt. He argued that no other explanation fit the evidence. But he had a serious problem: he couldn't say where the water came from.</li>
+      <li><span class="when">1927: A hostile reception</span>Bretz presented his evidence to geologists at a meeting in Washington, D.C. Many of the field's leaders rejected it, proposing other explanations instead. Bretz didn't back down.</li>
+      <li><span class="when">1925 to the 1940s: Finding the water</span>USGS geologist Joseph Pardee had suggested to Bretz in 1925 that a draining glacial lake could supply that much water. Pardee kept working, and in the early 1940s he reported giant current ripples of gravel, 30 to 50 feet high, in western Montana. They showed that water had once rushed out of glacial Lake Missoula, a lake held back by an ice dam, at enormous speed. At its largest, the lake held more than 500 cubic miles of water.</li>
+      <li><span class="when">1950s to 1979: Vindication</span>As more geologists saw the evidence for themselves, including giant ripples in the scablands, the consensus shifted to Bretz's side. In 1979, in his 90s, he received the Penrose Medal, the Geological Society of America's highest award.</li>
+      <li><span class="when">1980: Not one flood, but many</span>USGS geologist Richard Waitt argued that each of the roughly 40 stacked flood layers in southern Washington records a separate flood. Thin layers of wind-blown dust and volcanic ash between them show that time passed between floods. His explanation: the ice dam failed whenever the lake grew deep enough to float it, the lake drained, the ice advanced again, and the lake refilled within decades. Lake Missoula emptied dozens of times.</li>
+    </ol>
+
+    <div class="callout">
+      <h3>Catastrophe, explained</h3>
+      <p>Geologists resisted Bretz partly because his flood seemed to break a basic rule of geology: explain the past with processes we can see working today. Waitt's work resolved the tension in a surprising way. Glacial outburst floods still happen today, in places like Iceland, where meltwater builds up under or behind ice until the ice gives way. The Missoula floods were the same kind of event, only far bigger, repeated again and again. The catastrophe turned out to follow ordinary physical rules after all.</p>
+      <p>This makes the Scablands a great case for asking students: when should scientists stick with a well-established principle, and when should strong evidence make them question it?</p>
+    </div>
+
+    <h2>Reasoning at work</h2>
+    <ul>
+      <li><strong>Abduction:</strong> Bretz asked what single explanation could account for all the strange landforms at once.</li>
+      <li><strong>Multiple working hypotheses:</strong> Slow river erosion, glaciers, one great flood, and many floods were all weighed against the evidence.</li>
+      <li><strong>Retrodiction:</strong> If enormous floods poured out of Lake Missoula, they should have left traces where the water drained, such as giant ripples. Pardee found them.</li>
+      <li><strong>Analogical reasoning:</strong> Ordinary ripples in streams helped geologists recognize the giant ripples. Modern glacial outburst floods in Iceland helped explain how an ice-dammed lake could empty again and again.</li>
+      <li><strong>Checking assumptions:</strong> The assumption that the past must have worked slowly made it hard for geologists to see what the scablands were telling them.</li>
+    </ul>
+
+    <h2>What's still debated</h2>
+    <ul>
+      <li><strong>How many floods, and how big?</strong> Most geologists now accept that there were dozens of floods, but how many there were and how large each one was are still being worked out.</li>
+      <li><strong>Earlier ice ages.</strong> The scablands also hold traces of floods from earlier glacial periods, but their source, timing, and size are still poorly understood.</li>
+      <li><strong>Exact timing.</strong> Most estimates place the last series of floods roughly 18,000 to 15,000 years ago, and refining those dates is ongoing work.</li>
+    </ul>
+
+    <h2>In the classroom</h2>
+    <p><strong>Driving question:</strong> "What could carve canyons in a desert where no rivers flow?"</p>
+    <ol>
+      <li>Show the satellite image and the Dry Falls photo with no explanation. Ask what students notice and wonder.</li>
+      <li>Have students propose explanations and start a competing hypotheses chart.</li>
+      <li>Introduce the evidence cards one at a time and update the chart.</li>
+      <li>Stage the 1927 debate. Assign some students to argue for slow, gradual erosion using the best arguments of the time. What was the strongest objection to Bretz? (Where did the water come from?)</li>
+      <li>Reveal Pardee's giant ripples and glacial Lake Missoula.</li>
+      <li>Look at the stacked flood layers. One flood or many? What would each answer predict?</li>
+      <li>Discuss: Were Bretz's critics being bad scientists? What should it take to overturn a well-established idea?</li>
+    </ol>
+    <p><em>Extension:</em> In a stream table, compare what a slow trickle and a sudden release of water do to the same sediment. Treat it as analogical reasoning about the process, not as a recreation of the floods.</p>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Baker, V. R. (2022). J Harlen Bretz (1882&ndash;1981): Outrageous geological hypothesizer. <em>GSA Today, 32</em>(5).</li>
+      <li>Bretz, J H. (1923). The Channeled Scablands of the Columbia Plateau. <em>Journal of Geology, 31</em>(8), 617&ndash;649.</li>
+      <li>National Park Service. <em>Ice Age Floods National Geologic Trail.</em> nps.gov/iafl</li>
+      <li>Pardee, J. T. (1942). Unusual currents in glacial Lake Missoula, Montana. <em>Geological Society of America Bulletin, 53</em>(11), 1569&ndash;1600.</li>
+      <li>Soennichsen, J. (2008). <em>Bretz's flood: The remarkable story of a rebel geologist and the world's greatest flood.</em> Sasquatch Books.</li>
+      <li>Waitt, R. B. (1980). About forty last-glacial Lake Missoula j&ouml;kulhlaups through southern Washington. <em>Journal of Geology, 88</em>(6). https://doi.org/10.1086/628553</li>
+      <li>Waitt, R. B. (1985). Case for periodic, colossal j&ouml;kulhlaups from Pleistocene glacial Lake Missoula. <em>Geological Society of America Bulletin, 96</em>(10), 1271&ndash;1286.</li>
+    </ul>
+    <p class="credit">Image credits: Scars of Ice Age Floods (banner), NASA Earth Observatory/Lauren Dauphin. Dry Falls, USGS Geology and Ecology of National Parks. Both public domain.</p>
+"""
+    case(page, "scablands", "The Channeled Scablands",
+         "A landscape too strange for its time, a geologist who wouldn't back down, and a lake that emptied dozens of times.",
+         "https://science.nasa.gov/wp-content/uploads/2023/06/scars-of-ice-age-floods.jpg",
+         "Satellite image of eastern Washington showing dark, branching flood channels cut through farmland",
+         [("The question", "What carved the dry canyons, giant waterfalls, and bare rock of eastern Washington?"),
+          ("The answer", "Dozens of enormous floods from glacial Lake Missoula at the end of the last ice age"),
+          ("Main fields", "Geology, geomorphology, hydrology"),
+          ("Best for", "Middle or high school Earth science"),
+          ("NGSS", "MS-ESS2-2, HS-ESS2-5")],
+         body, "How geologists came to accept that giant Ice Age floods carved the Channeled Scablands, and how to teach the case.")

@@ -54,6 +54,7 @@ def page(path, title, body, section=None, description=""):
   <div class="inner">
     <p>Teaching the Historical Sciences was created by Ron Gray, a science teacher educator at Northern Arizona University and a former middle school science teacher. All materials are free for teachers to use and adapt.</p>
     <p>Questions or suggestions? Email <a href="mailto:ron.gray@nau.edu">ron.gray@nau.edu</a>.</p>
+    <p class="license">Text and classroom materials on this site are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Creative Commons Attribution-NonCommercial 4.0</a>: you may copy, adapt, and share them for noncommercial purposes with credit to Teaching the Historical Sciences. Images are credited on each page and keep their own licenses.</p>
   </div>
 </footer>
 </body>
@@ -81,6 +82,7 @@ STRATA = """
   <ol class="strata" aria-label="Case studies, from most recent to oldest">
     <li><div class="layer today" aria-hidden="true"><span class="rock"></span><span class="label"><span class="age">Today</span><span class="case">The traces we can still see</span></span></div></li>
     <li><a class="layer cascadia" href="{r}cases/cascadia.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">January 1700</span><span class="case">The Cascadia earthquake</span></span></a></li>
+    <li><a class="layer scablands" href="{r}cases/scablands.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">18,000 to 15,000 years ago</span><span class="case">The Channeled Scablands</span></span></a></li>
     <li><a class="layer crater" href="{r}cases/meteor-crater.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 50,000 years ago</span><span class="case">Meteor Crater</span></span></a></li>
     <li><a class="layer dinos" href="{r}cases/dinosaurs.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">66 million years ago</span><span class="case">The end of the dinosaurs</span></span></a></li>
     <li><a class="layer mito" href="{r}cases/mitochondria.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">1.5 to 2 billion years ago</span><span class="case">The origin of mitochondria</span></span></a></li>
@@ -251,6 +253,7 @@ page("cases/meteor-crater.html", "Meteor Crater | Teaching the Historical Scienc
       <dt>Main fields</dt><dd>Geology, mineralogy, planetary science</dd>
       <dt>Best for</dt><dd>Middle or high school Earth and space science</dd>
       <dt>NGSS</dt><dd>HS-ESS1-6, MS-ESS1-4, MS-ESS2-2</dd>
+      <dt>Classroom materials</dt><dd><a href="{{r}}cases/meteor-crater-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a></dd>
     </dl>
   </aside>
 </div>
@@ -259,5 +262,7 @@ page("cases/meteor-crater.html", "Meteor Crater | Teaching the Historical Scienc
 
 import pages  # noqa: E402  (the remaining pages live in pages.py)
 pages.build(page)
+import cards  # noqa: E402
+cards.build(page)
 
 print("Built.")

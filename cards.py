@@ -1,0 +1,115 @@
+"""Printable evidence cards for each case, plus blank classroom templates."""
+
+CARDS = {
+    "cascadia": ("The 1700 Cascadia earthquake", [
+        ("Buried soils", "Along the Washington and Oregon coasts, old forest and marsh soils lie under layers of tidal mud. The change from soil to mud is sharp, and some plants are buried still rooted in place. Many sites show several buried soils stacked on top of each other.", "What would make land suddenly drop below the reach of the tides?"),
+        ("Sand sheets", "Directly on top of the youngest buried soil, many sites have a thin layer of sand carried inland from the ocean. The sand often contains tiny marine organisms.", "What kinds of events can carry ocean sand far inland?"),
+        ("Ghost forests", "Dead western red cedars still stand in tidal marshes along rivers such as the Copalis in Washington. Their tree rings show they grew normally through 1699 and never started growing in 1700.", "What does this tell you about when the trees died?"),
+        ("Japanese written records", "Villagers and officials along Japan's Pacific coast recorded a tsunami on January 27 and 28, 1700, that flooded fields and destroyed houses. No one in Japan felt an earthquake.", "If no earthquake was felt in Japan, where could the wave have come from?"),
+        ("Indigenous oral histories", "Many Indigenous nations along the coast, from northern California to Vancouver Island, have long told of violent shaking and great floods from the sea. Counting back the generations in several accounts places the event around 1700.", "How do these accounts fit with the other evidence?"),
+        ("Offshore turbidites", "Cores from the deep seafloor off the Pacific Northwest contain layers of underwater landslide debris. Strong shaking can set off these landslides. The layers show many great earthquakes over the past 10,000 years.", "Why would scientists look for evidence on the seafloor, far from shore?"),
+    ]),
+    "scablands": ("The Channeled Scablands", [
+        ("Dry coulees", "Deep canyons are cut into the basalt of eastern Washington, but many have no river in them today. Some are hundreds of feet deep and miles long.", "What could carve a canyon where no river flows?"),
+        ("Dry Falls", "A cliff about 350 feet high and 3 miles wide has scalloped edges like a waterfall, with a lake at its base like a plunge pool. No water flows over it.", "How much water would it take to make a waterfall this size?"),
+        ("Bare basalt", "Across much of the region, rich wind-blown soil covers the land. In long, branching tracts, the soil is stripped away, leaving bare, broken rock.", "What could remove soil in long strips across the landscape?"),
+        ("Giant ripples", "In western Montana, gravel ridges up to 30 to 50 feet high are spaced like the small ripples you see in a sandy streambed.", "What makes ripples in a stream? What would it take to make ripples this big?"),
+        ("Stranded boulders", "Large boulders of rock that doesn't belong in eastern Washington sit on hilltops and valley floors, far from where that rock is found.", "How could boulders travel hundreds of miles and end up on high ground?"),
+        ("Stacked flood layers", "In valleys of southern Washington, about 40 layers of sand and silt are stacked on top of each other. Each layer grades from coarse at the bottom to fine at the top, and thin layers of wind-blown dust and volcanic ash separate some of them.", "Do these layers record one flood or many? How could you tell?"),
+    ]),
+    "meteor-crater": ("Meteor Crater", [
+        ("The crater's shape", "A bowl about 1.2 km across and 170 m deep sits in the flat desert east of Flagstaff, surrounded by a rim that rises about 45 m above the plain.", "What kinds of events make round holes in the ground?"),
+        ("Overturned rim layers", "The rock layers in the rim are bent upward. On top of them lies debris from the same layers, stacked in reverse order.", "What would flip rock layers upside down?"),
+        ("Iron fragments", "Chunks of iron meteorite are scattered across the plain around the crater.", "Is it a coincidence that meteorites are found here?"),
+        ("No volcanic rock", "There is no lava or other volcanic rock inside the crater, even though a volcanic field lies just to the west.", "Which explanations does this rule out?"),
+        ("Gilbert's surveys (1891)", "A magnetic survey found no large mass of iron under the crater. And the volume of the crater was about equal to the volume of debris on the rim.", "If a giant iron meteorite made the crater, what did Gilbert expect to find? Why?"),
+        ("Coesite (1960)", "The crater's sandstone contains coesite, a form of silica that forms only at extremely high pressures. Before 1960, it had been known only from the lab.", "What kind of event could create pressures that high?"),
+    ]),
+    "dinosaurs": ("The end of the dinosaurs", [
+        ("Disappearing fossils", "In rock layers around the world, fossils of non-bird dinosaurs, ammonites, and many other groups stop at the same level, 66 million years ago.", "What kinds of events could affect life all over the world at once?"),
+        ("A thin clay layer", "At that same level, in rocks around the world, there is a thin layer of clay, in places about as thick as a finger.", "What does a thin layer found everywhere suggest about how fast it formed?"),
+        ("Iridium", "The clay contains far more of the element iridium than the rocks above and below it. Iridium is rare in Earth's crust but common in asteroids.", "Where could all that iridium have come from?"),
+        ("Shocked quartz", "Grains of quartz in the boundary layer have sets of microscopic lines that form only under extreme pressure.", "What kind of event creates pressures that high?"),
+        ("Glass spherules", "The boundary layer contains tiny beads of glass, made of rock that melted, splashed, and cooled.", "What could melt rock and throw it into the air?"),
+        ("A buried crater", "Beneath Mexico's Yucat&aacute;n Peninsula lies a buried crater about 180 km across, the same age as the boundary layer.", "How does this fit with the other evidence?"),
+        ("The Deccan Traps", "In India, enormous lava flows piled up layer after layer, erupting around the same time as the extinction.", "Could volcanoes explain the extinction too? What would you need to know?"),
+    ]),
+    "mitochondria": ("The origin of mitochondria", [
+        ("Their own DNA", "Mitochondria carry their own small, circular DNA, separate from the DNA in the cell's nucleus. Bacteria also have circular DNA.", "Why would one part of a cell have its own DNA?"),
+        ("Their own ribosomes", "Mitochondria make some of their own proteins using ribosomes that resemble bacterial ribosomes more than the ribosomes elsewhere in the cell.", "What could explain this resemblance?"),
+        ("Dividing in two", "Mitochondria aren't built from scratch. They reproduce by growing and splitting in two, much like bacteria do.", "What does this suggest about where mitochondria came from?"),
+        ("Two membranes", "Mitochondria are wrapped in two membranes. The inner one resembles a bacterial membrane.", "How might a structure end up with two membranes?"),
+        ("Gene sequences", "When scientists compare mitochondrial genes with the genes of living things, the closest matches are a group of bacteria called alphaproteobacteria.", "If mitochondria formed from parts of the cell itself, what would you expect instead?"),
+        ("Partnerships today", "Some bacteria live inside the cells of other organisms today. For example, aphids carry bacteria inside special cells, and neither can survive well without the other.", "How does this help us imagine what might have happened long ago?"),
+    ]),
+}
+
+
+def cards_page(page, slug):
+    title, cards = CARDS[slug]
+    items = "".join(f"""
+    <article class="evidence-card">
+      <p class="card-case">{title}</p>
+      <h2>{name}</h2>
+      <p>{text}</p>
+      <p class="card-ask"><strong>Think about it:</strong> {ask}</p>
+    </article>""" for name, text, ask in cards)
+    page(f"cases/{slug}-cards.html", f"Evidence cards: {title} | Teaching the Historical Sciences", f"""
+<div class="screen-only case-head">
+  <p class="crumb"><a href="{{r}}cases/{slug}.html">Back to the case</a></p>
+  <h1>Evidence cards: {title}</h1>
+  <p class="dek">Print these, cut them apart, and hand them out one at a time as students build and revise their explanations.</p>
+  <p><button type="button" class="print-button" onclick="window.print()">Print the cards</button> &nbsp; <a href="{{r}}templates.html">Blank charts and maps to use with them</a></p>
+</div>
+<div class="card-sheet">{items}
+</div>
+""", section="cases/index.html", description=f"Printable evidence cards for the {title} case.")
+
+
+def templates_page(page):
+    rows = "".join("<tr><td></td><td></td><td></td><td></td><td></td></tr>" for _ in range(9))
+    boxes = ""
+    import math
+    for i in range(6):
+        a = math.radians(-90 + i * 60)
+        cx, cy = 400 + 290 * math.cos(a), 300 + 210 * math.sin(a)
+        ax, ay = 400 + 120 * math.cos(a), 300 + 75 * math.sin(a)
+        bx, by = cx - 95 * math.cos(a), cy - 45 * math.sin(a)
+        boxes += f'<line x1="{bx:.0f}" y1="{by:.0f}" x2="{ax:.0f}" y2="{ay:.0f}" stroke="#1f2a30" stroke-width="2" marker-end="url(#arrow)"/>'
+        boxes += f'<rect x="{cx-95:.0f}" y="{cy-40:.0f}" width="190" height="80" rx="6" fill="#fff" stroke="#1f2a30" stroke-width="1.5"/>'
+        boxes += f'<text x="{cx-85:.0f}" y="{cy-22:.0f}" font-family="Archivo, Arial" font-size="13" fill="#4b5860">Evidence:</text>'
+    page("templates.html", "Classroom templates | Teaching the Historical Sciences", f"""
+<div class="screen-only case-head">
+  <h1>Classroom templates</h1>
+  <p class="dek">Blank charts to print and use with any case. Each prints on its own page.</p>
+  <p><button type="button" class="print-button" onclick="window.print()">Print both templates</button></p>
+</div>
+<section class="template">
+  <h2>Competing hypotheses chart</h2>
+  <p>Case: ______________________________ &nbsp;&nbsp; Names: ______________________________</p>
+  <p class="template-key">For each piece of evidence, mark each hypothesis: <strong>+</strong> supports it &nbsp; <strong>&minus;</strong> contradicts it &nbsp; <strong>?</strong> doesn't help tell them apart</p>
+  <table class="hyp-chart">
+    <thead><tr><th scope="col">Evidence</th><th scope="col">Hypothesis A:</th><th scope="col">Hypothesis B:</th><th scope="col">Hypothesis C:</th><th scope="col">Hypothesis D:</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table>
+  <p>Which hypothesis does the evidence support best so far? What evidence would help you decide?</p>
+  <div class="write-lines"></div>
+</section>
+<section class="template">
+  <h2>Evidence convergence map</h2>
+  <p>Case: ______________________________ &nbsp;&nbsp; Names: ______________________________</p>
+  <p class="template-key">Write the best explanation in the center. Write one independent line of evidence in each box. Which arrow is strongest on its own? Why is the whole set stronger than any one arrow?</p>
+  <svg class="conv-map" viewBox="0 0 800 600" role="img" aria-label="Blank map with a central oval for the explanation and six boxes for evidence, each with an arrow pointing to the center">
+    <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a30"/></marker></defs>
+    {boxes}
+    <ellipse cx="400" cy="300" rx="120" ry="75" fill="#eef1f0" stroke="#1f2a30" stroke-width="2"/>
+    <text x="400" y="270" text-anchor="middle" font-family="Archivo, Arial" font-size="14" fill="#4b5860">Our best explanation:</text>
+  </svg>
+</section>
+""", section="classroom.html", description="Printable competing hypotheses chart and evidence convergence map.")
+
+
+def build(page):
+    for slug in CARDS:
+        cards_page(page, slug)
+    templates_page(page)
