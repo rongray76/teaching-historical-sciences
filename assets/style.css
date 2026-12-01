@@ -1,0 +1,225 @@
+/* Teaching the Historical Sciences
+   Palette drawn from Colorado Plateau rock and a field notebook. */
+
+:root {
+  --ink: #1f2a30;          /* slate ink */
+  --ink-soft: #4b5860;
+  --paper: #ffffff;
+  --stone: #eef1f0;        /* cool limestone wash */
+  --rule: #d5dad8;
+  --field-blue: #2b5c8a;   /* field-notebook pen */
+  --field-blue-dark: #1d4268;
+
+  /* strata */
+  --s-soil: #6b5a45;
+  --s-mud: #4a4238;
+  --s-sand: #d9c49c;
+  --s-clay: #9a9b92;
+  --s-iridium: #c7a64a;
+  --s-precambrian: #3e4a5c;
+
+  --font-head: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Literata", Georgia, "Times New Roman", serif;
+
+  --measure: 66ch;
+  --wide: 1120px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--field-blue); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--field-blue-dark); text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--field-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); font-stretch: 112%; font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-top: 2.6rem; margin-bottom: 0.8rem; }
+h3 { font-size: 1.2rem; margin-top: 1.8rem; margin-bottom: 0.4rem; }
+p { margin: 0 0 1.1rem; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: #fff; padding: 0.6rem 1rem; z-index: 10;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* ---------- Site header ---------- */
+
+.site-header { border-bottom: 1px solid var(--rule); background: var(--paper); }
+.site-header .inner {
+  max-width: var(--wide); margin: 0 auto; padding: 0.9rem 1.5rem;
+  display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; align-items: baseline; justify-content: space-between;
+}
+.site-name {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.05rem;
+  color: var(--ink); text-decoration: none;
+}
+.site-name:hover { color: var(--ink); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.site-nav a {
+  font-family: var(--font-head); font-size: 0.95rem; color: var(--ink-soft);
+  text-decoration: none; padding: 0.2rem 0;
+}
+.site-nav a:hover { color: var(--ink); text-decoration: underline; }
+.site-nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--field-blue); }
+
+/* ---------- Home hero: the stratigraphic column ---------- */
+
+.hero {
+  max-width: var(--wide); margin: 0 auto; padding: 3.5rem 1.5rem 3rem;
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 3.5rem; align-items: start;
+}
+.hero h1 { margin-bottom: 1.4rem; }
+.hero .lede { font-size: 1.2rem; line-height: 1.6; max-width: 34ch; color: var(--ink); }
+.hero .intro p { max-width: 52ch; }
+
+.column-figure { margin: 0; }
+.column-figure figcaption {
+  font-family: var(--font-head); font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.8rem; max-width: 46ch;
+}
+
+.strata { list-style: none; margin: 0; padding: 0; border: 1px solid var(--ink); }
+.strata li + li { border-top: 1px solid rgba(31, 42, 48, 0.55); }
+.layer {
+  display: grid; grid-template-columns: 38% 1fr; align-items: stretch;
+  text-decoration: none; color: var(--ink);
+}
+.layer .rock { position: relative; }
+.layer .label {
+  padding: 0.75rem 1rem; display: flex; flex-direction: column; justify-content: center;
+  background: var(--paper); border-left: 1px solid rgba(31, 42, 48, 0.55);
+}
+.layer .age { font-family: var(--font-head); font-size: 0.85rem; color: var(--ink-soft); }
+.layer .case { font-family: var(--font-head); font-weight: 650; font-size: 1.08rem; line-height: 1.25; }
+a.layer:hover .label { background: var(--stone); }
+a.layer:hover .case { text-decoration: underline; text-underline-offset: 0.18em; }
+a.layer:focus-visible { outline-offset: -3px; }
+
+.layer.today .rock { height: 46px; background:
+  repeating-linear-gradient(100deg, transparent 0 9px, rgba(255,255,255,0.08) 9px 10px), var(--s-soil); }
+.layer.today .label { min-height: 46px; }
+.layer.cascadia .rock { min-height: 84px; background:
+  repeating-linear-gradient(180deg, transparent 0 6px, rgba(255,255,255,0.10) 6px 7px),
+  linear-gradient(180deg, var(--s-mud) 0 62%, #7a8b6f 62% 70%, var(--s-mud) 70%); }
+.layer.crater .rock { min-height: 108px; background:
+  radial-gradient(rgba(120, 85, 40, 0.35) 1px, transparent 1.6px) 0 0 / 7px 7px,
+  repeating-linear-gradient(168deg, transparent 0 14px, rgba(140, 100, 50, 0.18) 14px 16px),
+  var(--s-sand); }
+.layer.dinos .rock { min-height: 128px; background:
+  linear-gradient(180deg, transparent 0 46%, var(--s-iridium) 46% 50%, transparent 50%),
+  repeating-linear-gradient(180deg, transparent 0 11px, rgba(31,42,48,0.10) 11px 12px),
+  var(--s-clay); }
+.layer.mito .rock { min-height: 156px; background:
+  repeating-linear-gradient(176deg, transparent 0 8px, rgba(255,255,255,0.07) 8px 10px, transparent 10px 22px, rgba(160, 80, 60, 0.25) 22px 25px),
+  var(--s-precambrian); }
+
+/* ---------- Home sections ---------- */
+
+.band { background: var(--stone); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 3rem 1.5rem; }
+
+.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem; }
+.path img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; margin-bottom: 1rem; }
+.path h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
+.path h2 a { color: var(--ink); text-decoration: none; }
+.path h2 a:hover { text-decoration: underline; }
+.path p { font-size: 1rem; }
+
+.feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; align-items: start; }
+.feature h2 { margin-top: 0; }
+.feature figure { margin: 0; }
+
+figcaption, .credit { font-family: var(--font-head); font-size: 0.85rem; color: var(--ink-soft); line-height: 1.45; margin-top: 0.5rem; }
+
+/* ---------- Article (case pages) ---------- */
+
+.case-head { max-width: var(--wide); margin: 0 auto; padding: 3rem 1.5rem 1.5rem; }
+.case-head .crumb { font-family: var(--font-head); font-size: 0.95rem; margin-bottom: 1rem; }
+.case-head .dek { font-size: 1.25rem; line-height: 1.5; max-width: 46ch; margin-top: 1rem; color: var(--ink-soft); }
+
+.hero-image { max-width: var(--wide); margin: 0 auto; padding: 0 1.5rem; }
+.hero-image img { width: 100%; max-height: 520px; object-fit: cover; }
+
+.article {
+  max-width: var(--wide); margin: 0 auto; padding: 2rem 1.5rem 4rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 3.5rem;
+}
+.article .body { max-width: var(--measure); }
+.article .body > h2:first-child { margin-top: 0; }
+.article ul, .article ol { padding-left: 1.3rem; margin: 0 0 1.2rem; }
+.article li { margin-bottom: 0.45rem; }
+
+.glance { border-top: 3px solid var(--ink); padding-top: 0.8rem; position: sticky; top: 1.5rem; align-self: start; }
+.glance h2 { font-size: 1.05rem; margin: 0 0 0.8rem; }
+.glance dl { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+.glance dt { font-family: var(--font-head); font-weight: 650; margin-top: 0.8rem; }
+.glance dd { margin: 0.15rem 0 0; }
+
+.wide-figure { margin: 2rem 0; }
+
+table.compare { width: 100%; border-collapse: collapse; font-size: 0.97rem; line-height: 1.45; margin: 0.5rem 0 1.5rem; }
+table.compare th { font-family: var(--font-head); text-align: left; font-weight: 650; padding: 0.6rem 0.7rem; border-bottom: 2px solid var(--ink); }
+table.compare td { padding: 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+table.compare td:first-child { font-family: var(--font-head); font-weight: 650; }
+
+.timeline { list-style: none; padding: 0 !important; margin: 1rem 0 1.5rem; border-left: 2px solid var(--ink); }
+.timeline li { padding: 0 0 1rem 1.2rem; position: relative; margin: 0; }
+.timeline li::before {
+  content: ""; position: absolute; left: -7px; top: 0.5em; width: 12px; height: 12px;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 50%;
+}
+.timeline .when { font-family: var(--font-head); font-weight: 700; display: block; }
+
+.callout { background: var(--stone); border-left: 4px solid var(--field-blue); padding: 1.2rem 1.4rem; margin: 2rem 0; }
+.callout h3 { margin-top: 0; }
+.callout p:last-child { margin-bottom: 0; }
+
+.sources { font-size: 0.95rem; }
+.sources li { margin-bottom: 0.6rem; }
+
+.stub { max-width: var(--measure); margin: 0 auto; padding: 4rem 1.5rem; }
+
+/* ---------- Footer ---------- */
+
+.site-footer { border-top: 1px solid var(--rule); background: var(--stone); }
+.site-footer .inner { max-width: var(--wide); margin: 0 auto; padding: 2rem 1.5rem 2.5rem; font-size: 0.95rem; color: var(--ink-soft); }
+.site-footer p { max-width: 70ch; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .hero, .feature { grid-template-columns: 1fr; gap: 2rem; }
+  .paths { grid-template-columns: 1fr; }
+  .article { grid-template-columns: 1fr; gap: 1.5rem; }
+  .glance { position: static; order: -1; }
+}
+@media (max-width: 520px) {
+  .layer { grid-template-columns: 30% 1fr; }
+  body { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
