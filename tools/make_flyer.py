@@ -29,12 +29,13 @@ mark = re.sub(r"\s*<rect[^>]*/>", "", mark, count=1)
 qs = "".join(f'<li><span class="q">{s[2]}</span><span class="n">{s[1]}</span></li>' for s in STRATEGIES)
 LAYERS = [
     ("cascadia", "January 1700", "The Cascadia earthquake", 0.38),
-    ("scablands", "18,000 to 15,000 years ago", "The Channeled Scablands", 0.41),
-    ("crater", "About 50,000 years ago", "Meteor Crater", 0.43),
-    ("whales", "About 50 million years ago", "How whales got their flippers", 0.46),
-    ("dinos", "66 million years ago", "The end of the dinosaurs", 0.49),
-    ("mito", "1.5 to 2 billion years ago", "The origin of mitochondria", 0.53),
-    ("cosmos", "About 13.8 billion years ago", "Big Bang or Steady State?", 0.6),
+    ("scablands", "18,000 to 15,000 years ago", "The Channeled Scablands", 0.38),
+    ("crater", "About 50,000 years ago", "Meteor Crater", 0.39),
+    ("whales", "About 50 million years ago", "How whales got their flippers", 0.39),
+    ("dinos", "66 million years ago", "The end of the dinosaurs", 0.4),
+    ("mito", "1.5 to 2 billion years ago", "The origin of mitochondria", 0.4),
+    ("earth", "About 4.5 billion years ago", "How old is the Earth?", 0.41),
+    ("cosmos", "About 13.8 billion years ago", "Big Bang or Steady State?", 0.41),
 ]
 lay = "".join(
     f'<li class="layer {c}" style="height:{h}in"><span class="rock"></span><span class="lab"><span class="age">{a}</span><span class="case">{n}</span></span></li>'
@@ -71,16 +72,17 @@ ol.col {{ list-style: none; margin: 0; padding: 0; border: 1.5px solid var(--ink
 ol.col li {{ display: grid; grid-template-columns: .62in 1fr; border-top: 1px solid var(--ink); }}
 ol.col li:first-child {{ border-top: 0; }}
 ol.col .rock {{ min-height: 0 !important; display: block; }}
-ol.col .lab {{ padding: .04in .1in; display: flex; flex-direction: column; justify-content: center; }}
+ol.col .lab {{ padding: .02in .1in; display: flex; flex-direction: column; justify-content: center; }}
 ol.col .age {{ font-family: var(--font-head); font-size: 8pt; color: var(--ink-soft); }}
 ol.col .case {{ font-family: var(--font-head); font-weight: 700; font-size: 10.5pt; line-height: 1.15; }}
 ul.tk {{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }}
 ul.tk li {{ padding: .045in 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; }}
 ul.tk .q {{ font-style: italic; font-size: 10.3pt; line-height: 1.24; }}
 ul.tk .n {{ font-family: var(--font-head); font-weight: 700; font-size: 8.5pt; color: var(--field-blue); margin-top: .015in; }}
-.every {{ margin-top: .18in; }}
+.every {{ margin-top: .11in; }}
 .every ul {{ margin: 0; padding-left: .18in; font-size: 10pt; line-height: 1.36; }}
 .every li::marker {{ color: #9b8460; }}
+.every .plus {{ margin-top: .12in; }}
 .foot {{ display: grid; grid-template-columns: 1fr auto; gap: .3in; align-items: center; margin: 0 .55in .4in; padding: .16in .24in; background: #f3ecda; border: 1.5px solid var(--ink); }}
 .foot .free {{ font-family: var(--font-head); font-weight: 780; font-size: 16pt; line-height: 1.1; margin: 0 0 .05in; }}
 .foot .url {{ font-family: var(--font-head); font-weight: 700; font-size: 14pt; color: var(--field-blue); margin: 0 0 .08in; }}
@@ -92,13 +94,13 @@ ul.tk .n {{ font-family: var(--font-head); font-weight: 700; font-size: 8.5pt; c
 <div class="top">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">{mark}</svg><span class="t"><small>Teaching the</small><b>Historical Sciences</b></span></div>
   <h1>How can we know what happened when no one was there?</h1>
-  <p>Free case studies and classroom materials that teach how geologists, paleontologists, biologists, and cosmologists reason about the deep past. For grades 6&ndash;12, built on NGSS science practices.</p>
+  <p>Free case studies and classroom materials that teach how geologists, paleontologists, biologists, chemists, and cosmologists reason about the deep past. For grades 6&ndash;12, built on NGSS science practices.</p>
 </div>
 <div class="rb">{band}</div>
 <div class="mid">
   <div>
-    <h2>Seven case studies</h2>
-    <p class="sub">Real scientific puzzles, stacked like rock layers from recent to ancient.</p>
+    <h2>Eight case studies</h2>
+    <p class="sub">Real puzzles, stacked like rock layers from recent to ancient. Each layer is a real trace from its case.</p>
     <ol class="col">{lay}</ol>
     <div class="every">
       <h2>In every case</h2>
@@ -114,6 +116,13 @@ ul.tk .n {{ font-family: var(--font-head); font-weight: 700; font-size: 8.5pt; c
     <h2>The reasoning toolkit</h2>
     <p class="sub">Seven strategies scientists use when they can't rerun the past, each with a question students learn to ask.</p>
     <ul class="tk">{qs}</ul>
+    <div class="every">
+      <h2>Plus, for any unit</h2>
+      <ul>
+        <li>A card sort, exit tickets, and a rubric</li>
+        <li>Trace of the Month: a photo puzzle for each school month</li>
+      </ul>
+    </div>
   </div>
 </div>
 <div class="foot">
