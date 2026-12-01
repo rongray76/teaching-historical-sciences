@@ -147,8 +147,14 @@ def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_
     items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
     body = _link_strategies(body)
-    if "<h2>Reasoning at work</h2>" in body:
-        body = body.replace("<h2>Reasoning at work</h2>", "<h2>The evidence, converging</h2>\n" + conv_map(slug) + "\n    <h2>Reasoning at work</h2>", 1)
+    import re as _re
+    import case_reasoning
+    m = _re.search(r"<h2>Reasoning at work</h2>\s*(?:<p>.*?</p>\s*)?<ul>.*?</ul>", body, _re.S)
+    if m:
+        body = (body[:m.start()] + "<h2>The evidence, converging</h2>\n" + conv_map(slug)
+                + "\n    " + case_reasoning.section(slug) + body[m.end():])
+    items = list(items)
+    items.insert(2, ("Strategy spotlight", case_reasoning.glance_value(slug)))
     fig = hero_figure or f'<figure class="case-photo"><img src="{hero}" alt="{hero_alt}">{f"<figcaption>{hero_caption}</figcaption>" if hero_caption else ""}</figure>'
     page(f"cases/{slug}.html", f"{title} | Teaching the Historical Sciences", f"""
 <div class="theme-{slug}">
@@ -158,6 +164,7 @@ def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_
     <h1>{title}</h1>
     <p class="dek">{dek}</p>
     {deeptime(slug)}
+    {case_reasoning.chips(slug)}
   </div>
   {fig}
 </div>

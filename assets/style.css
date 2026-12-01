@@ -491,3 +491,22 @@ nav.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.5rem;
 nav.jump a { font-family: var(--font-head); font-size: 0.92rem; border: 1px solid var(--ink); padding: 0.3rem 0.65rem; text-decoration: none; color: var(--ink); background: var(--paper); }
 nav.jump a:hover { background: var(--stone); }
 aside.callout h3 { margin-top: 0; }
+
+/* ---------- Reasoning strategies in each case ---------- */
+
+.case-strategies { margin-top: 1.1rem; }
+.cs-label { font-family: var(--font-head); font-size: 0.85rem; font-weight: 650; margin: 0 0 0.4rem; color: var(--ink-soft); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { font-family: var(--font-head); font-size: 0.85rem; padding: 0.25rem 0.6rem; border: 1px solid var(--ink); color: var(--ink); background: var(--paper); text-decoration: none; }
+.chip:hover { background: var(--stone); }
+.chip.spot { background: var(--accent, var(--field-blue)); border-color: var(--accent, var(--field-blue)); color: #fff; font-weight: 650; }
+.chip.spot:hover { background: var(--ink); border-color: var(--ink); }
+.article ul.rcards { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.rcard { margin: 0 !important; border: 1px solid var(--rule); background: var(--paper); padding: 0.9rem 1rem; scroll-margin-top: 1rem; }
+.rcard.spot { grid-column: 1 / -1; border: 2px solid var(--accent, var(--field-blue)); }
+.rcard p { margin: 0 0 0.45rem; font-size: 0.97rem; line-height: 1.5; }
+.rcard p:last-child { margin-bottom: 0; }
+.rc-head { font-family: var(--font-head); font-weight: 650; font-size: 1.05rem !important; display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.spot-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; background: var(--accent, var(--field-blue)); color: #fff; padding: 0.1rem 0.45rem; }
+.rc-q { font-style: italic; color: var(--ink-soft); }
+@media (max-width: 640px) { .article ul.rcards { grid-template-columns: 1fr; } }

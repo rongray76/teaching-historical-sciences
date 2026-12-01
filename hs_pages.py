@@ -209,7 +209,17 @@ def toolkit(page):
     jump = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in STRATEGIES)
     cards = ""
     for (anchor, name, q, short, img, alt, cap, what, sci, cls, watch, practice, see) in STRATEGIES:
-        links = ", ".join(f'<a href="{{r}}cases/{slug}.html">{label}</a>' for slug, label in see)
+        from case_reasoning import REASONING
+        titles = {"meteor-crater": "Meteor Crater", "cascadia": "The 1700 Cascadia earthquake", "scablands": "The Channeled Scablands",
+                  "dinosaurs": "The end of the dinosaurs", "mitochondria": "The origin of mitochondria"}
+        spot_in = [s for s, (sp, _, _) in REASONING.items() if anchor in sp]
+        used_in = [s for s, (sp, it, _) in REASONING.items() if anchor not in sp and any(a == anchor for a, _ in it)]
+        lk = lambda s: f'<a href="{{r}}cases/{s}.html#strategy-{anchor}">{titles[s]}</a>'
+        links = ""
+        if spot_in:
+            links += "Spotlighted in " + ", ".join(lk(s) for s in spot_in)
+        if used_in:
+            links += ("; also used in " if spot_in else "Used in ") + ", ".join(lk(s) for s in used_in)
         cards += f"""
   <article class="tool strategy" id="{anchor}">
     {figure(img, alt, cap, "tool-figure")}
@@ -220,7 +230,7 @@ def toolkit(page):
       <p><strong>In science.</strong> {sci}</p>
       <p><strong>With students.</strong> {cls}</p>
       <p><strong>Watch out.</strong> {watch}</p>
-      <p class="smeta"><strong>NGSS practices it supports:</strong> {practice}<br><strong>See it in:</strong> {links}</p>
+      <p class="smeta"><strong>NGSS practices it supports:</strong> {practice}<br><strong>In the cases:</strong> {links}</p>
     </div>
   </article>"""
 

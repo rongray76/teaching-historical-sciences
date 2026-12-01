@@ -1,0 +1,90 @@
+"""Reasoning strategies used in each case, linked to the toolkit."""
+
+# slug: (spotlight anchors, [(anchor, how it shows up in this case)], assumption note or "")
+REASONING = {
+    "meteor-crater": (["hypotheses", "abduction"], [
+        ("hypotheses", "Gilbert tested a volcanic eruption, a steam explosion, and an impact side by side instead of chasing a favorite. When his tests seemed to rule out the impact, he called the steam explosion the only surviving explanation."),
+        ("abduction", "Once scientists understood that a fast meteorite mostly vaporizes, an impact was the one explanation that accounted for everything at once: the iron fragments, the overturned rim, the missing volcanic rock, and later the coesite. Coesite acted as a smoking gun."),
+        ("retrodiction", "Each hypothesis predicted traces that should still be there: volcanic rock, a buried iron mass, or minerals made by extreme pressure. Scientists went looking for each one."),
+        ("models", "Gilbert's tests rested on a model of how an impact works: a large buried mass of iron, and a crater bigger than the debris on its rim. The model was wrong about what happens to a meteorite traveling at very high speed."),
+        ("analogy", "Shoemaker compared Meteor Crater with craters made by nuclear test explosions, whose causes were known, and found the same structure."),
+        ("consilience", "Iron fragments, overturned rim layers, the lack of volcanic rock, and coesite all point to impact."),
+    ], "Gilbert’s conclusion followed logically from his evidence, but it rested on an assumption about what a meteorite leaves behind that turned out to be false. Ask students what Gilbert did well before asking what he missed."),
+    "cascadia": (["consilience", "narrative"], [
+        ("consilience", "Buried soils, tsunami sand, tree rings, offshore turbidites, Japanese written records, and Indigenous oral histories come from different fields and different people. All of them point to one great earthquake around 1700, and together they pin down the date."),
+        ("narrative", "Scientists placed records from very different sources on one timeline: the land drops, a tsunami floods the marshes, the cedars die over the following year, and about ten hours later the waves reach Japan. Every link in the story has a trace behind it."),
+        ("analogy", "Scientists used Alaska in 1964 and Chile in 1960, where they had seen coastlines drop and forests drown, to know what traces to look for in Cascadia. In 1984, seismologists Thomas Heaton and Hiroo Kanamori also argued that Cascadia looked like other subduction zones that produce giant earthquakes."),
+        ("retrodiction", "If one great earthquake struck the whole coast, the same buried soil and sand sheet should appear at estuaries from California to British Columbia. Scientists went looking, and found them."),
+        ("hypotheses", "Gradual slip, rising sea level, storms, a distant source for the Japanese tsunami, and a series of smaller earthquakes were all tested against the evidence."),
+        ("models", "Tsunami models linked the wave heights recorded in Japan to an earthquake of about magnitude 9, rupturing much of the fault's length."),
+    ], "For generations, Indigenous oral histories of the earthquake were dismissed as myth. Ask students whose records count as evidence, and why."),
+    "scablands": (["hypotheses", "analogy"], [
+        ("hypotheses", "Slow river erosion, glaciers, one great flood, and many floods were all weighed against the evidence. Even after Bretz’s flood was accepted, the question of one flood or many stayed open until Waitt’s work on the stacked flood layers."),
+        ("analogy", "Ordinary ripples in streams helped geologists recognize the giant ripples, and modern glacial outburst floods in Iceland showed how an ice-dammed lake could empty again and again. But analogy also worked against Bretz: if the present is the key to the past, and no flood today is anywhere near this size, a giant flood seemed unscientific."),
+        ("abduction", "Bretz asked what single explanation could account for all the strange landforms at once: dry canyons, dry waterfalls, bare rock, and gravel mounds."),
+        ("retrodiction", "If enormous floods poured out of Lake Missoula, they should have left traces where the water drained, such as giant ripples. Pardee found them."),
+        ("consilience", "Giant ripples, the lake’s old shorelines, stranded boulders, and dozens of stacked flood layers all point to repeated floods from an ice-dammed lake."),
+    ], "The assumption that the past must have worked slowly made it hard for geologists to see what the scablands were telling them. Ask students what they assume about how fast things change."),
+    "dinosaurs": (["retrodiction", "consilience"], [
+        ("retrodiction", "An impact big enough to cause a global extinction should have left a crater of the right age. The boundary layer was much thicker near the Gulf of Mexico, which pointed where to look, and in 1991 scientists identified the buried Chicxulub crater."),
+        ("consilience", "Geochemistry (iridium), mineralogy (shocked quartz), glass spherules, geophysics (the buried crater), and the fossil record all point to the same event, at sites around the world."),
+        ("abduction", "The Alvarez team asked what could explain so much iridium in a single thin layer, along with the sudden disappearance of so many groups at once. An impact made sense of both."),
+        ("hypotheses", "Before 1980, scientists proposed dozens of explanations. Since then, the impact has competed with massive volcanic eruptions in India, and that hypothesis is still being tested."),
+        ("analogy", "Large volcanic eruptions and other present-day events helped scientists imagine a sky darkened by dust and soot, though nothing in human experience matches an impact this size."),
+        ("models", "Models of the impact’s effects on sunlight, temperature, and food webs connect the traces to what happened to life."),
+        ("narrative", "Scientists reconstruct a sequence of consequences, from the impact to global darkness and cooling to the collapse of food webs and the recovery afterward."),
+    ], ""),
+    "mitochondria": (["abduction", "narrative"], [
+        ("abduction", "In 1967, Lynn Margulis argued that bacterial ancestry was the one history that explained all of mitochondria’s oddities at once: their own DNA, bacteria-like ribosomes, dividing in two, and two membranes."),
+        ("narrative", "The explanation is a sequence of events: a cell takes in a bacterium, the bacterium survives, the two come to depend on each other, and most of the bacterium’s genes move to the nucleus. Every step has to be possible, and the whole story has to fit every trace."),
+        ("hypotheses", "The idea that mitochondria formed from the cell’s own membranes and the idea that they were once bacteria made different predictions about gene sequences, so the two could be tested against each other."),
+        ("retrodiction", "If mitochondria were once bacteria, their genes should still carry a bacterial signature. Scientists checked, and they do."),
+        ("consilience", "Structure, reproduction, biochemistry, and gene sequences all point the same way."),
+        ("analogy", "Living examples of bacteria that live inside other cells show that such partnerships can form and last."),
+    ], ""),
+}
+
+
+def _strategy_info():
+    from hs_pages import STRATEGIES
+    return {s[0]: (s[1], s[2]) for s in STRATEGIES}
+
+
+def chips(slug):
+    info = _strategy_info()
+    spot, items, _ = REASONING[slug]
+    out = ""
+    for anchor, _text in items:
+        name = info[anchor][0]
+        cls = "chip spot" if anchor in spot else "chip"
+        out += f'<a class="{cls}" href="#strategy-{anchor}">{name}</a>'
+    return f'<div class="case-strategies"><p class="cs-label">Reasoning strategies in this case</p><div class="chips">{out}</div></div>'
+
+
+def glance_value(slug):
+    info = _strategy_info()
+    spot = REASONING[slug][0]
+    return " and ".join(f'<a href="{{r}}toolkit.html#{a}">{info[a][0]}</a>' for a in spot)
+
+
+def section(slug):
+    info = _strategy_info()
+    spot, items, note = REASONING[slug]
+    cards = ""
+    for anchor, text in items:
+        name, q = info[anchor]
+        tag = '<span class="spot-tag">Spotlight</span>' if anchor in spot else ""
+        cls = "rcard spot" if anchor in spot else "rcard"
+        cards += f"""
+      <li class="{cls}" id="strategy-{anchor}">
+        <p class="rc-head"><a href="{{r}}toolkit.html#{anchor}">{name}</a>{tag}</p>
+        <p class="rc-q">“{q}”</p>
+        <p>{text}</p>
+      </li>"""
+    spot_names = " and ".join(info[a][0].lower() for a in spot)
+    note_html = f'<p class="callout"><strong>Check the assumptions.</strong> {note}</p>' if note else ""
+    return f"""<h2 id="reasoning">Reasoning strategies in this case</h2>
+    <p>This case spotlights <strong>{spot_names}</strong>, but like every real investigation it draws on several strategies at once. Each name links to the <a href="{{r}}toolkit.html">reasoning toolkit</a>.</p>
+    <ul class="rcards">{cards}
+    </ul>
+    {note_html}"""
