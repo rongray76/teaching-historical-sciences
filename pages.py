@@ -25,6 +25,7 @@ TIMES = [
     ("cascadia", "Cascadia earthquake", 326, "January 1700"),
     ("scablands", "Channeled Scablands", 16500, "18,000 to 15,000 years ago"),
     ("meteor-crater", "Meteor Crater", 50000, "About 50,000 years ago"),
+    ("whales", "How whales got their flippers", 5e7, "About 50 million years ago"),
     ("dinosaurs", "End of the dinosaurs", 66e6, "66 million years ago"),
     ("mitochondria", "Origin of mitochondria", 1.75e9, "1.5 to 2 billion years ago"),
     ("big-bang", "Big Bang or Steady State?", 1.38e10, "About 13.8 billion years ago"),
@@ -57,6 +58,9 @@ def deeptime(current):
 # ---------------------------------------------------------------- specimen cards and convergence maps
 
 CONV = {
+    "whales": (["Whales descend from", "hoofed land mammals"],
+               [("A whale's ear bone", "Comparative anatomy"), ("Walking whales", "Paleontology"), ("Tiny hind legs", "Paleontology"),
+                ("Limb buds in embryos", "Developmental biology"), ("Shared DNA insertions", "Molecular biology"), ("Double-pulley ankles", "Paleontology")]),
     "big-bang": (["A hot, dense beginning", "about 13.8 billion years ago"],
                  [("Galaxies moving apart", "Astronomy"), ("Radio galaxy counts", "Radio astronomy"), ("Distant quasars", "Astronomy"),
                   ("Helium everywhere", "Nuclear physics"), ("The microwave hiss", "Radio astronomy"), ("A perfect spectrum", "Space science")]),
@@ -211,6 +215,8 @@ def build(page):
     dinosaurs(page)
     scablands(page)
     meteor(page)
+    import case_whales
+    case_whales.build(page)
     import case_bigbang
     case_bigbang.build(page)
     classroom(page)

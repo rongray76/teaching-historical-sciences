@@ -5,6 +5,31 @@ from cards import CARDS
 USGS = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/"
 
 STUDENT = {
+    "whales": dict(
+        title="From Land to Sea",
+        question="Which land animals did whales come from?",
+        img="../assets/img/humpback-breaching-nps.jpg",
+        alt="A humpback whale leaping out of the ocean",
+        credit="A humpback whale breaching. Photo: National Park Service (public domain).",
+        story=[
+            "Whales and dolphins spend their whole lives in the water, and they look a lot like fish. But they are mammals. They breathe air, they nurse their young, and inside their flippers are the same bones you have in your arm and hand.",
+            "Scientists have long thought that whales must have come from animals that lived on land. But which ones? And how could a land animal end up living in the open ocean? For more than a hundred years, every fossil whale anyone found already looked a lot like a modern whale.",
+            "By the 1990s, scientists had two main ideas about which land animals were whales' relatives. How could they figure out which idea was right?",
+        ],
+        explanations=[
+            ("Mesonychids", "Whales came from an extinct group of meat-eating hoofed animals whose teeth looked a lot like early whales' teeth."),
+            ("Even-toed hoofed mammals", "Whales came from the group of hoofed animals that includes hippos, pigs, cows, and deer."),
+        ],
+        conclusion=[
+            "Starting in the 1980s, scientists working in Pakistan and India found fossils of early whales with legs. Some walked on land and waded in streams. Others, like Ambulocetus, the \u201cwalking whale,\u201d lived along the shore. Later whales lived in the open ocean but still had tiny hind legs.",
+            "In the 1990s, DNA studies said whales' closest living relatives are hippos. Many fossil experts were not convinced, because the idea that whales came from mesonychids was based on their teeth.",
+            "Then, in 2001, two teams found early whale skeletons with ankle bones. The ankles had the double-pulley shape found only in even-toed hoofed mammals. One of the scientists who had supported the mesonychid idea changed his mind. The fossils and the DNA finally agreed: whales are even-toed hoofed mammals, and their closest living relatives are hippos.",
+        ],
+        debated="The oldest hippo fossils are millions of years younger than the first whales. Where are the fossils that connect them? Scientists are still searching.",
+        words=[("mammal", "an animal with hair that breathes air and feeds its young milk"), ("fossil", "the remains or traces of a living thing from long ago"),
+               ("ancestor", "a relative that lived long before"), ("embryo", "an animal in its earliest stage of development, before birth"),
+               ("DNA", "the chemical instructions inside every cell")],
+    ),
     "big-bang": dict(
         title="The Hiss From Everywhere",
         question="Did the universe have a beginning?",

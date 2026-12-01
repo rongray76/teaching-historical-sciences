@@ -34,6 +34,15 @@ CARDS = {
         ("A hiss from every direction (1965)", "An antenna picked up a faint microwave signal, about 3 degrees above absolute zero, coming equally from every direction in every season.", "What could produce a signal that comes from everywhere at once?"),
         ("A perfect curve (1990)", "A satellite measured the glow's spectrum. It almost exactly matched the light from a glowing object at one temperature: 2.725 kelvins.", "What kind of source gives off light with exactly this pattern?"),
     ]),
+    "whales": ("How whales got their flippers", [
+        ("A whale's ear bone", "Whales have a thick wall of bone around the middle ear. No other living mammal has one. A 50-million-year-old skull from Pakistan has it too.", "What does it mean when two animals share a feature no other animal has?"),
+        ("A \u201cking lizard\u201d with legs", "A giant fossil first named as a sea reptile turned out to be an early whale. Later skeletons showed tiny hind legs, with knees and toes.", "Why would an animal that lived in the sea have tiny legs?"),
+        ("A walking whale (1994)", "A 48-million-year-old fossil from Pakistan has a whale-like skull, strong legs, and large feet. It lived along the shore of an ancient sea.", "What kind of life fits an animal built like this?"),
+        ("Limb buds in embryos", "Dolphin embryos begin to grow hind limb buds, the start of legs. A few weeks later, the buds stop growing and disappear.", "Why would a dolphin start to grow legs it never uses?"),
+        ("Shared DNA insertions (1999)", "Some stretches of DNA get copied into new spots in the genome and stay there. Whales and hippos share insertions that no other animals have.", "What does a shared insertion suggest about two animals' history?"),
+        ("A double-pulley ankle (2001)", "Even-toed hoofed mammals, like hippos, pigs, and deer, have an ankle bone shaped like a double pulley. Early whale skeletons have it too.", "Which family tree does this support? Why does one bone matter so much?"),
+        ("A wading cousin (2007)", "A raccoon-sized hoofed mammal from India, 48 million years old, had the whale's thick ear bone and heavy leg bones, like animals that wade.", "What might whales' relatives have been doing before whales existed?"),
+    ]),
     "dinosaurs": ("The end of the dinosaurs", [
         ("Disappearing fossils", "In rock layers around the world, fossils of non-bird dinosaurs, ammonites, and many other groups stop at the same level, 66 million years ago.", "What kinds of events could affect life all over the world at once?"),
         ("A thin clay layer", "At that same level, in rocks around the world, there is a thin layer of clay, in places about as thick as a finger.", "What does a thin layer found everywhere suggest about how fast it formed?"),

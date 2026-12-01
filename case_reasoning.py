@@ -2,6 +2,15 @@
 
 # slug: (spotlight anchors, [(anchor, how it shows up in this case)], assumption note or "")
 REASONING = {
+    "whales": (["consilience", "hypotheses"], [
+        ("consilience", "Ear bones, walking whale fossils, tiny hind legs, embryos that start to grow legs, DNA insertions, and ankle bones come from five different fields. Once the 2001 ankles were found, all of them pointed the same way."),
+        ("hypotheses", "For years, two family trees competed: whales from mesonychids, or whales from even-toed hoofed mammals. Each predicted a different ankle bone, so scientists knew exactly what fossil would tell them apart."),
+        ("retrodiction", "If whales came from land mammals, there should be fossils of whales with legs, in rocks of the right age near the shores of ancient seas. Paleontologists searched Eocene rocks in Pakistan and India and found them."),
+        ("abduction", "Gingerich and Russell recognized <em>Pakicetus</em> as a whale from a single feature: the thick ear bone that only whales have. One shared, unusual feature was the best explanation for an otherwise puzzling skull."),
+        ("models", "Family trees are models. Building one means choosing which features to compare and how to weigh them. Fossil-based trees and DNA-based trees disagreed until new evidence brought them together."),
+        ("analogy", "Heavy, dense bones in hippos, manatees, and sea otters help them stay underwater. Scientists used that comparison to infer that <em>Indohyus</em> and early whales with heavy bones spent time wading."),
+        ("narrative", "Scientists tell the move from land to sea as a sequence: small hoofed animals that waded, early whales that walked and swam, and fully aquatic whales whose hind legs shrank and finally stopped growing."),
+    ], "The mesonychid idea rested mostly on teeth. But similar teeth can evolve in unrelated animals that eat similar food. Ask students: which kinds of evidence might look alike for reasons other than shared ancestry?"),
     "big-bang": (["hypotheses", "retrodiction"], [
         ("hypotheses", "For nearly twenty years, two serious models of the universe were tested side by side. Each predicted different traces, so astronomers designed observations, like counting radio sources, that could tell them apart."),
         ("retrodiction", "In 1948, Alpher and Herman reasoned that if the universe began hot, a faint glow from that beginning should still fill the sky, cooled to a few degrees above absolute zero. Seventeen years later it was found, and the Princeton group was already building a detector to look for it."),

@@ -539,3 +539,39 @@ aside.callout h3 { margin-top: 0; }
 .tm-note { font-family: var(--font-head); font-size: 12.5px; fill: var(--ink-soft); }
 .theme-big-bang .case-photo img { aspect-ratio: auto; object-fit: contain; }
 .tm-key { font-family: var(--font-head); font-size: 13px; fill: var(--ink-soft); }
+
+/* ---------- Whales case ---------- */
+
+.layer.whales .rock { min-height: 116px; background:
+  radial-gradient(ellipse 5px 3px, rgba(120, 110, 80, 0.45) 60%, transparent 70%) 0 0 / 23px 17px,
+  radial-gradient(ellipse 4px 2.5px, rgba(120, 110, 80, 0.35) 60%, transparent 70%) 11px 8px / 29px 21px,
+  repeating-linear-gradient(180deg, transparent 0 15px, rgba(90, 80, 60, 0.12) 15px 17px),
+  #e2d8bd; }
+.hero .strata .layer.whales .rock { min-height: 140px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .strata li:nth-child(8) { animation-delay: 0.08s; }
+  .hero .strata li:nth-child(7) { animation-delay: 0.22s; }
+  .hero .strata li:nth-child(6) { animation-delay: 0.36s; }
+  .hero .strata li:nth-child(5) { animation-delay: 0.50s; }
+  .hero .strata li:nth-child(4) { animation-delay: 0.64s; }
+  .hero .strata li:nth-child(3) { animation-delay: 0.78s; }
+  .hero .strata li:nth-child(2) { animation-delay: 0.94s; }
+  .hero .strata li:nth-child(1) { animation-delay: 1.10s; }
+}
+.theme-whales { --accent: #2f6f73; --rock: radial-gradient(ellipse 5px 3px, rgba(120, 110, 80, 0.45) 60%, transparent 70%) 0 0 / 23px 17px, repeating-linear-gradient(180deg, transparent 0 15px, rgba(90, 80, 60, 0.12) 15px 17px), #e2d8bd; }
+.theme-whales .dt-label { transform: translateX(-88%); }
+.ct-figure, .hb-figure { margin: 1.2rem 0 1.8rem; }
+.ct-figure svg, .hb-figure svg { width: 100%; height: auto; display: block; }
+.ct-title { font-family: var(--font-head); font-weight: 700; font-size: 15px; fill: var(--ink); }
+.ct-leaf { font-family: var(--font-head); font-size: 14px; fill: var(--ink); }
+.ct-leaf.hl { font-weight: 700; fill: var(--accent, var(--field-blue)); }
+.ct-line { fill: none; stroke: var(--ink); stroke-width: 2; }
+.ct-note { font-family: var(--font-head); font-size: 12.5px; fill: var(--ink-soft); }
+.hb-band.b0 { fill: #e9e1c9; } .hb-band.b1 { fill: #d8e6e1; } .hb-band.b2 { fill: #b9d4d6; } .hb-band.b3 { fill: #94bcc4; }
+.hb-band { stroke: #fff; stroke-width: 2; }
+.hb-row { font-family: var(--font-head); font-weight: 650; font-size: 13px; fill: var(--ink); }
+.hb-tick { font-family: var(--font-head); font-size: 12px; fill: var(--ink-soft); }
+.hb-dot { fill: var(--accent, var(--field-blue)); stroke: var(--ink); stroke-width: 1.5; }
+.hb-dot.cousin { fill: #fff; }
+.hb-name { font-family: var(--font-head); font-weight: 700; font-size: 13.5px; fill: var(--ink); font-style: italic; }
+.hb-note { font-family: var(--font-head); font-size: 11.5px; fill: var(--ink); }
