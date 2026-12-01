@@ -555,24 +555,42 @@ def classroom(page):
 <div class="prose">
   <p>Historical reasoning isn't a separate unit. It's a way of thinking students can practice whenever they ask how we know what happened in the past, whether in Earth science, life science, or space science. The routines below are short, repeatable, and work with almost any case. Each one makes a strategy from the <a href="{{r}}historical-sciences.html">reasoning toolkit</a> visible to students.</p>
   <p><strong>Printable materials:</strong> every case has a set of evidence cards to cut out and hand out one at a time, and there are <a href="{{r}}templates.html">blank templates</a> for the competing hypotheses chart and the evidence convergence map.</p>
+  <div class="callout ready">
+    <h3>Ready-to-use materials</h3>
+    <ul>
+      <li><a href="{{r}}resources/card-sort.html">Historical or experimental? Card sort</a>: 18 question cards to cut out and sort, with a teacher key.</li>
+      <li><a href="{{r}}resources/what-traces.html">What traces would we expect to find?</a>: a student retrodiction sheet, plus a starting hypothesis and answer notes for every case.</li>
+      <li><a href="{{r}}resources/model-revise.html">Model, then revise</a>: a three-round modeling sheet and teacher notes, with a worked example from Cascadia.</li>
+      <li><a href="{{r}}resources/trace-of-the-month.html">Trace of the Month</a>: nine photos of traces from the past to project, one per school month, with reveals and a response sheet.</li>
+      <li><a href="{{r}}resources/assessment.html">Assessing historical reasoning</a>: exit tickets for each reasoning strategy and a four-level rubric.</li>
+      <li><a href="{{r}}templates.html">Classroom templates</a>: a blank competing hypotheses chart and evidence convergence map.</li>
+    </ul>
+    <p>Every case also has <a href="{{r}}cases/index.html">printable evidence cards and a student handout</a>.</p>
+  </div>
 
   <h2>Teaching routines</h2>
   <ol class="routines">
     <li><h3>Historical or experimental?</h3>
       <p>Give small groups a stack of cards, each describing a real scientific question, such as "Does fertilizer increase bean plant growth?" or "What caused the dinosaurs to go extinct?" Groups sort the cards into questions answered mainly by experiments and questions answered mainly by reasoning from traces, then explain their choices. Expect debate. Many real questions use both, and that's the point.</p>
-      <p><em>Good for:</em> opening a unit, and surfacing the common idea that experiments are the only real science.</p></li>
+      <p><em>Good for:</em> opening a unit, and surfacing the common idea that experiments are the only real science.</p>
+      <p class="get-it"><a href="{{r}}resources/card-sort.html">Get the card sort: 18 printable question cards and a teacher key</a></p></li>
     <li><h3>"What traces would we expect to find if...?"</h3>
-      <p>Before showing any evidence, pose a hypothesis and ask what it predicts. "If a giant earthquake struck the Pacific Northwest 300 years ago, what would we expect to find today?" Students list the traces they'd expect (drowned trees, buried soils, sand layers, records of a tsunami somewhere else), then compare their list with what scientists actually found. This is retrodiction, and it shows students that hypotheses about the past make testable predictions.</p></li>
+      <p>Before showing any evidence, pose a hypothesis and ask what it predicts. "If a giant earthquake struck the Pacific Northwest 300 years ago, what would we expect to find today?" Students list the traces they'd expect (drowned trees, buried soils, sand layers, records of a tsunami somewhere else), then compare their list with what scientists actually found. This is retrodiction, and it shows students that hypotheses about the past make testable predictions.</p>
+      <p class="get-it"><a href="{{r}}resources/what-traces.html">Get the student sheet and a starting hypothesis for every case</a></p></li>
     <li><h3>Competing hypotheses chart</h3>
-      <p>Keep a running chart with one column for each hypothesis and one row for each piece of evidence. Students mark whether each piece of evidence supports a hypothesis, contradicts it, or doesn't help tell them apart. The chart keeps multiple working hypotheses in play and stops the class from settling too early on the first idea that fits.</p></li>
+      <p>Keep a running chart with one column for each hypothesis and one row for each piece of evidence. Students mark whether each piece of evidence supports a hypothesis, contradicts it, or doesn't help tell them apart. The chart keeps multiple working hypotheses in play and stops the class from settling too early on the first idea that fits.</p>
+      <p class="get-it"><a href="{{r}}templates.html">Get the blank chart</a></p></li>
     <li><h3>Evidence convergence map</h3>
-      <p>Have students draw each independent line of evidence as an arrow pointing toward the explanation it supports. When arrows from very different sources (tree rings, sediment layers, written records from another continent) point to the same conclusion, students can see consilience at work and explain why that agreement is more convincing than any single line of evidence.</p></li>
+      <p>Have students draw each independent line of evidence as an arrow pointing toward the explanation it supports. When arrows from very different sources (tree rings, sediment layers, written records from another continent) point to the same conclusion, students can see consilience at work and explain why that agreement is more convincing than any single line of evidence.</p>
+      <p class="get-it"><a href="{{r}}templates.html#map">Get the blank map</a></p></li>
     <li><h3>Model, then revise</h3>
-      <p>Ask students to draw an initial model that explains a puzzling trace, then revise it as new evidence arrives. Keeping every version shows how explanations of the past are built and improved over time. This routine draws on model-based inquiry, in which students develop, test, and revise models of phenomena. For full units built this way, see <em>Model-Based Inquiry in Biology</em> (NSTA Press, 2023).</p></li>
+      <p>Ask students to draw an initial model that explains a puzzling trace, then revise it as new evidence arrives. Keeping every version shows how explanations of the past are built and improved over time. This routine draws on model-based inquiry, in which students develop, test, and revise models of phenomena. For full units built this way, see <em>Model-Based Inquiry in Biology</em> (NSTA Press, 2023).</p>
+      <p class="get-it"><a href="{{r}}resources/model-revise.html">Get the three-round modeling sheet and a worked Cascadia example</a></p></li>
     <li><h3>Trace of the Month</h3>
       <p>Once a month, post a single photo of a trace from the past with no explanation. Students write what they notice, what they think happened, and what other evidence would help them decide. At the end of the month, reveal what scientists think and how they know.</p>
       {figure("{USGS}thumbnails/image/Glen%20Canyon18.jpg", "A block of sandstone with ripple marks on its surface", "Ripple marks in Jurassic sandstone of the Carmel Formation near Page, Arizona. USGS Geology and Ecology of National Parks (public domain).")}
-      <p>These ripple marks make a good first trace. Did water or wind make them, and how could we tell? (Hint: compare them with ripples forming today on a beach or a dune. That's analogical reasoning.)</p></li>
+      <p>These ripple marks make a good first trace. Did water or wind make them, and how could we tell? (Hint: compare them with ripples forming today on a beach or a dune. That's analogical reasoning.)</p>
+      <p class="get-it"><a href="{{r}}resources/trace-of-the-month.html">Get nine traces to project, with reveals and a response sheet</a></p></li>
   </ol>
 
   <h2>Start with a case</h2>
@@ -601,6 +619,7 @@ def classroom(page):
     <li><strong>Transfer.</strong> "Here's a trace you haven't seen before. Propose two explanations and describe the evidence that would tell them apart."</li>
   </ul>
   <p>Strong answers name specific evidence, explain how it connects to the explanation, and acknowledge what remains uncertain. Students don't need to use the formal names of the strategies to reason well.</p>
+  <p class="get-it"><a href="{{r}}resources/assessment.html">Get printable exit tickets for each strategy and a four-level rubric</a></p>
 
   <div class="callout">
     <h3>A note on teaching contested topics</h3>

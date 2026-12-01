@@ -233,5 +233,7 @@ import hs_pages  # noqa: E402
 hs_pages.build(page)
 import method_page  # noqa: E402
 method_page.build(page)
+import classroom_resources  # noqa: E402
+classroom_resources.build(page)
 
 print("Built.")
