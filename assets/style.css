@@ -624,3 +624,15 @@ aside.callout h3 { margin-top: 0; }
 .res-meta { font-family: var(--font-head); font-size: 0.85rem; color: var(--ink-soft); margin: 0.15rem 0 0.35rem; }
 .res-note { font-size: 0.97rem; line-height: 1.5; }
 @media print { .resources a::after { content: " (" attr(href) ")"; font-size: 0.75em; word-break: break-all; } }
+
+/* ---------- What about "the scientific method"? ---------- */
+.poster-fig { margin: 0.5rem 0 2rem; }
+.poster { max-width: 340px; background: #fdf8e8; border: 1.5px solid var(--ink); padding: 1rem 1.2rem 1.1rem; box-shadow: 5px 5px 0 #e2d8bd; transform: rotate(-1.2deg); }
+.poster-title { font-family: var(--font-head); font-weight: 780; font-size: 1.15rem; text-align: center; margin: 0 0 0.7rem; }
+.poster ol { list-style: none; margin: 0; padding: 0; }
+.poster li { font-family: var(--font-head); font-size: 0.98rem; padding: 0.42rem 0.6rem; border: 1px solid #b9ad97; background: #fff; display: flex; gap: 0.6rem; align-items: center; }
+.poster li + li { margin-top: 1.2rem; position: relative; }
+.poster li + li::before { content: ""; position: absolute; left: 50%; top: -1.05rem; height: 0.85rem; border-left: 2px solid #8d8371; }
+.poster li + li::after { content: ""; position: absolute; left: calc(50% - 5px); top: -0.4rem; border: 5px solid transparent; border-top-color: #8d8371; border-bottom: 0; }
+.poster li span { font-weight: 780; color: #9b8460; }
+.poster-fig figcaption { margin-top: 1rem; max-width: 60ch; }

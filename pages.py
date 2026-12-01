@@ -600,6 +600,7 @@ def classroom(page):
     <h3>A note on teaching contested topics</h3>
     <p>Some historical sciences, especially evolution and the age of the Earth, can feel controversial to students and families. Focusing on <em>how</em> scientists know, not just <em>what</em> they've concluded, often helps. Students can examine the evidence and reasoning for themselves, and the question shifts from "Do you believe this?" to "What does the evidence support, and how strongly?" Starting with less charged cases, such as Cascadia or Meteor Crater, lets students practice the reasoning before applying it to topics that may feel more personal.</p>
     <p><a href="{{r}}pushback.html">When students push back: responses to common challenges</a></p>
+    <p><a href="{{r}}scientific-method.html">What about “the scientific method”? Where the five steps came from, and what to teach instead</a></p>
   </div>
   <p class="credit">Image credits: Grand Canyon rock layers (banner) and Glen Canyon ripple marks, USGS Geology and Ecology of National Parks. Both public domain.</p>
 </div>

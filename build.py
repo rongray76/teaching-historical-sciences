@@ -230,5 +230,7 @@ import about  # noqa: E402
 about.build(page)
 import hs_pages  # noqa: E402
 hs_pages.build(page)
+import method_page  # noqa: E402
+method_page.build(page)
 
 print("Built.")
