@@ -490,3 +490,12 @@ nav.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.5rem;
 nav.jump a { font-family: var(--font-head); font-size: 0.92rem; border: 1px solid var(--ink); padding: 0.3rem 0.65rem; text-decoration: none; color: var(--ink); background: var(--paper); }
 nav.jump a:hover { background: var(--stone); }
 aside.callout h3 { margin-top: 0; }
+
+/* ---------- Footer layout ---------- */
+
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 2.5rem; }
+.footer-name, .footer-head { font-family: var(--font-head); font-weight: 650; color: var(--ink); margin: 0 0 0.6rem; }
+.footer-links ul { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin: 0 0 0.45rem; }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
