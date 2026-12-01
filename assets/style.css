@@ -472,3 +472,21 @@ a.layer:hover .label::after { border-color: var(--ink); right: 0.8rem; }
 .challenge h3 { font-size: 1.2rem; margin: 0 0 0.7rem; }
 .challenge .try { background: var(--stone); border-left: 4px solid var(--field-blue); padding: 0.75rem 1rem; }
 .cite-block { font-family: var(--font-head); font-size: 0.98rem; background: var(--stone); border: 1px solid var(--rule); padding: 0.8rem 1rem; }
+
+/* ---------- Strategy list and toolkit ---------- */
+
+.prose ul.strategy-list { list-style: none; padding: 0; margin: 1rem 0 1.5rem; border-top: 1px solid var(--rule); }
+.prose ul.strategy-list li { margin: 0; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 15rem 1fr; column-gap: 1.2rem; row-gap: 0.15rem; }
+.strategy-list .sname { font-family: var(--font-head); font-weight: 650; }
+.strategy-list a { grid-row: span 2; }
+.strategy-list .sq { font-style: italic; color: var(--ink-soft); }
+@media (max-width: 640px) { .prose ul.strategy-list li { grid-template-columns: 1fr; } .strategy-list a { grid-row: auto; } }
+.next-link { margin: 1.2rem 0 0.6rem; }
+.strategy h2 { margin-top: 0; font-size: 1.5rem; scroll-margin-top: 1rem; }
+.strategy { scroll-margin-top: 1rem; }
+.squestion { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; color: var(--field-blue); margin: -0.2rem 0 0.9rem; }
+.smeta { font-size: 0.93rem; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+nav.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.5rem; }
+nav.jump a { font-family: var(--font-head); font-size: 0.92rem; border: 1px solid var(--ink); padding: 0.3rem 0.65rem; text-decoration: none; color: var(--ink); background: var(--paper); }
+nav.jump a:hover { background: var(--stone); }
+aside.callout h3 { margin-top: 0; }

@@ -120,9 +120,33 @@ def specimen_grid(slug, body):
     return body[:m.start()] + m.group(1) + f'<ul class="specimens">{cards}</ul>' + body[m.end():]
 
 
+STRATEGY_LINKS = {
+    "Multiple working hypotheses": "hypotheses", "Abduction": "abduction",
+    "Analogical reasoning": "analogy", "Reasoning from analogy": "analogy",
+    "Consilience": "consilience", "Consilience of evidence": "consilience",
+    "Retrodiction": "retrodiction", "Narrative reasoning": "narrative",
+    "Model-based reasoning": "models", "Model-based inference": "models",
+}
+RENAME = {"Analogical reasoning": "Reasoning from analogy", "Model-based reasoning": "Model-based inference",
+          "Consilience": "Consilience of evidence"}
+
+
+def _link_strategies(body):
+    import re
+
+    def sub(m):
+        name = m.group(1)
+        if name not in STRATEGY_LINKS:
+            return m.group(0)
+        label = RENAME.get(name, name)
+        return f'<li><strong><a href="{{r}}toolkit.html#{STRATEGY_LINKS[name]}">{label}</a>:</strong>'
+    return re.sub(r'<li><strong>([^<:]+):</strong>', sub, body)
+
+
 def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
     items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
+    body = _link_strategies(body)
     if "<h2>Reasoning at work</h2>" in body:
         body = body.replace("<h2>Reasoning at work</h2>", "<h2>The evidence, converging</h2>\n" + conv_map(slug) + "\n    <h2>Reasoning at work</h2>", 1)
     fig = hero_figure or f'<figure class="case-photo"><img src="{hero}" alt="{hero_alt}">{f"<figcaption>{hero_caption}</figcaption>" if hero_caption else ""}</figure>'
@@ -171,7 +195,6 @@ def figure(src, alt, caption, cls="wide-figure"):
 
 
 def build(page):
-    what_are(page)
     cascadia(page)
     mitochondria(page)
     dinosaurs(page)
@@ -182,129 +205,6 @@ def build(page):
 
 
 # ===================================================================== What are
-
-TOOLS = [
-    ("retrodiction", "Retrodiction: reasoning from traces back to causes",
-     "{WIKI}2/2b/Tiktaalik_roseae_life_restor.jpg",
-     "Illustration of Tiktaalik, a fish with sturdy fins, resting in shallow water",
-     "Tiktaalik roseae. Illustration: Zina Deretsky, National Science Foundation (public domain).",
-     "Retrodiction means inferring what must have happened in the past from evidence in the present. It also works forward: if a past event really happened, it should have left other traces we haven't found yet, so scientists go looking for them.",
-     "In the 2000s, paleontologists reasoned that if fish evolved into four-legged land animals, there should be in-between forms in rocks of just the right age and type. They searched 375-million-year-old river deposits in the Canadian Arctic and found <em>Tiktaalik</em>, a fish with a neck, sturdy fins, and wrist-like bones.",
-     "Ask \"If this really happened, what else would we expect to find?\" before you show them more evidence."),
-    ("abduction", "Abduction: inference to the best explanation",
-     KPG, "A thin dark layer of rock between lighter layers, with a hand for scale",
-     "The Cretaceous&ndash;Paleogene boundary. Photo: Federal Highway Administration (public domain).",
-     "Abduction means asking which possible explanation best accounts for the evidence we have. It's how scientists move from puzzling observations to a hypothesis worth testing.",
-     "In 1980, scientists found a thin clay layer at the boundary where dinosaur fossils disappear, unusually rich in iridium, an element rare on Earth's surface but common in asteroids. The best explanation they could find was a massive asteroid impact.",
-     "Have students list every explanation they can think of, then ask which one explains the most evidence with the fewest extra assumptions."),
-    ("consilience", "Consilience: many lines of evidence pointing the same way",
-     "{USGS}media/images/Sediment%20core%20with%20tsunami%20deposit%20detail%20annotated.png",
-     "A sediment core with a labeled sand layer left by a tsunami",
-     "Sediment core with a tsunami deposit, Salmon River estuary, Oregon. USGS (public domain).",
-     "Consilience happens when independent kinds of evidence, gathered in different ways by different people, all point to the same conclusion. It's one of the strongest forms of support in all of science, because it would be very unlikely for unrelated evidence to agree by coincidence.",
-     "The date of the last great Cascadia earthquake, January 1700, rests on drowned forests whose tree rings stop in 1699, buried marsh soils and tsunami sand along the coast, written records of a mysterious tsunami in Japan, and oral histories from Indigenous peoples of the Pacific Northwest.",
-     "Keep an \"evidence convergence map\" on the wall: the explanation in the center, with each new line of evidence drawn as an arrow pointing to it."),
-    ("hypotheses", "Multiple working hypotheses: keeping more than one idea alive",
-     "{WIKI}9/95/Eugene_Shoemaker_at_Meteor_Crater_1.jpg",
-     "Geologist Eugene Shoemaker standing on the rim of Meteor Crater",
-     "Eugene Shoemaker at Meteor Crater. USGS (public domain).",
-     "Geologist T. C. Chamberlin argued in 1890 that scientists should develop several competing explanations at once, instead of falling in love with their first idea. Each hypothesis suggests different evidence to look for, and that sharpens the investigation.",
-     "In 1891, USGS geologist G. K. Gilbert studied the giant crater near Winslow, Arizona, and concluded it was probably a volcanic steam explosion. Others argued it was caused by an impact. In 1960, Eugene Shoemaker and colleagues found coesite there, a form of silica that only forms under extreme pressures, and Meteor Crater became the first crater on Earth confirmed as an impact site.",
-     "Post a \"competing hypotheses\" chart at the start of a unit and add evidence for or against each idea as the unit goes on. Resist declaring a winner too early."),
-    ("models", "Model-based reasoning: building and testing models of the past",
-     SUBSIDENCE, "Three-panel diagram showing a coastal marsh dropping, a tsunami spreading sand, and tidal silt burying it",
-     "Subsidence and tsunami sand, Salmon River estuary. USGS, modified from Atwater et al. (2005) (public domain).",
-     "Scientists build models (diagrams, computer simulations, family trees of species) that represent how a past event or process might have worked. Then they check whether the model's predictions match the real evidence.",
-     "Scientists modeled how a tsunami would cross the Pacific from different-sized earthquakes off the Pacific Northwest. Only a quake of about magnitude 9 produced waves as large as those recorded in Japan in 1700. The diagram is a model too: it lays out the sequence scientists infer at Oregon's Salmon River estuary, where the land dropped, a tsunami spread sand across the marsh, and tidal silt later buried it.",
-     "Have students draw a model of what they think happened, then revise it as new evidence comes in. The revisions are the learning."),
-    ("analogy", "Analogical reasoning: using the present to understand the past",
-     "{USGS}thumbnails/image/Sidebar2_DrownedForestAlaska-1.jpg",
-     "Dead trees standing in a tidal marsh in Alaska",
-     "Forest drowned by the 1964 earthquake, Girdwood, Alaska. USGS (public domain).",
-     "Scientists use processes they can observe today as analogs for past events. Since we can't watch the past, we study similar things happening now.",
-     "To understand Cascadia, geologists studied the 1964 Alaska earthquake, where they could see coastal land drop suddenly and saltwater kill forests, like the drowned forest at Girdwood. That gave them a living example of what to look for along the Washington coast.",
-     "Ask \"Where could we see something like this happening today?\" Ripples on a beach or in a stream are an analog for ripple marks in ancient sandstone."),
-    ("narrative", "Narrative reasoning: building a causal story",
-     OPENSTAX, "Diagram of an ancestral cell taking in bacteria that become mitochondria and chloroplasts",
-     "Endosymbiotic theory. Diagram: OpenStax Biology (CC BY 4.0).",
-     "Historical explanations often take the form of a story: a sequence of events, each causing the next. A good scientific narrative has to fit every piece of evidence in the right order, and each step has to be physically possible.",
-     "The story of endosymbiosis runs like this. A large cell engulfed a bacterium, the bacterium survived inside it, and over many generations the two became dependent on each other until the bacterium became a mitochondrion. Each step is backed by evidence, such as mitochondria having their own DNA and dividing on their own like bacteria.",
-     "Have students sequence events on a timeline and justify each link with a piece of evidence. \"Because...\" is the key word."),
-]
-
-
-def what_are(page):
-    tools = ""
-    for _id, title, img, alt, cap, what, action, students in TOOLS:
-        tools += f"""
-  <article class="tool" id="{_id}">
-    {figure(img, alt, cap, "tool-figure")}
-    <div>
-      <h3>{title}</h3>
-      <p><strong>What it is.</strong> {what}</p>
-      <p><strong>In action.</strong> {action}</p>
-      <p><strong>With students.</strong> {students}</p>
-    </div>
-  </article>"""
-
-    compare = table(
-        ["", "Experimental sciences", "Historical sciences"],
-        [["Typical question", "What happens when...? (general patterns and laws)", "What happened here, and why? (particular past events)"],
-         ["Can you rerun it?", "Yes. Set up the conditions and repeat.", "No. The event happened once."],
-         ["Main evidence", "Results of controlled experiments", "Traces left in the present: fossils, rock layers, DNA, records"],
-         ["How ideas are tested", "Manipulate variables and see whether predictions hold", "Look for new traces each explanation predicts, and see which explanation fits all the evidence best"],
-         ["What makes a conclusion strong", "Results that can be replicated", "Many independent lines of evidence pointing to the same answer"],
-         ["Example fields", "Much of chemistry, physics, and lab biology", "Geology, paleontology, evolutionary biology, cosmology, climate science"]])
-
-    page("historical-sciences.html", "What are the historical sciences? | Teaching the Historical Sciences", f"""
-<div class="case-head">
-  <h1>What are the historical sciences?</h1>
-  <p class="dek">How scientists build strong knowledge about events no one saw and no one can repeat.</p>
-</div>
-<div class="prose">
-  <p>Some scientific questions can be answered by setting up an experiment: change one variable, control the others, and see what happens. But many of science's biggest questions can't be. How did the Grand Canyon form? Why did the dinosaurs disappear? Where did the structures inside our cells come from? When did the last great earthquake strike the Pacific Northwest?</p>
-  <p>These questions are about particular events in the past. They happened once, and we can't rerun them. Fields that tackle questions like these, including geology, paleontology, evolutionary biology, cosmology, climate science, and archaeology, are often called the historical sciences.</p>
-  <p>Historical scientists work like detectives with a very large toolkit. They start from traces, the evidence the past left behind in rocks, fossils, DNA, ice, starlight, and even human records and stories. Then they reason backward to the causes that best explain those traces. This kind of reasoning is different from experimental reasoning, but it's not weaker. It has its own strategies for testing ideas and its own standards for what counts as strong evidence.</p>
-
-  <h2>Two ways of doing science</h2>
-  {compare}
-  <p>One important caution: this table is a simplification. Real fields mix both kinds of reasoning. Geologists run lab experiments on how sediments settle; physicists reconstruct the early universe from its traces. The point isn't to sort sciences into two boxes. It's to see that science has more than one way of knowing, and that each has its own logic and its own rigor.</p>
-
-  <h2>The reasoning toolkit</h2>
-  <p>Historical scientists rely on a set of reasoning strategies. None of them is unique to the historical sciences, but together they make it possible to build strong conclusions about the past. For each one, you'll find what it is, an example of it in action, and what it looks like with students.</p>
-</div>
-<div class="tools">{tools}
-</div>
-<div class="prose">
-  <h2>"But you can't test the past!"</h2>
-  <p>This is one of the most common objections to the historical sciences, and one of the most misunderstood. Historical scientists can't rerun the past, but they test their ideas all the time. Here's how.</p>
-  <p><strong>They predict evidence no one has found yet.</strong> If an explanation is right, it implies there should be traces we haven't seen. <em>Tiktaalik</em> was found because scientists predicted where and in what kind of rock to look. After the asteroid impact hypothesis was proposed in 1980, scientists predicted a huge crater of the right age must exist somewhere. Around 1990, they identified it: the Chicxulub crater, buried beneath Mexico's Yucat&aacute;n Peninsula.</p>
-  {figure(CHICXULUB, "Shaded relief map of the Yucatan Peninsula with a faint curved trough marking the buried crater rim", "The rim of the buried Chicxulub crater shows up as a faint curved trough on the Yucat&aacute;n Peninsula. NASA/JPL (public domain).")}
-  <p><strong>They look for a smoking gun.</strong> Big past events leave many traces, and some of those traces can only be explained by one hypothesis. Philosopher Carol Cleland calls these smoking guns. Finding one, like the high-pressure mineral coesite at Meteor Crater, can settle a debate.</p>
-  <p><strong>They demand consilience.</strong> A single piece of evidence might be misleading. But when fossils, rock layers, DNA, and radiometric dating all tell the same story, the explanation becomes extremely hard to doubt.</p>
-  <p>Historical science doesn't produce weaker knowledge than experimental science. It produces knowledge in a different way, and some of its conclusions, like the age of Earth or the shared ancestry of all living things, are among the most strongly supported ideas in science.</p>
-
-  <h2>Why this matters for your students</h2>
-  {figure("{USGS}media/images/USGS%20scientists%20SeanPaul%20La%20Selle%20and%20Jason%20Padgett%20collecting%20sediment%20cores%20at%20the%20Salmon%20River%20estuary%2C%20Oregon.png", "Two scientists collecting sediment cores in a tidal marsh", "USGS scientists SeanPaul La Selle and Jason Padgett collecting sediment cores at the Salmon River estuary, Oregon. USGS (public domain).")}
-  <p>When students learn that science only means experiments, they may conclude that evolution, Earth's history, or climate science are "just theories" or guesses. Understanding how historical scientists reason helps students:</p>
-  <ul>
-    <li>see the full range of how science builds knowledge</li>
-    <li>evaluate claims about the past, from natural hazards to climate change</li>
-    <li>recognize that careful reasoning from evidence is rigorous, even without a lab</li>
-    <li>appreciate that many communities, including Indigenous peoples, have long kept careful knowledge of past events</li>
-  </ul>
-
-  <h2>Want to go deeper?</h2>
-  <ul class="sources">
-    <li>Cleland, C. E. (2002). Methodological and epistemic differences between historical science and experimental science. <em>Philosophy of Science, 69</em>(3), 474&ndash;496.</li>
-    <li>Currie, A. (2018). <em>Rock, bone, and ruin: An optimist's guide to the historical sciences.</em> MIT Press.</li>
-    <li>Gray, R. (2014). The distinction between experimental and historical sciences as a framework for improving classroom inquiry. <em>Science Education, 98</em>(2), 327&ndash;341.</li>
-    <li>Gray, R. E. (2025). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education.</em></li>
-    <li>Gray, R. E. (2026). Beyond representation: Epistemic justice in science education through the historical sciences and Indigenous knowledge. <em>Science &amp; Education.</em></li>
-  </ul>
-</div>
-""", description="An introduction to the historical sciences and the reasoning strategies scientists use to know the past.")
-
 
 # ===================================================================== Cascadia
 

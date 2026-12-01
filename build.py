@@ -197,5 +197,7 @@ import reading  # noqa: E402
 reading.build(page)
 import about  # noqa: E402
 about.build(page)
+import hs_pages  # noqa: E402
+hs_pages.build(page)
 
 print("Built.")
