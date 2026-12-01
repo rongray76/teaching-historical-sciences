@@ -439,7 +439,7 @@ a.layer:hover .label::after { border-color: var(--ink); right: 0.8rem; }
 .inside { padding-top: 1rem; }
 .inside h2 { margin: 0 0 0.4rem; }
 .inside-dek { max-width: 60ch; margin: 0 0 1.5rem; }
-.inside-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ink); counter-reset: step; }
+.inside-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ink); counter-reset: step; }
 .inside-steps li { padding: 1rem 1rem 1.1rem; border-left: 1px solid var(--rule); counter-increment: step; }
 .inside-steps li:first-child { border-left: 0; }
 .inside-steps li::before { content: counter(step); display: block; font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; color: var(--field-blue); line-height: 1; margin-bottom: 0.5rem; }
@@ -575,3 +575,27 @@ aside.callout h3 { margin-top: 0; }
 .hb-dot.cousin { fill: #fff; }
 .hb-name { font-family: var(--font-head); font-weight: 700; font-size: 13.5px; fill: var(--ink); font-style: italic; }
 .hb-note { font-family: var(--font-head); font-size: 11.5px; fill: var(--ink); }
+
+/* ---------- Home: reasoning toolkit band ---------- */
+.toolkit-band { background: var(--ink); color: #fff; padding: 3rem 0 3.2rem; margin: 0 0 3rem; }
+.tk-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 2.5rem; align-items: end; margin-bottom: 1.8rem; }
+.tk-head h2 { color: #fff; margin: 0; font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.05; }
+.tk-head p { margin: 0; color: #d6dde0; max-width: 62ch; }
+.tk-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.28); border-left: 1px solid rgba(255,255,255,0.28); }
+.tk-grid li { border-right: 1px solid rgba(255,255,255,0.28); border-bottom: 1px solid rgba(255,255,255,0.28); }
+.tk-grid a { display: flex; flex-direction: column; height: 100%; padding: 1.15rem 1.15rem 1.1rem; color: #fff; text-decoration: none; }
+.tk-grid a:hover { background: rgba(255,255,255,0.07); }
+.tk-grid a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.tk-q { font-family: var(--font-body); font-style: italic; font-size: 1.12rem; line-height: 1.35; margin-bottom: 1rem; }
+.tk-name { font-family: var(--font-head); font-weight: 700; font-size: 0.98rem; margin-top: auto; }
+.tk-n { font-family: var(--font-head); font-size: 0.82rem; color: #aebbc1; margin-top: 0.2rem; }
+.tk-more a { background: var(--field-blue); }
+.tk-more a:hover { background: var(--field-blue-dark); }
+.tk-more .tk-q { font-style: normal; font-family: var(--font-head); font-size: 1rem; }
+.tk-more .tk-name::after { content: " \203A"; }
+@media (max-width: 960px) {
+  .tk-head { grid-template-columns: 1fr; gap: 0.8rem; }
+  .tk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) { .tk-grid { grid-template-columns: 1fr; } }
+.nowrap { white-space: nowrap; }

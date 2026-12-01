@@ -103,19 +103,44 @@ STRATA = """
 </figure>
 """
 
+def _toolkit_band():
+    from hs_pages import STRATEGIES
+    from case_reasoning import REASONING
+    items = ""
+    for s in STRATEGIES:
+        anchor, name, question = s[0], s[1], s[2]
+        n = sum(1 for _, (spot, cards, _n) in REASONING.items() if any(a == anchor for a, _t in cards))
+        items += (f'\n    <li><a href="{{r}}toolkit.html#{anchor}"><span class="tk-q">{question}</span>'
+                  f'<span class="tk-name">{name}</span><span class="tk-n">Used in {n} of {len(REASONING)} cases</span></a></li>')
+    return f"""
+<section class="toolkit-band" aria-labelledby="toolkit-h">
+  <div class="wrap">
+    <div class="tk-head">
+      <h2 id="toolkit-h">The reasoning toolkit</h2>
+      <p>Historical scientists can't rerun the past, so they rely on a set of reasoning strategies to test their ideas. These seven are the heart of this site. Each one comes with a question students can learn to ask, and every case study shows which strategies it uses.</p>
+    </div>
+    <ol class="tk-grid">{items}
+    <li class="tk-more"><a href="{{r}}toolkit.html"><span class="tk-q">See all seven, with examples, classroom ideas, and pitfalls to watch for</span><span class="tk-name">Open the toolkit</span></a></li>
+    </ol>
+  </div>
+</section>
+"""
+
+TOOLKIT_BAND = _toolkit_band()
+
 page("index.html", "Teaching the Historical Sciences", f"""
 <section class="hero">
   <div class="intro">
     <h1>How can we know what happened when no one was there?</h1>
-    <p class="lede">How scientists reconstruct the past from the traces it left behind, and how to bring that reasoning into your classroom.</p>
-    <p class="offer">Free case studies, student handouts, printable evidence cards, and classroom templates for grades 6–12.</p>
-    <p class="actions"><a class="button" href="{{r}}cases/index.html">Browse the cases</a><a class="button secondary" href="{{r}}classroom.html">Get classroom materials</a></p>
+    <p class="lede">How scientists reconstruct the past from the traces it left behind, and how to teach the reasoning strategies that make it work.</p>
+    <p class="offer">A reasoning toolkit, free case studies, student handouts, printable evidence cards, and classroom templates for <span class="nowrap">grades 6–12</span>.</p>
+    <p class="actions"><a class="button" href="{{r}}toolkit.html">Open the reasoning toolkit</a><a class="button secondary" href="{{r}}cases/index.html">Browse the cases</a></p>
     <p>Along the Washington coast stand forests of dead cedar trees, killed all at once when the land suddenly dropped and seawater rushed in. In Japan, records from January 1700 describe a tsunami that arrived with no earthquake felt anywhere nearby. In the cells of every plant and animal are tiny structures with their own DNA, strikingly similar to bacteria.</p>
     <p>No one watched these events unfold. Yet scientists have pieced together what happened, with remarkable confidence. They didn't do it with controlled experiments. They did it by reading the traces the past left behind, testing competing explanations, and looking for independent lines of evidence that point to the same answer. That's the work of the historical sciences.</p>
   </div>
   {STRATA}
 </section>
-
+{TOOLKIT_BAND}
 <section class="wrap inside" aria-labelledby="inside-h">
   <h2 id="inside-h">Inside every case</h2>
   <p class="inside-dek">Each case follows a real scientific puzzle the way scientists worked it out, so students can reason through it themselves.</p>
@@ -124,6 +149,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
     <li><h3>The traces</h3><p>The clues the past left behind, one card per line of evidence.</p></li>
     <li><h3>Competing explanations</h3><p>The hypotheses scientists actually argued over, and why most were ruled out.</p></li>
     <li><h3>The evidence, converging</h3><p>A map showing how evidence from different fields points to one answer.</p></li>
+    <li><h3>The reasoning</h3><p>The toolkit strategies the scientists used, with one or two in the spotlight.</p></li>
     <li><h3>In the classroom</h3><p>A ready-to-print student handout, evidence cards, and blank charts.</p></li>
   </ol>
   <p class="inside-link"><a href="{{r}}cases/cascadia.html">See a full example: the Cascadia earthquake</a></p>
@@ -134,7 +160,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
     <div class="path">
       <img src="{USGS}thumbnails/image/trilobite%201.jpg" alt="A trilobite fossil next to a centimeter scale">
       <h2><a href="{{r}}historical-sciences.html">Learn the ideas</a></h2>
-      <p>How do geologists, paleontologists, evolutionary biologists, and cosmologists build knowledge about the past? Explore the reasoning strategies that make the historical sciences rigorous.</p>
+      <p>How do geologists, paleontologists, evolutionary biologists, and cosmologists build knowledge about the past? Start with what the historical sciences are, then dig into the <a href="{{r}}toolkit.html">reasoning toolkit</a>.</p>
     </div>
     <div class="path">
       <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Mitochondria,_mammalian_lung_-_TEM.jpg" alt="Electron micrograph of two mitochondria with folded inner membranes">
