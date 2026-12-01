@@ -2,6 +2,15 @@
 
 # slug: (spotlight anchors, [(anchor, how it shows up in this case)], assumption note or "")
 REASONING = {
+    "big-bang": (["hypotheses", "retrodiction"], [
+        ("hypotheses", "For nearly twenty years, two serious models of the universe were tested side by side. Each predicted different traces, so astronomers designed observations, like counting radio sources, that could tell them apart."),
+        ("retrodiction", "In 1948, Alpher and Herman reasoned that if the universe began hot, a faint glow from that beginning should still fill the sky, cooled to a few degrees above absolute zero. Seventeen years later it was found, and the Princeton group was already building a detector to look for it."),
+        ("abduction", "Penzias and Wilson had a signal they couldn't explain. A hot beginning was the explanation that made sense of it, and it became a smoking gun: the Steady State had no natural way to produce a glow that is the same in every direction."),
+        ("consilience", "Galaxies moving apart, radio counts, quasars, the amount of helium, and the microwave background came from different instruments and different sciences. All of them point to a universe that has changed over time."),
+        ("models", "Turning an antenna's hiss into a temperature required a model of every other possible source of noise, from the atmosphere to the pigeons. Reading the COBE spectrum required a model of how a glowing body gives off light."),
+        ("analogy", "The leftover glow behaves like the light from a hot object that has cooled, like an electric stove burner fading from red to dark. Classroom analogies for expansion, like raisins in rising bread, help too, as long as students see where they break down."),
+        ("narrative", "Scientists tell the history of the universe as a sequence: a hot, dense state; helium and other light elements forming in the first minutes; the glow released when the universe cooled enough for light to travel freely; and galaxies forming later."),
+    ], "For twenty years, the age problem counted against the Big Bang. It rested on an assumption about how bright a certain kind of star is, and when Walter Baade corrected that assumption in 1952, the problem began to disappear. Ask students: when evidence counts against an idea, could the evidence itself rest on a wrong assumption?"),
     "meteor-crater": (["hypotheses", "abduction"], [
         ("hypotheses", "Gilbert tested a volcanic eruption, a steam explosion, and an impact side by side instead of chasing a favorite. When his tests seemed to rule out the impact, he called the steam explosion the only surviving explanation."),
         ("abduction", "Once scientists understood that a fast meteorite mostly vaporizes, an impact was the one explanation that accounted for everything at once: the iron fragments, the overturned rim, the missing volcanic rock, and later the coesite. Coesite acted as a smoking gun."),

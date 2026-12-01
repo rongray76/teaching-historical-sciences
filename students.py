@@ -5,6 +5,31 @@ from cards import CARDS
 USGS = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/"
 
 STUDENT = {
+    "big-bang": dict(
+        title="The Hiss From Everywhere",
+        question="Did the universe have a beginning?",
+        img="../assets/img/wmap-9yr-microwave-sky.jpg",
+        alt="Oval map of the whole sky in microwaves, speckled with warmer and cooler spots",
+        credit="The whole sky in microwaves, measured by NASA's WMAP satellite. NASA/WMAP Science Team (public domain).",
+        story=[
+            "In the late 1920s, astronomers discovered something surprising. Galaxies far away from us are moving away, and the farther away a galaxy is, the faster it moves. The universe is getting bigger.",
+            "That raised a big question about the past. If galaxies are spreading apart today, what was the universe like long ago? By 1948, scientists had two very different answers. One said everything was once packed together, hot and dense, and the universe has been expanding and cooling ever since. The other said the universe has always looked the same. As it expands, new matter slowly appears to fill the gaps, so it never had a beginning.",
+            "Nobody can go back and watch the universe's history. So how could scientists decide which idea was right?",
+        ],
+        explanations=[
+            ("Big Bang", "The universe began hot and dense and has been expanding and cooling ever since."),
+            ("Steady State", "The universe has always looked the same. New matter forms as it expands, so it has no beginning."),
+        ],
+        conclusion=[
+            "In 1948, Ralph Alpher and Robert Herman predicted that if the universe began hot, a faint glow from that beginning should still fill the sky. Most people thought it would be too faint to ever detect, and the idea was forgotten.",
+            "Meanwhile, evidence piled up that the universe had changed over time. Radio telescopes found more distant galaxies than a never-changing universe should have. Quasars turned up only far away, in the distant past. And the amount of helium matched what a hot beginning would make.",
+            "Then, in 1965, Arno Penzias and Robert Wilson found a faint hiss coming from every direction in the sky. They even removed pigeons from their antenna, but the hiss stayed. Scientists at nearby Princeton, who were building an instrument to search for the glow, realized what it was. In 1990, a NASA satellite showed the glow had exactly the pattern a hot beginning predicts. Today, scientists agree the universe expanded from a hot, dense state about 13.8 billion years ago.",
+        ],
+        debated="How fast is the universe expanding? Two of the best ways to measure it give different answers, and scientists don't yet know why.",
+        words=[("galaxy", "a huge group of billions of stars"), ("expand", "to get bigger and spread out"),
+               ("microwaves", "a kind of light our eyes can't see"), ("helium", "a light gas, the second most common element in the universe"),
+               ("spectrum", "the pattern of light spread out by color or wavelength")],
+    ),
     "meteor-crater": dict(
         title="The Crater in the Desert",
         question="What made a giant hole in the Arizona desert?",
@@ -162,7 +187,9 @@ p { margin: 0 0 8pt; }
 .clue .ask { font-weight: 600; }
 .clue .lines span { height: 18pt; }
 .many .clue p { font-size: 9.5pt; line-height: 1.3; }
-.many .clue .lines span { height: 16pt; }
+.many .clue .lines span { height: 14pt; }
+.many .clue h3 { font-size: 11pt; }
+.many .clues { gap: 7pt 10pt; }
 .many .clue { padding: 5pt 8pt 3pt; }
 table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 10.5pt; }
 th, td { border: 1px solid #1f2a30; padding: 5pt 6pt; vertical-align: top; text-align: left; }

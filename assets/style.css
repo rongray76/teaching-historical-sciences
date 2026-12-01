@@ -510,3 +510,32 @@ aside.callout h3 { margin-top: 0; }
 .spot-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.02em; background: var(--accent, var(--field-blue)); color: #fff; padding: 0.1rem 0.45rem; }
 .rc-q { font-style: italic; color: var(--ink-soft); }
 @media (max-width: 640px) { .article ul.rcards { grid-template-columns: 1fr; } }
+
+/* ---------- Big Bang case ---------- */
+
+.layer.cosmos .rock { min-height: 176px; background:
+  radial-gradient(rgba(255,255,255,0.55) 0.8px, transparent 1.4px) 0 0 / 11px 13px,
+  radial-gradient(rgba(214,170,110,0.35) 1px, transparent 1.8px) 5px 6px / 17px 19px,
+  linear-gradient(180deg, #2b3350, #1b2135); }
+.hero .strata .layer.cosmos .rock { min-height: 220px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .strata li:nth-child(7) { animation-delay: 0.10s; }
+  .hero .strata li:nth-child(6) { animation-delay: 0.25s; }
+  .hero .strata li:nth-child(5) { animation-delay: 0.42s; }
+  .hero .strata li:nth-child(4) { animation-delay: 0.59s; }
+  .hero .strata li:nth-child(3) { animation-delay: 0.76s; }
+  .hero .strata li:nth-child(2) { animation-delay: 0.93s; }
+  .hero .strata li:nth-child(1) { animation-delay: 1.10s; }
+}
+.theme-big-bang { --accent: #4a4f8c; --rock: radial-gradient(rgba(255,255,255,0.55) 0.8px, transparent 1.4px) 0 0 / 11px 13px, radial-gradient(rgba(214,170,110,0.35) 1px, transparent 1.8px) 5px 6px / 17px 19px, linear-gradient(180deg, #2b3350, #1b2135); }
+.theme-big-bang .dt-label { transform: translateX(-96%); }
+.tm-figure { margin: 1.2rem 0 1.8rem; }
+.tm-figure svg { width: 100%; height: auto; display: block; }
+.tm-box { fill: #1f2640; stroke: var(--ink); stroke-width: 1; }
+.tm-gal { fill: #f3e7c9; }
+.tm-new { fill: #8fb3e8; }
+.tm-row { font-family: var(--font-head); font-weight: 700; font-size: 17px; fill: var(--ink); }
+.tm-col { font-family: var(--font-head); font-size: 13px; fill: var(--ink-soft); }
+.tm-note { font-family: var(--font-head); font-size: 12.5px; fill: var(--ink-soft); }
+.theme-big-bang .case-photo img { aspect-ratio: auto; object-fit: contain; }
+.tm-key { font-family: var(--font-head); font-size: 13px; fill: var(--ink-soft); }

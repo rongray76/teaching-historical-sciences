@@ -27,14 +27,15 @@ TIMES = [
     ("meteor-crater", "Meteor Crater", 50000, "About 50,000 years ago"),
     ("dinosaurs", "End of the dinosaurs", 66e6, "66 million years ago"),
     ("mitochondria", "Origin of mitochondria", 1.75e9, "1.5 to 2 billion years ago"),
+    ("big-bang", "Big Bang or Steady State?", 1.38e10, "About 13.8 billion years ago"),
 ]
 TICKS = [(100, "100 years"), (1e3, "1,000"), (1e4, "10,000"), (1e5, "100,000"), (1e6, "1 million"),
-         (1e7, "10 million"), (1e8, "100 million"), (1e9, "1 billion"), (4.6e9, "Earth forms")]
+         (1e7, "10 million"), (1e8, "100 million"), (1e9, "1 billion"), (1.38e10, "Universe begins")]
 
 
 def _pos(years):
     import math
-    return (math.log10(years) - 2) / (math.log10(4.6e9) - 2) * 100
+    return (math.log10(years) - 2) / (math.log10(1.38e10) - 2) * 100
 
 
 def deeptime(current):
@@ -56,6 +57,9 @@ def deeptime(current):
 # ---------------------------------------------------------------- specimen cards and convergence maps
 
 CONV = {
+    "big-bang": (["A hot, dense beginning", "about 13.8 billion years ago"],
+                 [("Galaxies moving apart", "Astronomy"), ("Radio galaxy counts", "Radio astronomy"), ("Distant quasars", "Astronomy"),
+                  ("Helium everywhere", "Nuclear physics"), ("The microwave hiss", "Radio astronomy"), ("A perfect spectrum", "Space science")]),
     "cascadia": (["A magnitude 9 earthquake", "January 26, 1700"],
                  [("Buried soils", "Coastal geology"), ("Sand sheets", "Sedimentology"), ("Ghost forests", "Tree-ring dating"),
                   ("Japanese records", "History"), ("Oral histories", "Indigenous knowledge"), ("Offshore turbidites", "Marine geology")]),
@@ -207,6 +211,8 @@ def build(page):
     dinosaurs(page)
     scablands(page)
     meteor(page)
+    import case_bigbang
+    case_bigbang.build(page)
     classroom(page)
     many_ways(page)
 

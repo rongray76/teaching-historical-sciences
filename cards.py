@@ -25,6 +25,15 @@ CARDS = {
         ("Gilbert's surveys (1891)", "A magnetic survey found no large mass of iron under the crater. And the volume of the crater was about equal to the volume of debris on the rim.", "If a giant iron meteorite made the crater, what did Gilbert expect to find? Why?"),
         ("Coesite (1960)", "The crater's sandstone contains coesite, a form of silica that forms only at extremely high pressures. Before 1960, it had been known only from the lab.", "What kind of event could create pressures that high?"),
     ]),
+    "big-bang": ("Big Bang or Steady State?", [
+        ("Galaxies moving apart", "Light from distant galaxies is shifted toward red. The farther away a galaxy is, the bigger the shift: galaxies are moving away from us.", "If galaxies are moving apart today, what was the universe like long ago?"),
+        ("An age problem (1930s)", "Early measurements of the expansion suggested the universe was only about 2 billion years old. But Earth's rocks were known to be older.", "Which explanation does this support? Could the measurement be wrong?"),
+        ("Radio galaxy counts (1950s)", "Radio astronomers found more faint, distant radio sources than expected. Distant sources are seen as they were long ago.", "If the universe always looked the same, what would you expect to see far away?"),
+        ("Quasars (1960s)", "Quasars are extremely bright objects found only very far away, which means only in the distant past. None are nearby.", "What does it mean if something was common long ago but is missing today?"),
+        ("Helium everywhere", "About a quarter of ordinary matter, by mass, is helium, even in very old stars. Stars make helium, but not nearly that much.", "Where could all that helium have come from?"),
+        ("A hiss from every direction (1965)", "An antenna picked up a faint microwave signal, about 3 degrees above absolute zero, coming equally from every direction in every season.", "What could produce a signal that comes from everywhere at once?"),
+        ("A perfect curve (1990)", "A satellite measured the glow's spectrum. It almost exactly matched the light from a glowing object at one temperature: 2.725 kelvins.", "What kind of source gives off light with exactly this pattern?"),
+    ]),
     "dinosaurs": ("The end of the dinosaurs", [
         ("Disappearing fossils", "In rock layers around the world, fossils of non-bird dinosaurs, ammonites, and many other groups stop at the same level, 66 million years ago.", "What kinds of events could affect life all over the world at once?"),
         ("A thin clay layer", "At that same level, in rocks around the world, there is a thin layer of clay, in places about as thick as a finger.", "What does a thin layer found everywhere suggest about how fast it formed?"),
