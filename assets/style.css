@@ -345,9 +345,10 @@ a.dt-mark:hover { background: var(--field-blue); }
 /* ---------- Footer ---------- */
 
 .site-footer { border-top: 1px solid var(--rule); background: var(--stone); }
-.site-footer .inner { max-width: var(--wide); margin: 0 auto; padding: 2rem 1.5rem 2.5rem; font-size: 0.95rem; color: var(--ink-soft); }
-.site-footer p { max-width: 70ch; }
-.site-footer .license { font-size: 0.85rem; }
+.site-footer .inner { max-width: var(--wide); margin: 0 auto; padding: 1.2rem 1.5rem 1.4rem; font-size: 0.9rem; line-height: 1.5; color: var(--ink-soft); }
+.site-footer p { margin: 0 0 0.5rem; }
+.site-footer p:last-child { margin-bottom: 0; }
+.site-footer .license { font-size: 0.82rem; }
 
 /* ---------- Responsive ---------- */
 
@@ -490,12 +491,3 @@ nav.jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.2rem 0 0.5rem;
 nav.jump a { font-family: var(--font-head); font-size: 0.92rem; border: 1px solid var(--ink); padding: 0.3rem 0.65rem; text-decoration: none; color: var(--ink); background: var(--paper); }
 nav.jump a:hover { background: var(--stone); }
 aside.callout h3 { margin-top: 0; }
-
-/* ---------- Footer layout ---------- */
-
-.footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 2.5rem; }
-.footer-name, .footer-head { font-family: var(--font-head); font-weight: 650; color: var(--ink); margin: 0 0 0.6rem; }
-.footer-links ul { list-style: none; padding: 0; margin: 0; }
-.footer-links li { margin: 0 0 0.45rem; }
-@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-about { grid-column: 1 / -1; } }
-@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
