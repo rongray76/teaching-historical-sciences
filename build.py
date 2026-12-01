@@ -6,6 +6,7 @@ Each page shares the same header, navigation and footer.
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+WIKI = "https://upload.wikimedia.org/wikipedia/commons/"
 USGS = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/"
 
 NAV = [
@@ -47,7 +48,7 @@ def page(path, title, body, section=None, description=""):
   </div>
 </header>
 <main id="main">
-{body.replace('{r}', r)}
+{body.replace('{r}', r).replace('{USGS}', USGS).replace('{WIKI}', WIKI)}
 </main>
 <footer class="site-footer">
   <div class="inner">
@@ -256,13 +257,7 @@ page("cases/meteor-crater.html", "Meteor Crater | Teaching the Historical Scienc
 """, section="cases/index.html", description="How scientists worked out what made Meteor Crater in Arizona, and how to teach the case.")
 
 
-# ---------------------------------------------------------------- Pages still to move
-
-stub("historical-sciences.html", "What are the historical sciences?")
-stub("classroom.html", "In the classroom")
-stub("many-ways.html", "Many ways of knowing the past")
-stub("cases/cascadia.html", "The 1700 Cascadia earthquake", section="cases/index.html")
-stub("cases/mitochondria.html", "The origin of mitochondria", section="cases/index.html")
-stub("cases/dinosaurs.html", "The end of the dinosaurs", section="cases/index.html")
+import pages  # noqa: E402  (the remaining pages live in pages.py)
+pages.build(page)
 
 print("Built.")
