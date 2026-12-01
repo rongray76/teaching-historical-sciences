@@ -107,7 +107,7 @@ p { margin: 0 0 1.1rem; }
   display: grid; grid-template-columns: 38% 1fr; align-items: stretch;
   text-decoration: none; color: var(--ink);
 }
-.layer .rock { position: relative; }
+.layer .rock { position: relative; display: block; }
 .layer .label {
   padding: 0.75rem 1rem; display: flex; flex-direction: column; justify-content: center;
   background: var(--paper); border-left: 1px solid rgba(31, 42, 48, 0.55);
@@ -118,7 +118,7 @@ a.layer:hover .label { background: var(--stone); }
 a.layer:hover .case { text-decoration: underline; text-underline-offset: 0.18em; }
 a.layer:focus-visible { outline-offset: -3px; }
 
-.layer.today .rock { height: 46px; background:
+.layer.today .rock { min-height: 46px; background:
   repeating-linear-gradient(100deg, transparent 0 9px, rgba(255,255,255,0.08) 9px 10px), var(--s-soil); }
 .layer.today .label { min-height: 46px; }
 .layer.cascadia .rock { min-height: 84px; background:
