@@ -14,8 +14,8 @@ NAV = [
     ("toolkit.html", "Reasoning toolkit"),
     ("cases/index.html", "Case studies"),
     ("classroom.html", "In the classroom"),
-    ("reading.html", "Reading"),
     ("many-ways.html", "Indigenous knowledge"),
+    ("reading.html", "Reading"),
     ("about.html", "About"),
 ]
 
