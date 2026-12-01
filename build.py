@@ -14,6 +14,7 @@ NAV = [
     ("historical-sciences.html", "What are the historical sciences?"),
     ("cases/index.html", "Case studies"),
     ("classroom.html", "In the classroom"),
+    ("reading.html", "Reading"),
     ("many-ways.html", "Indigenous knowledge"),
 ]
 
@@ -186,5 +187,7 @@ import pages  # noqa: E402  (the remaining pages live in pages.py)
 pages.build(page)
 import cards  # noqa: E402
 cards.build(page)
+import reading  # noqa: E402
+reading.build(page)
 
 print("Built.")

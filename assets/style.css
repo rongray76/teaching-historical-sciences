@@ -451,3 +451,17 @@ a.layer:hover .label::after { border-color: var(--ink); right: 0.8rem; }
   .inside-steps li:first-child { border-top: 0; }
   .inside-steps li::before { grid-row: span 2; margin: 0; }
 }
+
+/* ---------- Reading list ---------- */
+
+.reading-page h2 { margin-top: 2.6rem; }
+.reading-page h3 { margin: 2rem 0 0.4rem; }
+.reading-page .group-intro { color: var(--ink-soft); margin-bottom: 0.8rem; }
+.prose ul.reading { list-style: none; padding: 0; margin: 0.6rem 0 1.5rem; }
+.prose ul.reading li { margin: 0; padding: 1rem 0 1.05rem 1.1rem; border-left: 4px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.prose ul.reading li + li { margin-top: 0.9rem; }
+.reading .cite { font-family: var(--font-head); font-size: 0.98rem; line-height: 1.45; margin: 0 0 0.4rem; }
+.reading .note { margin: 0; font-size: 1rem; line-height: 1.55; }
+.reading .ref-foot { margin: 0.5rem 0 0; font-family: var(--font-head); font-size: 0.9rem; display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap; }
+.reading .free { background: var(--stone); border: 1px solid var(--ink); padding: 0.1rem 0.45rem; font-weight: 650; }
+.reading-page .suggest { margin-top: 2.5rem; }
