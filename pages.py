@@ -846,18 +846,19 @@ def scablands(page):
       <li>Waitt, R. B. (1980). About forty last-glacial Lake Missoula j&ouml;kulhlaups through southern Washington. <em>Journal of Geology, 88</em>(6). https://doi.org/10.1086/628553</li>
       <li>Waitt, R. B. (1985). Case for periodic, colossal j&ouml;kulhlaups from Pleistocene glacial Lake Missoula. <em>Geological Society of America Bulletin, 96</em>(10), 1271&ndash;1286.</li>
     </ul>
-    <p class="credit">Image credits: Scars of Ice Age Floods (banner), NASA Earth Observatory/Lauren Dauphin. Dry Falls, USGS Geology and Ecology of National Parks. Both public domain.</p>
+    <p class="credit">Image credits: Lower Grand Coulee below Dry Falls (banner), NPS/Dunbar, via NPGallery. Dry Falls, USGS Geology and Ecology of National Parks. Both public domain.</p>
 """
     case(page, "scablands", "The Channeled Scablands",
          "A landscape too strange for its time, a geologist who wouldn't back down, and a lake that emptied dozens of times.",
-         "https://science.nasa.gov/wp-content/uploads/2023/06/scars-of-ice-age-floods.jpg",
-         "Satellite image of eastern Washington showing dark, branching flood channels cut through farmland",
+         "{r}assets/img/scablands-lower-grand-coulee.jpg",
+         "A wide, flat-floored canyon with basalt cliffs on both sides and only a small stream winding through it",
          [("The question", "What carved the dry canyons, giant waterfalls, and bare rock of eastern Washington?"),
           ("The answer", "Dozens of enormous floods from glacial Lake Missoula at the end of the last ice age"),
           ("Main fields", "Geology, geomorphology, hydrology"),
           ("Best for", "Middle or high school Earth science"),
           ("NGSS", "MS-ESS2-2, HS-ESS2-5")],
-         body, "How geologists came to accept that giant Ice Age floods carved the Channeled Scablands, and how to teach the case.")
+         body, "How geologists came to accept that giant Ice Age floods carved the Channeled Scablands, and how to teach the case.",
+         hero_caption="Lower Grand Coulee, just below Dry Falls. A small stream winds along the floor of a canyon carved by floodwater. Photo: NPS/Dunbar (public domain).")
 
 
 # ===================================================================== Meteor Crater
