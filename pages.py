@@ -20,24 +20,80 @@ def glance(items):
   </aside>"""
 
 
-def case(page, slug, title, dek, hero, hero_alt, items, body, description):
+TIMES = [
+    # slug, short name, years ago (for placement), label
+    ("cascadia", "Cascadia earthquake", 326, "January 1700"),
+    ("scablands", "Channeled Scablands", 16500, "18,000 to 15,000 years ago"),
+    ("meteor-crater", "Meteor Crater", 50000, "About 50,000 years ago"),
+    ("dinosaurs", "End of the dinosaurs", 66e6, "66 million years ago"),
+    ("mitochondria", "Origin of mitochondria", 1.75e9, "1.5 to 2 billion years ago"),
+]
+TICKS = [(100, "100 years"), (1e3, "1,000"), (1e4, "10,000"), (1e5, "100,000"), (1e6, "1 million"),
+         (1e7, "10 million"), (1e8, "100 million"), (1e9, "1 billion"), (4.6e9, "Earth forms")]
+
+
+def _pos(years):
+    import math
+    return (math.log10(years) - 2) / (math.log10(4.6e9) - 2) * 100
+
+
+def deeptime(current):
+    marks = ""
+    for slug, name, yrs, label in TIMES:
+        x = _pos(yrs)
+        if slug == current:
+            marks += f'<span class="dt-mark current" style="left:{x:.1f}%"><span class="dt-label">{label}</span></span>'
+        else:
+            marks += f'<a class="dt-mark" style="left:{x:.1f}%" href="{{r}}cases/{slug}.html" title="{name}, {label.lower()}"><span class="visually-hidden">{name}, {label.lower()}</span></a>'
+    ticks = "".join(f'<span class="dt-tick{" dt-minor" if i % 2 else ""}" style="left:{_pos(y):.1f}%">{t}</span>' for i, (y, t) in enumerate(TICKS))
+    return f"""<nav class="deeptime" aria-label="Where this case sits in time">
+    <div class="dt-track">{marks}</div>
+    <div class="dt-ticks" aria-hidden="true">{ticks}</div>
+    <p class="dt-note">How long ago. Each step to the right is ten times further back. The other dots are the other cases.</p>
+  </nav>"""
+
+
+def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
     items = items + [("Classroom materials", f'<a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
+    fig = hero_figure or f'<figure class="case-photo"><img src="{hero}" alt="{hero_alt}">{f"<figcaption>{hero_caption}</figcaption>" if hero_caption else ""}</figure>'
     page(f"cases/{slug}.html", f"{title} | Teaching the Historical Sciences", f"""
-<div class="case-head">
-  <p class="crumb"><a href="{{r}}cases/index.html">Case studies</a></p>
-  <h1>{title}</h1>
-  <p class="dek">{dek}</p>
+<div class="theme-{slug}">
+<div class="case-top">
+  <div class="case-intro">
+    <p class="crumb"><a href="{{r}}cases/index.html">Case studies</a></p>
+    <h1>{title}</h1>
+    <p class="dek">{dek}</p>
+    {deeptime(slug)}
+  </div>
+  {fig}
 </div>
-<div class="hero-image">
-  <img src="{hero}" alt="{hero_alt}">
-</div>
+<div class="rock-band" aria-hidden="true"></div>
 <div class="article">
   <div class="body">
 {body}
   </div>
   {glance(items)}
 </div>
+</div>
 """, section="cases/index.html", description=description)
+
+
+def annotated(src, alt, notes, caption, w, h):
+    """A photo with field-notebook labels. notes: (x, y, label_x, label_y, text) in image pixels."""
+    lines, labels, items = "", "", ""
+    for x, y, lx, ly, text in notes:
+        lines += f'<line x1="{lx}" y1="{ly}" x2="{x}" y2="{y}"/><circle cx="{x}" cy="{y}" r="5"/>'
+        labels += f'<span class="anno" style="left:{lx / w * 100:.1f}%;top:{ly / h * 100:.1f}%">{text}</span>'
+        items += f"<li>{text}</li>"
+    return f"""<figure class="case-photo annotated">
+    <div class="anno-wrap">
+      <img src="{src}" alt="{alt}">
+      <svg viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>
+      {labels}
+    </div>
+    <ul class="anno-list">{items}</ul>
+    <figcaption>{caption}</figcaption>
+  </figure>"""
 
 
 def figure(src, alt, caption, cls="wide-figure"):
@@ -50,6 +106,7 @@ def build(page):
     mitochondria(page)
     dinosaurs(page)
     scablands(page)
+    meteor(page)
     classroom(page)
     many_ways(page)
 
@@ -292,7 +349,13 @@ def cascadia(page):
           ("Key strategies", "Consilience, retrodiction, analogical reasoning, model-based reasoning, multiple working hypotheses"),
           ("Best for", "Middle school Earth science, high school Earth and environmental science, natural hazards units"),
           ("Big idea", "No single piece of evidence could prove the earthquake happened. Many independent lines of evidence, gathered by different people in different ways, all pointed to the same date.")],
-         body, "How scientists dated the 1700 Cascadia earthquake from ghost forests, buried soils, Japanese records, and Indigenous oral histories.")
+         body, "How scientists dated the 1700 Cascadia earthquake from ghost forests, buried soils, Japanese records, and Indigenous oral histories.",
+         hero_figure=annotated("{USGS}thumbnails/image/trees.jpg",
+                               "Dead cedar trees standing in a grassy tidal marsh, with a geologist in an orange vest for scale",
+                               [(385, 150, 388, 18, "Dead western red cedars. Their last tree rings grew in 1699."),
+                                (525, 372, 296, 312, "Tidal marsh. This ground was forest until it suddenly dropped in 1700."),
+                                (196, 312, 232, 272, "Geologist, for scale")],
+                               "Ghost forest along the Copalis River, Washington. Photo: USGS (public domain).", 600, 410))
 
 
 # ===================================================================== Mitochondria
@@ -724,3 +787,95 @@ def scablands(page):
           ("Best for", "Middle or high school Earth science"),
           ("NGSS", "MS-ESS2-2, HS-ESS2-5")],
          body, "How geologists came to accept that giant Ice Age floods carved the Channeled Scablands, and how to teach the case.")
+
+
+# ===================================================================== Meteor Crater
+
+METEOR_BODY = '''
+    <h2>The puzzle</h2>
+    <p>About 37 miles east of Flagstaff lies a bowl in the desert roughly 1.2 km (three-quarters of a mile) across and about 170 m (560 ft) deep, surrounded by a rim that rises about 45 m above the plain. Chunks of meteoritic iron were scattered across the land around it. But the San Francisco volcanic field lies just to the west, so the first explanation people reached for was volcanic.</p>
+
+    <h2>The traces</h2>
+    <ul>
+      <li>A bowl-shaped crater with a raised rim</li>
+      <li>Rock layers in the rim that are bent upward and covered with debris from the same layers, stacked in reverse order</li>
+      <li>Iron meteorite fragments scattered across the surrounding plain</li>
+      <li>No volcanic rock inside the crater</li>
+      <li>Shocked minerals in the crater's sandstone, not found until 1960</li>
+    </ul>
+
+    <h2>Competing explanations</h2>
+    <table class="compare">
+      <thead><tr><th scope="col">Explanation</th><th scope="col">What it claims</th><th scope="col">What it predicts</th></tr></thead>
+      <tbody>
+        <tr><td>Volcanic eruption</td><td>Lava or a volcanic vent formed the crater</td><td>Volcanic rocks inside the crater</td></tr>
+        <tr><td>Steam explosion</td><td>Magma heated groundwater, which exploded</td><td>No buried meteorite mass and no special shock minerals</td></tr>
+        <tr><td>Meteorite impact</td><td>A large meteorite struck and blasted out the crater</td><td>Meteoritic material and signs of extreme shock pressure in the rocks</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How the evidence came together</h2>
+    <ol class="timeline">
+      <li><span class="when">1891: Gilbert's tests</span>Grove Karl Gilbert, chief geologist of the U.S. Geological Survey, tested the possible explanations side by side. One volcanic idea predicted volcanic rocks in the crater, but there were none. To test the impact idea, he made two predictions. If a large meteorite were buried under the crater, a magnetic survey should detect the iron. And the crater's volume should be larger than the volume of debris on the rim, because the buried meteorite would take up space. He found no magnetic anomaly, and the two volumes came out roughly equal. Gilbert concluded the crater was a steam explosion and treated the iron fragments nearby as a coincidence.</li>
+      <li><span class="when">1903 onward: Barringer's drilling</span>Daniel Barringer, a mining engineer, was convinced the crater came from an impact and staked his fortune on finding the buried iron. He searched for 27 years and drilled to a depth of 1,375 feet, but never found a large mass of meteoritic iron.</li>
+      <li><span class="when">1960: Coesite</span>Scientists eventually realized that a meteorite hitting at very high speed would be mostly vaporized, leaving no large buried mass. That explained the missing iron. Then Edward Chao, Eugene Shoemaker, and B. M. Madsen identified coesite in the crater's sheared sandstone. Coesite is a form of silica that forms only at extremely high pressures and had been known only from the lab. A steam explosion couldn't make it. An impact could. Shoemaker also showed that the crater's structure closely matched craters made by nuclear test explosions. The debate ended after both Gilbert and Barringer had died.</li>
+    </ol>
+
+    <figure class="wide-figure">
+      <img src="{USGS}media/images/Meteor_Crater_floor_view.jpg" alt="Panoramic view from the floor of Meteor Crater, looking toward the crater wall">
+      <figcaption>The floor of Meteor Crater. Photo: Amber Gullikson, USGS (public domain).</figcaption>
+    </figure>
+
+    <div class="callout">
+      <h3>Wrong for a good reason</h3>
+      <p>Gilbert did almost everything right. He listed the possible explanations, worked out what each one predicted, and went to the field to test them. His mistake was a hidden assumption: that an impacting meteorite would survive mostly intact and lie buried under the crater. Once that assumption was gone, his own evidence no longer ruled out an impact.</p>
+      <p>That makes Meteor Crater a great case for showing students that being wrong is part of how science works, and that checking your assumptions matters as much as checking your evidence.</p>
+    </div>
+
+    <h2>Reasoning at work</h2>
+    <ul>
+      <li><strong>Multiple working hypotheses:</strong> Gilbert tested several explanations side by side instead of chasing his favorite.</li>
+      <li><strong>Retrodiction:</strong> Each hypothesis predicted traces that should still be present: volcanic rock, a buried iron mass, or shocked minerals.</li>
+      <li><strong>Analogical reasoning:</strong> Shoemaker compared Meteor Crater with craters made by nuclear test explosions, whose causes were known.</li>
+      <li><strong>Consilience:</strong> Iron fragments, the overturned rim layers, and coesite all point to impact.</li>
+      <li><strong>Checking assumptions:</strong> Gilbert's conclusion followed logically from his evidence, but it rested on an assumption that turned out to be false.</li>
+    </ul>
+
+    <h2>What's still debated</h2>
+    <ul>
+      <li><strong>The meteorite's size.</strong> Estimates vary widely, from about 30 m across to 50 m or more, depending on assumptions about its speed and how much of it vaporized.</li>
+      <li><strong>The age.</strong> Older estimates ranged from about 5,000 to 50,000 years. About 50,000 years is now the standard figure.</li>
+    </ul>
+
+    <h2>In the classroom</h2>
+    <p><strong>Driving question:</strong> "How could a hole in the ground tell us what made it?"</p>
+    <ol>
+      <li>Show the crater with no explanation.</li>
+      <li>Have students list possible explanations and predict the traces each would leave.</li>
+      <li>Present Gilbert's two tests and let students reach his conclusion themselves.</li>
+      <li>Reveal the coesite discovery and the vaporized meteorite.</li>
+      <li>Discuss what Gilbert got right, what he got wrong, and why.</li>
+      <li>Optional: drop marbles into trays of flour topped with cocoa powder to model crater formation. Treat it as analogical reasoning, not as a test of what happened in Arizona.</li>
+    </ol>
+
+    <h2>Sources</h2>
+    <ul class="sources">
+      <li>Chao, E. C. T., Shoemaker, E. M., &amp; Madsen, B. M. (1960). First natural occurrence of coesite. <em>Science, 132</em>(3421), 220&ndash;222.</li>
+      <li>Gilbert, G. K. (1896). The origin of hypotheses, illustrated by the discussion of a topographic problem. <em>Science, 3</em>(53), 1&ndash;13.</li>
+      <li>Kring, D. A. (2017). <em>Guidebook to the geology of Barringer Meteorite Crater, Arizona</em> (2nd ed.). Lunar and Planetary Institute.</li>
+    </ul>
+    <p class="credit">Image credits: Aerial view of Meteor Crater, USGS; Meteor Crater floor, Amber Gullikson, USGS. Both public domain.</p>
+'''
+
+
+def meteor(page):
+    case(page, "meteor-crater", "Meteor Crater",
+         "A hole in the Arizona desert, a famous geologist's wrong answer, and the mineral that settled it.",
+         "{USGS}thumbnails/image/hwb00352.jpg",
+         "Black-and-white aerial photograph of Meteor Crater with a road leading to its rim",
+         [("The question", "What made the giant crater east of Flagstaff, Arizona?"),
+          ("The answer", "An iron meteorite impact about 50,000 years ago"),
+          ("Main fields", "Geology, mineralogy, planetary science"),
+          ("Best for", "Middle or high school Earth and space science"),
+          ("NGSS", "HS-ESS1-6, MS-ESS1-4, MS-ESS2-2")],
+         METEOR_BODY, "How scientists worked out what made Meteor Crater in Arizona, and how to teach the case.")

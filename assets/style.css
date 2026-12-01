@@ -240,6 +240,69 @@ table.codes td:first-child { white-space: nowrap; }
   .tool, .stories { grid-template-columns: 1fr; gap: 1.2rem; }
 }
 
+
+/* ---------- Case themes: each case wears its own rock ---------- */
+
+.theme-cascadia { --accent: #5e7356; --rock: repeating-linear-gradient(180deg, transparent 0 6px, rgba(255,255,255,0.10) 6px 7px), linear-gradient(180deg, #4a4238 0 58%, #7a8b6f 58% 70%, #4a4238 70%); }
+.theme-scablands { --accent: #7d7362; --rock: repeating-linear-gradient(180deg, #b9ad97 0 5px, #8d8371 5px 7px, #a99f8a 7px 13px, #e7dfcf 13px 14px); }
+.theme-meteor-crater { --accent: #a77d3f; --rock: radial-gradient(rgba(120, 85, 40, 0.35) 1px, transparent 1.6px) 0 0 / 7px 7px, repeating-linear-gradient(168deg, transparent 0 14px, rgba(140, 100, 50, 0.18) 14px 16px), #d9c49c; }
+.theme-dinosaurs { --accent: #9c7f22; --rock: linear-gradient(180deg, transparent 0 44%, #c7a64a 44% 56%, transparent 56%), repeating-linear-gradient(180deg, transparent 0 11px, rgba(31,42,48,0.10) 11px 12px), #9a9b92; }
+.theme-mitochondria { --accent: #3e4a5c; --rock: repeating-linear-gradient(176deg, transparent 0 8px, rgba(255,255,255,0.07) 8px 10px, transparent 10px 22px, rgba(160, 80, 60, 0.25) 22px 25px), #3e4a5c; }
+
+.case-top {
+  max-width: var(--wide); margin: 0 auto; padding: 2.8rem 1.5rem 2rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: end;
+}
+.case-intro .dek { font-size: 1.25rem; line-height: 1.5; color: var(--ink-soft); margin-top: 1rem; max-width: 34ch; }
+.case-intro .crumb { font-family: var(--font-head); font-size: 0.95rem; margin-bottom: 1rem; }
+.case-photo { margin: 0; }
+.case-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+.rock-band { height: 26px; background: var(--rock); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+
+[class^="theme-"] .glance { border-top: 0; padding-top: 0; }
+[class^="theme-"] .glance::before { content: ""; display: block; height: 12px; background: var(--rock); border: 1px solid var(--ink); margin-bottom: 0.9rem; }
+[class^="theme-"] .timeline li::before { background: var(--accent); border-color: var(--ink); }
+[class^="theme-"] .callout { border-left-color: var(--accent); }
+[class^="theme-"] .article .body h2 { padding-top: 0.2rem; }
+
+/* deep-time strip */
+.deeptime { margin-top: 2rem; max-width: 520px; }
+.dt-track { position: relative; height: 10px; background: linear-gradient(90deg, #c9cfcc, #6c7a80 70%, #2f3b42); border-radius: 5px; margin-top: 2.4rem; }
+.dt-mark { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+a.dt-mark:hover { background: var(--field-blue); }
+.dt-mark.current { width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--accent, var(--field-blue)); border: 3px solid var(--ink); }
+.dt-label { position: absolute; bottom: 24px; left: 50%; transform: translateX(-12%); white-space: nowrap; font-family: var(--font-head); font-weight: 650; font-size: 0.9rem; }
+.theme-mitochondria .dt-label, .theme-dinosaurs .dt-label { transform: translateX(-88%); }
+.dt-ticks { position: relative; height: 1.4rem; margin-top: 0.35rem; }
+.dt-tick { position: absolute; transform: translateX(-50%); font-family: var(--font-head); font-size: 0.72rem; color: var(--ink-soft); white-space: nowrap; }
+.dt-tick:first-child { transform: none; }
+.dt-tick:last-child { transform: translateX(-100%); }
+.dt-tick.dt-minor { display: none; }
+.dt-note { font-family: var(--font-head); font-size: 0.8rem; color: var(--ink-soft); margin: 0.3rem 0 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* annotated photos */
+.anno-wrap { position: relative; }
+.anno-wrap img { aspect-ratio: auto; display: block; }
+.anno-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.anno-wrap line { stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.anno-wrap circle { fill: #fff; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.anno {
+  position: absolute; max-width: 13.5em; font-family: var(--font-head); font-size: 0.8rem; line-height: 1.3;
+  background: rgba(255, 255, 255, 0.94); color: var(--ink); padding: 0.35rem 0.55rem; border-left: 4px solid var(--accent, var(--field-blue));
+}
+.anno-list { display: none; }
+
+@media (max-width: 900px) {
+  .case-top { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (max-width: 600px) {
+  .anno, .anno-wrap svg { display: none; }
+  .dt-tick:nth-child(7) { display: none; }
+  .anno-list { display: block; font-family: var(--font-head); font-size: 0.9rem; padding-left: 1.2rem; margin: 0.6rem 0; }
+}
+
 /* ---------- Evidence cards and templates ---------- */
 
 .print-button {
