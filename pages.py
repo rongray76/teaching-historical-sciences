@@ -121,7 +121,7 @@ def specimen_grid(slug, body):
 
 
 def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
-    items = items + [("Classroom materials", f'<a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
+    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
     if "<h2>Reasoning at work</h2>" in body:
         body = body.replace("<h2>Reasoning at work</h2>", "<h2>The evidence, converging</h2>\n" + conv_map(slug) + "\n    <h2>Reasoning at work</h2>", 1)
