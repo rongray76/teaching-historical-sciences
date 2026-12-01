@@ -11,6 +11,7 @@ USGS = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s
 
 NAV = [
     ("historical-sciences.html", "What are the historical sciences?"),
+    ("toolkit.html", "Reasoning toolkit"),
     ("cases/index.html", "Case studies"),
     ("classroom.html", "In the classroom"),
     ("reading.html", "Reading"),
