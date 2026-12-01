@@ -465,3 +465,10 @@ a.layer:hover .label::after { border-color: var(--ink); right: 0.8rem; }
 .reading .ref-foot { margin: 0.5rem 0 0; font-family: var(--font-head); font-size: 0.9rem; display: flex; gap: 0.9rem; align-items: center; flex-wrap: wrap; }
 .reading .free { background: var(--stone); border: 1px solid var(--ink); padding: 0.1rem 0.45rem; font-weight: 650; }
 .reading-page .suggest { margin-top: 2.5rem; }
+
+/* ---------- Pushback and About ---------- */
+
+.challenge { border-top: 1px solid var(--rule); padding: 1.4rem 0 0.4rem; }
+.challenge h3 { font-size: 1.2rem; margin: 0 0 0.7rem; }
+.challenge .try { background: var(--stone); border-left: 4px solid var(--field-blue); padding: 0.75rem 1rem; }
+.cite-block { font-family: var(--font-head); font-size: 0.98rem; background: var(--stone); border: 1px solid var(--rule); padding: 0.8rem 1rem; }

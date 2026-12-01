@@ -10,12 +10,12 @@ WIKI = "https://upload.wikimedia.org/wikipedia/commons/"
 USGS = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/"
 
 NAV = [
-    ("index.html", "Home"),
     ("historical-sciences.html", "What are the historical sciences?"),
     ("cases/index.html", "Case studies"),
     ("classroom.html", "In the classroom"),
     ("reading.html", "Reading"),
     ("many-ways.html", "Indigenous knowledge"),
+    ("about.html", "About"),
 ]
 
 
@@ -57,7 +57,7 @@ def page(path, title, body, section=None, description=""):
 <footer class="site-footer">
   <div class="inner">
     <p>Teaching the Historical Sciences was created by Ron Gray, a science teacher educator at Northern Arizona University and a former middle school science teacher. All materials are free for teachers to use and adapt.</p>
-    <p>Questions or suggestions? Email <a href="mailto:ron.gray@nau.edu">ron.gray@nau.edu</a>.</p>
+    <p>Questions or suggestions? Email <a href="mailto:ron.gray@nau.edu">ron.gray@nau.edu</a>. <a href="{r}about.html">About this site</a>.</p>
     <p class="license">Text and classroom materials on this site are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Creative Commons Attribution-NonCommercial 4.0</a>: you may copy, adapt, and share them for noncommercial purposes with credit to Teaching the Historical Sciences. Images are credited on each page and keep their own licenses.</p>
   </div>
 </footer>
@@ -189,5 +189,7 @@ import cards  # noqa: E402
 cards.build(page)
 import reading  # noqa: E402
 reading.build(page)
+import about  # noqa: E402
+about.build(page)
 
 print("Built.")
