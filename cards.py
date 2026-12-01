@@ -40,8 +40,8 @@ CARDS = {
         ("Lead everywhere", "Patterson's samples showed far too much lead. It was in the air, the dust, the glassware, and even his hair.", "What would extra lead do to an age measurement? How could you keep it out?"),
         ("Meteorites on one line", "Lead from iron and stony meteorites fell on one straight line, giving an age of about 4.55 billion years.", "What does it mean that very different meteorites give the same age?"),
         ("Earth's lead fits too", "Lead from ocean sediment, a mix of lead from the Earth's surface, fell on the same line as the meteorites.", "What does this suggest about when the Earth formed?"),
-        ("Lead in Greenland snow (1969)", "Recent snow held about 200 times as much lead as ice that fell nearly 3,000 years ago.", "Which explanation for lead in people does this support? Why?"),
-        ("Lead in ancient bones (1979)", "Bones of people buried in Peru 1,600 years ago held hundreds of times less lead than modern bones.", "What would Kehoe's explanation have predicted about these bones?"),
+        ("Lead in Greenland snow (1969)", "Recent snow held about 200 times as much lead as ice that fell nearly 3,000 years ago.", "Why would new snow hold so much more lead than ancient ice?"),
+        ("Lead in ancient bones (1979)", "Bones of people buried in Peru 1,600 years ago held hundreds of times less lead than modern bones.", "What does this suggest about where the lead in modern bones came from?"),
     ]),
     "whales": ("How whales got their flippers", [
         ("A whale's ear bone", "Whales have a thick wall of bone around the middle ear. No other living mammal has one. A 50-million-year-old skull from Pakistan has it too.", "What does it mean when two animals share a feature no other animal has?"),
