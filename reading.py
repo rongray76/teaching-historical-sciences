@@ -52,7 +52,7 @@ ARTICLES = [
         ("Cleland, C. E. (2011). Prediction and explanation in historical natural science. <em>The British Journal for the Philosophy of Science, 62</em>(3), 551&ndash;582.",
          "What role prediction plays when the events you study are already over.",
          "https://doi.org/10.1093/bjps/axq024", "Journal page", False),
-        ("Gould, S. J. (1986). Evolution and the triumph of homology, or why history matters. <em>American Scientist, 74</em>(1), 60&ndash;69.",
+        ("Gould, S. J. (1986). Evolution and the triumph of homology, or why history matters. <em>American Scientist, 74</em>, 60&ndash;69.",
          "Gould's essay on what makes historical explanation distinctive, and why evolutionary biology depends on it.",
          "", "", False),
         ("Gould, S. J. (1981, May). Evolution as fact and theory. <em>Discover.</em> Reprinted in <em>Hen's teeth and horse's toes</em> (W. W. Norton).",
