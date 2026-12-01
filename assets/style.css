@@ -748,3 +748,36 @@ aside.callout h3 { margin-top: 0; }
 @media screen and (max-width: 700px) {
   .key-table { display: block; overflow-x: auto; }
 }
+
+/* ---------- Case studies: find a case for your class ---------- */
+.finder h2 { margin: 0 0 1rem; }
+.filters { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1rem; padding: 1rem 1.1rem; background: var(--stone); border-radius: 4px; }
+.f-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
+.f-l { font: 650 0.82rem var(--font-head); width: 5.5rem; }
+.chip { font: 500 0.82rem var(--font-head); border: 1px solid #b8c0bd; background: #fff; color: var(--ink); padding: 0.3rem 0.7rem; border-radius: 999px; cursor: pointer; }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.chip:focus-visible, .f-reset:focus-visible { outline: 3px solid var(--field-blue); outline-offset: 2px; }
+.f-count { font: 500 0.85rem var(--font-head); color: var(--ink-soft); margin: 0 0 0.8rem; }
+.fgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
+.fc[hidden] { display: none; }
+.fc a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--rule); text-decoration: none; color: var(--ink); background: #fff; }
+.fc a:hover { border-color: var(--ink); }
+.fc a:focus-visible { outline: 3px solid var(--field-blue); outline-offset: 2px; }
+.fc .fc-strip { display: block; height: 46px; overflow: hidden; }
+.fc .fc-strip .rock { min-height: 46px; height: 46px; }
+.fc-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.8rem 0.9rem 1rem; flex: 1; }
+.fc-meta { font: 500 0.74rem var(--font-head); color: var(--ink-soft); }
+.fc-meta .sep { color: var(--rule); margin: 0 0.15rem; }
+.fc-name { font: 650 1.05rem/1.25 var(--font-head); }
+.fc a:hover .fc-name { text-decoration: underline; text-underline-offset: 0.18em; }
+.fc-age { font: 500 0.78rem var(--font-head); color: var(--ink-soft); margin-top: -0.2rem; }
+.fc-q { font: 0.95rem/1.4 var(--font-body); color: var(--ink-soft); }
+.fc-strat { margin-top: auto; padding-top: 0.4rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.fc-strat .s { font: 500 0.7rem var(--font-head); background: var(--stone); padding: 0.15rem 0.45rem; border-radius: 3px; }
+.f-empty { margin: 1rem 0 0; }
+.f-reset { font: 600 0.9rem var(--font-head); color: var(--field-blue); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.f-note { font-size: 0.95rem; color: var(--ink-soft); max-width: 70ch; margin-top: 1.6rem; }
+@media (max-width: 960px) { .fgrid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } .f-l { width: 100%; } }
+@media print { .filters, .f-count { display: none; } .fc { break-inside: avoid; } }

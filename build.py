@@ -208,17 +208,109 @@ page("index.html", "Teaching the Historical Sciences", f"""
 
 # ---------------------------------------------------------------- Case studies index
 
+# slug, layer class, name, age, puzzle, subjects, grade label, grade bands
+FINDER = [
+    ("cascadia", "cascadia", "The Cascadia earthquake", "January 1700",
+     "Why did a whole forest die standing up, all at the same time?", ["earth"], "Grades 6–12", ["ms", "hs"]),
+    ("scablands", "scablands", "The Channeled Scablands", "18,000 to 15,000 years ago",
+     "Why does dry eastern Washington have giant ripples and waterfalls with no water?", ["earth"], "Grades 6–12", ["ms", "hs"]),
+    ("meteor-crater", "crater", "Meteor Crater", "About 50,000 years ago",
+     "What could punch a hole almost a mile wide in a flat desert?", ["earth"], "Grades 6–12", ["ms", "hs"]),
+    ("whales", "whales", "How whales got their flippers", "About 50 million years ago",
+     "Why do some ancient whale fossils have legs?", ["life"], "Grades 6–12", ["ms", "hs"]),
+    ("dinosaurs", "dinos", "The end of the dinosaurs", "66 million years ago",
+     "Why is a thin layer of clay full of a metal that is rare on Earth?", ["earth", "life"], "Grades 8–12", ["ms", "hs"]),
+    ("mitochondria", "mito", "The origin of mitochondria", "1.5 to 2 billion years ago",
+     "Why do tiny parts of your cells carry their own DNA?", ["life"], "Grades 6–12", ["ms", "hs"]),
+    ("age-of-earth", "earth", "How old is the Earth?", "About 4.5 billion years ago",
+     "How can a meteorite and a lab with no dust tell us the age of the Earth?", ["chem", "earth"], "Grades 9–12", ["hs"]),
+    ("big-bang", "cosmos", "Big Bang or Steady State?", "About 13.8 billion years ago",
+     "Why does the whole sky glow with faint microwaves?", ["physics", "earth"], "Grades 8–12", ["ms", "hs"]),
+]
+SUBJECTS = [("earth", "Earth and space"), ("life", "Life science"), ("chem", "Chemistry"), ("physics", "Physics")]
+SHORT = {"hypotheses": "Multiple working hypotheses", "abduction": "Abduction", "analogy": "Analogy",
+         "consilience": "Consilience", "retrodiction": "Retrodiction", "narrative": "Narrative", "models": "Models"}
+
+def _finder():
+    from hs_pages import STRATEGIES
+    from case_reasoning import REASONING
+    full = {s[0]: s[1] for s in STRATEGIES}
+    subj_name = dict(SUBJECTS)
+    def row(key, label, opts, all_label):
+        btns = f'<button type="button" class="chip" data-value="" aria-pressed="true">{all_label}</button>'
+        btns += "".join(f'<button type="button" class="chip" data-value="{v}" aria-pressed="false">{t}</button>' for v, t in opts)
+        return f'<div class="f-row" role="group" aria-labelledby="f-{key}" data-filter="{key}"><span class="f-l" id="f-{key}">{label}</span>{btns}</div>'
+    filters = (row("subject", "Subject", SUBJECTS, "All") +
+               row("grade", "Grades", [("ms", "Middle school"), ("hs", "High school")], "All") +
+               row("strategy", "Spotlight", [(a, SHORT[a]) for a in full], "Any"))
+    cards = ""
+    for slug, cls, name, age, q, subj, glabel, bands in FINDER:
+        spot = REASONING[slug][0]
+        chips = "".join(f'<span class="s">{full[a]}</span>' for a in spot)
+        meta = ", ".join(subj_name[x] for x in subj)
+        cards += f"""
+  <li class="fc" data-subject="{' '.join(subj)}" data-grade="{' '.join(bands)}" data-strategy="{' '.join(spot)}"><a href="{{r}}cases/{slug}.html">
+    <span class="fc-strip layer {cls}" aria-hidden="true"><span class="rock"></span></span>
+    <span class="fc-body">
+      <span class="fc-meta">{meta} <span class="sep">|</span> <span class="nowrap">{glabel}</span></span>
+      <span class="fc-name">{name}</span>
+      <span class="fc-age">{age}</span>
+      <span class="fc-q">{q}</span>
+      <span class="fc-strat"><span class="visually-hidden">Strategy spotlight: </span>{chips}</span>
+    </span></a></li>"""
+    return f"""
+<section class="wrap finder" aria-labelledby="find-h" style="padding-top:0">
+  <h2 id="find-h">Find a case for your class</h2>
+  <div class="filters" hidden>{filters}</div>
+  <p class="f-count" aria-live="polite"></p>
+  <ol class="fgrid">{cards}
+  </ol>
+  <p class="f-empty" hidden>No case matches all of those. <button type="button" class="f-reset">Clear the filters</button></p>
+  <p class="f-note">Every case includes a student handout, printable evidence cards, and a competing hypotheses chart. Each has one or two spotlight strategies, but most use several more; the case page lists them all.</p>
+</section>
+<script>
+(function () {{
+  var root = document.querySelector('.finder');
+  var box = root.querySelector('.filters'); box.hidden = false;
+  var cards = [].slice.call(root.querySelectorAll('.fc'));
+  var state = {{subject: '', grade: '', strategy: ''}};
+  function apply() {{
+    var n = 0;
+    cards.forEach(function (c) {{
+      var ok = Object.keys(state).every(function (k) {{
+        return !state[k] || c.dataset[k].split(' ').indexOf(state[k]) > -1;
+      }});
+      c.hidden = !ok; if (ok) n++;
+    }});
+    root.querySelector('.f-count').textContent = 'Showing ' + n + ' of ' + cards.length + ' cases';
+    root.querySelector('.f-empty').hidden = n > 0;
+  }}
+  function set(key, val) {{
+    state[key] = val;
+    root.querySelectorAll('[data-filter="' + key + '"] .chip').forEach(function (b) {{
+      b.setAttribute('aria-pressed', b.dataset.value === val ? 'true' : 'false');
+    }});
+  }}
+  box.addEventListener('click', function (e) {{
+    var b = e.target.closest('.chip'); if (!b) return;
+    set(b.closest('[data-filter]').dataset.filter, b.dataset.value); apply();
+  }});
+  root.querySelector('.f-reset').addEventListener('click', function () {{
+    Object.keys(state).forEach(function (k) {{ set(k, ''); }}); apply();
+  }});
+  apply();
+}})();
+</script>
+"""
+
 page("cases/index.html", "Case studies | Teaching the Historical Sciences", f"""
 <div class="case-head">
   <h1>Case studies</h1>
-  <p class="dek">Real scientific puzzles, from first clue to well-supported explanation.</p>
+  <p class="dek">Eight real scientific puzzles from geology, biology, chemistry and astronomy, each followed from first clue to well-supported explanation.</p>
 </div>
-<section class="wrap" style="padding-top:0">
-  <div style="max-width:560px">
-  {STRATA}
-  </div>
-</section>
-""", section="cases/index.html")
+{_finder()}
+""", section="cases/index.html",
+     description="Eight free case studies in the historical sciences for grades 6–12, filterable by subject, grade band and reasoning strategy.")
 
 
 import pages  # noqa: E402  (the remaining pages live in pages.py)
