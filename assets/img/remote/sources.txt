@@ -21,6 +21,6 @@ https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-publ
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Glen%20Canyon18.jpg	usgs-glen-canyon18.jpg
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/CascadiaSubductionCartoon.jpg	usgs-cascadiasubductioncartoon.jpg
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Cars%20Sign.jpg	usgs-cars-sign.jpg
-https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/USGS%20scientists%20SeanPaul%20La%20Selle%20and%20Jason%20Padgett%20collecting%20sediment%20cores%20at%20the%20Salmon%20River%20estuary%2C%20Oregon.png	usgs-salmon-river-sediment-cores.png
-https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Sediment%20core%20with%20tsunami%20deposit%20detail%20annotated.png	usgs-sediment-core-with-tsunami-deposit-detail-annotated.png
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/USGS%20scientists%20SeanPaul%20La%20Selle%20and%20Jason%20Padgett%20collecting%20sediment%20cores%20at%20the%20Salmon%20River%20estuary%2C%20Oregon.png	usgs-salmon-river-sediment-cores.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Sediment%20core%20with%20tsunami%20deposit%20detail%20annotated.png	usgs-sediment-core-with-tsunami-deposit-detail-annotated.jpg
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Meteor_Crater_floor_view.jpg	usgs-meteor-crater-floor-view.jpg
