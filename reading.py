@@ -30,6 +30,9 @@ BOOKS = [
         ("Rudwick, M. J. S. (2014). <em>Earth's deep history: How it was discovered and why it matters.</em> University of Chicago Press.",
          "The leading historian of geology tells how people came to see that Earth's history is not only long but eventful. A good antidote to the simple science-versus-religion story.",
          "", "", False),
+        ("Kragh, H. (1996). <em>Cosmology and controversy: The historical development of two theories of the universe.</em> Princeton University Press.",
+         "The standard history of the Big Bang and Steady State debate, from the 1940s to the cosmic microwave background. Kragh shows how both sides argued about evidence, method, and what counts as a scientific theory. Background for the <a href=\"{r}cases/big-bang.html\">Big Bang or Steady State?</a> case.",
+         "", "", False),
     ]),
     ("Discovery stories", "Book-length versions of cases on this site, told by the scientists who did the work.", [
         ("Alvarez, W. (1997). <em>T. rex and the crater of doom.</em> Princeton University Press.",
@@ -38,6 +41,9 @@ BOOKS = [
         ("Atwater, B. F., Musumi-Rokkaku, S., Satake, K., Tsuji, Y., Ueda, K., &amp; Yamaguchi, D. K. (2005). <em>The orphan tsunami of 1700: Japanese clues to a parent earthquake in North America</em> (USGS Professional Paper 1707). U.S. Geological Survey.",
          "The full detective story behind the <a href=\"{r}cases/cascadia.html\">Cascadia case</a>, with photos, maps, and translations of the original Japanese records. Free from the USGS.",
          "https://pubs.usgs.gov/publication/pp1707", "Free from USGS", True),
+        ("Thewissen, J. G. M. (2014). <em>The walking whales: From land to water in eight million years.</em> University of California Press.",
+         "The paleontologist who found <em>Ambulocetus</em> and <em>Indohyus</em> tells the story from the field: digging in Pakistan and India, reading ear bones and ankles, and piecing together how whales went to sea. Pairs with the <a href=\"{r}cases/whales.html\">whale case</a>.",
+         "", "", False),
     ]),
 ]
 
