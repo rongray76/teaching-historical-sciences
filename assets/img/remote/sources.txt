@@ -1,0 +1,26 @@
+# Remote images used on the site, and the local copy each one maps to.
+# tools/localize_images.py downloads any that are missing (run it from the GitHub Action).
+https://upload.wikimedia.org/wikipedia/commons/0/0c/Mitochondria,_mammalian_lung_-_TEM.jpg	wiki-mitochondria-mammalian-lung-tem.jpg
+https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/81484/82357_F1a%20K-Pg%20Boundary%20with%20hand%20for%20scale.jpg	fhwa-82357-f1a-k-pg-boundary-with-hand-for-scale.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/trees.jpg	usgs-trees.jpg
+https://upload.wikimedia.org/wikipedia/commons/2/26/Endosymbiotic_theory_diagram_in_CMX_Biology_Textbook_(Figure_23_01_04).png	wiki-endosymbiotic-theory-diagram-openstax.png
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/hwb00352.jpg	usgs-hwb00352.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/gc19.jpg	usgs-gc19.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Diagram%20showing%20subsidence%20and%20sand%20deposit%20following%20tsunami.png	usgs-subsidence-and-tsunami-sand-diagram.png
+https://assets.science.nasa.gov/content/dam/science/psd/solar/2023/09/4/424_PIA03379-1000.jpg/jcr:content/renditions/cq5dam.web.1280.1280.jpeg	nasa-pia03379-chicxulub.jpg
+https://upload.wikimedia.org/wikipedia/commons/9/98/2004IndianOceanTsunami.jpg	wiki-2004indianoceantsunami.jpg
+https://upload.wikimedia.org/wikipedia/commons/9/95/Eugene_Shoemaker_at_Meteor_Crater_1.jpg	wiki-eugene-shoemaker-at-meteor-crater-1.jpg
+https://upload.wikimedia.org/wikipedia/commons/2/2b/Tiktaalik_roseae_life_restor.jpg	wiki-tiktaalik-roseae-life-restor.jpg
+https://pubs.usgs.gov/of/1997/of97-487/site/craterlake.jpg	usgs-craterlake.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/vhp_img1264.jpg	usgs-vhp-img1264.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/wardlaw_nmnh.jpg	usgs-wardlaw-nmnh.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/trilobite%201.jpg	usgs-trilobite-1.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/rdj00001_cp.jpg	usgs-rdj00001-cp.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Sidebar2_DrownedForestAlaska-1.jpg	usgs-sidebar2-drownedforestalaska-1.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Grand%20Canyon%20Rocks_0.jpg	usgs-grand-canyon-rocks-0.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Glen%20Canyon18.jpg	usgs-glen-canyon18.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/CascadiaSubductionCartoon.jpg	usgs-cascadiasubductioncartoon.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Cars%20Sign.jpg	usgs-cars-sign.jpg
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/USGS%20scientists%20SeanPaul%20La%20Selle%20and%20Jason%20Padgett%20collecting%20sediment%20cores%20at%20the%20Salmon%20River%20estuary%2C%20Oregon.png	usgs-salmon-river-sediment-cores.png
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Sediment%20core%20with%20tsunami%20deposit%20detail%20annotated.png	usgs-sediment-core-with-tsunami-deposit-detail-annotated.png
+https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Meteor_Crater_floor_view.jpg	usgs-meteor-crater-floor-view.jpg

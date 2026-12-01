@@ -1,6 +1,7 @@
 """Student handouts for each case, printed to PDF by make_pdfs.py."""
 
 from cards import CARDS
+from local_images import localize
 
 USGS = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/"
 
@@ -298,7 +299,7 @@ def build():
     out = pathlib.Path(__file__).parent / "students"
     out.mkdir(exist_ok=True)
     for slug in STUDENT:
-        (out / f"{slug}.html").write_text(student_html(slug), encoding="utf-8")
+        (out / f"{slug}.html").write_text(localize(student_html(slug), "../"), encoding="utf-8")
 
 
 if __name__ == "__main__":

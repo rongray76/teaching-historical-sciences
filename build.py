@@ -72,6 +72,8 @@ def page(path, title, body, section=None, description=""):
 """
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
+    from local_images import localize
+    html = localize(html, r)
     out.write_text(html, encoding="utf-8")
 
 
