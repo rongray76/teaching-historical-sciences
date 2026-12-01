@@ -6,6 +6,31 @@ from local_images import localize
 USGS = "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/"
 
 STUDENT = {
+    "age-of-earth": dict(
+        title="The Clock in a Meteorite",
+        question="How old is the Earth?",
+        img="../assets/img/remote/usgs-meteor-crater-floor-view.jpg",
+        alt="The floor and walls of Meteor Crater in Arizona",
+        credit="Meteor Crater, Arizona, where pieces of the Canyon Diablo meteorite were found. Photo: USGS (public domain).",
+        story=[
+            "No rock survives from the day the Earth was born. Over billions of years, the planet's surface has been melted, worn down, and recycled again and again. So how could anyone figure out how old the Earth is?",
+            "Some elements are radioactive. Over time, their atoms change into other elements at a steady rate, like a clock. Uranium slowly turns into lead. If you can measure how much lead the uranium has made, you can tell how long the clock has been running.",
+            "In the late 1940s, a young chemist named Clair Patterson set out to read that clock. His teacher told him it would be easy. It wasn't.",
+        ],
+        explanations=[
+            ("Tens of millions of years", "In the 1800s, Lord Kelvin calculated how long a hot young Earth would take to cool to today's temperature."),
+            ("Billions of years", "Radioactive elements in rocks act like clocks, and some rocks seemed far older than Kelvin's estimate."),
+        ],
+        conclusion=[
+            "Patterson couldn't find rock from Earth's birth, so he used meteorites, pieces of space rock that formed at the same time as the Earth. One came from Meteor Crater in Arizona.",
+            "First he had to solve a big problem. His samples kept showing far too much lead, because lead was everywhere: in the air, the dust, and even his hair. He built one of the first ultra-clean laboratories to keep it out. In 1956 he announced that the meteorites, and the Earth, are about 4.5 billion years old. That answer still stands.",
+            "Then Patterson asked a new question: where was all that lead coming from? Old ice from Greenland and ancient bones held far less lead than today. Most of the lead came from leaded gasoline. Patterson spent years arguing against the lead industry. Leaded gasoline was phased out, and the lead in Americans' blood dropped by more than 90 percent.",
+        ],
+        debated="The Earth took millions of years to build up from smaller pieces. Exactly when did it finish forming? Scientists are still working to pin that down.",
+        words=[("isotope", "a form of an element with a different number of neutrons"), ("radioactive decay", "when an unstable atom changes into a different atom"),
+               ("half-life", "the time it takes for half of a radioactive sample to decay"), ("meteorite", "a rock from space that lands on Earth"),
+               ("contamination", "something unwanted that gets mixed into a sample")],
+    ),
     "whales": dict(
         title="From Land to Sea",
         question="Which land animals did whales come from?",

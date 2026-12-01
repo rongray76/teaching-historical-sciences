@@ -34,6 +34,15 @@ CARDS = {
         ("A hiss from every direction (1965)", "An antenna picked up a faint microwave signal, about 3 degrees above absolute zero, coming equally from every direction in every season.", "What could produce a signal that comes from everywhere at once?"),
         ("A perfect curve (1990)", "A satellite measured the glow's spectrum. It almost exactly matched the light from a glowing object at one temperature: 2.725 kelvins.", "What kind of source gives off light with exactly this pattern?"),
     ]),
+    "age-of-earth": ("How old is the Earth?", [
+        ("A meteorite from Meteor Crater", "Iron meteorites hold almost no uranium, so the lead inside them hasn't changed since the solar system formed.", "Why would a space rock tell us about the Earth? What must we assume?"),
+        ("Two uranium clocks", "Uranium-238 decays to lead-206 (half-life about 4.5 billion years). Uranium-235 decays to lead-207 (about 700 million years).", "How could two clocks ticking at different rates tell time together?"),
+        ("Lead everywhere", "Patterson's samples showed far too much lead. It was in the air, the dust, the glassware, and even his hair.", "What would extra lead do to an age measurement? How could you keep it out?"),
+        ("Meteorites on one line", "Lead from iron and stony meteorites fell on one straight line, giving an age of about 4.55 billion years.", "What does it mean that very different meteorites give the same age?"),
+        ("Earth's lead fits too", "Lead from ocean sediment, a mix of lead from the Earth's surface, fell on the same line as the meteorites.", "What does this suggest about when the Earth formed?"),
+        ("Lead in Greenland snow (1969)", "Recent snow held about 200 times as much lead as ice that fell nearly 3,000 years ago.", "Which explanation for lead in people does this support? Why?"),
+        ("Lead in ancient bones (1979)", "Bones of people buried in Peru 1,600 years ago held hundreds of times less lead than modern bones.", "What would Kehoe's explanation have predicted about these bones?"),
+    ]),
     "whales": ("How whales got their flippers", [
         ("A whale's ear bone", "Whales have a thick wall of bone around the middle ear. No other living mammal has one. A 50-million-year-old skull from Pakistan has it too.", "What does it mean when two animals share a feature no other animal has?"),
         ("A \u201cking lizard\u201d with legs", "A giant fossil first named as a sea reptile turned out to be an early whale. Later skeletons showed tiny hind legs, with knees and toes.", "Why would an animal that lived in the sea have tiny legs?"),

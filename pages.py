@@ -28,6 +28,7 @@ TIMES = [
     ("whales", "How whales got their flippers", 5e7, "About 50 million years ago"),
     ("dinosaurs", "End of the dinosaurs", 66e6, "66 million years ago"),
     ("mitochondria", "Origin of mitochondria", 1.75e9, "1.5 to 2 billion years ago"),
+    ("age-of-earth", "How old is the Earth?", 4.55e9, "About 4.5 billion years ago"),
     ("big-bang", "Big Bang or Steady State?", 1.38e10, "About 13.8 billion years ago"),
 ]
 TICKS = [(100, "100 years"), (1e3, "1,000"), (1e4, "10,000"), (1e5, "100,000"), (1e6, "1 million"),
@@ -58,6 +59,9 @@ def deeptime(current):
 # ---------------------------------------------------------------- specimen cards and convergence maps
 
 CONV = {
+    "age-of-earth": (["The Earth is about", "4.5 billion years old"],
+                     [("Iron meteorite lead", "Geochemistry"), ("Stony meteorite lead", "Geochemistry"), ("Earth's ocean lead", "Geochemistry"),
+                      ("Three dating methods agree", "Nuclear chemistry"), ("Uranium decay rates", "Physics"), ("Oldest Earth crystals", "Geology")]),
     "whales": (["Whales descend from", "hoofed land mammals"],
                [("A whale's ear bone", "Comparative anatomy"), ("Walking whales", "Paleontology"), ("Tiny hind legs", "Paleontology"),
                 ("Limb buds in embryos", "Developmental biology"), ("Shared DNA insertions", "Molecular biology"), ("Double-pulley ankles", "Paleontology")]),
@@ -221,6 +225,8 @@ def build(page):
     dinosaurs(page)
     scablands(page)
     meteor(page)
+    import case_earth
+    case_earth.build(page)
     import case_whales
     case_whales.build(page)
     import case_bigbang

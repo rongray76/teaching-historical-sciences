@@ -24,3 +24,4 @@ https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-publ
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/USGS%20scientists%20SeanPaul%20La%20Selle%20and%20Jason%20Padgett%20collecting%20sediment%20cores%20at%20the%20Salmon%20River%20estuary%2C%20Oregon.png	usgs-salmon-river-sediment-cores.jpg
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Sediment%20core%20with%20tsunami%20deposit%20detail%20annotated.png	usgs-sediment-core-with-tsunami-deposit-detail-annotated.jpg
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Meteor_Crater_floor_view.jpg	usgs-meteor-crater-floor-view.jpg
+https://upload.wikimedia.org/wikipedia/commons/b/bc/GISP2D1837_crop.jpg	wiki-gisp2-ice-core-1837m.jpg

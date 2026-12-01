@@ -2,6 +2,15 @@
 
 # slug: (spotlight anchors, [(anchor, how it shows up in this case)], assumption note or "")
 REASONING = {
+    "age-of-earth": (["models", "analogy"], [
+        ("models", "No one can watch 4.5 billion years of decay. Patterson used a model of how lead builds up as uranium decays, with known half-lives, to work backward from today's lead to the moment the meteorites formed. The straight line his samples fell on is a prediction of that model."),
+        ("analogy", "No rock survives from Earth's birth, so Patterson reasoned from something similar: meteorites, built from the same material at the same time. The comparison held up when Earth's own lead fell on the meteorite line."),
+        ("retrodiction", "If lead in people came from pollution, then old ice and ancient bones should hold far less of it, and lead in new snow should fall once leaded gasoline was removed. All three predictions were checked, and all three held."),
+        ("hypotheses", "Two explanations competed for the lead in people's bodies: Kehoe's \u201cnatural\u201d lead and Patterson's industrial pollution. Each predicted different things about the past, which made them testable."),
+        ("consilience", "Three independent dating methods gave the meteorites one age. Later, ocean water, mountain snow, polar ice, and ancient bones all pointed the same way on lead pollution."),
+        ("abduction", "When lead showed up in every sample, Patterson asked what could best explain it. Lead falling from the air, from car exhaust, explained why surface seawater and mountain snow held the most."),
+        ("narrative", "Ice layers and bones let scientists tell the history of lead in people: low for most of human history, rising with ancient smelting, soaring with leaded gasoline, and falling again after it was banned."),
+    ], "Every measurement here depended on keeping stray lead out. Kehoe's \u201cnormal\u201d lead levels came from people who were already exposed to industrial lead, so his baseline was contaminated. Ask students: how do you know your comparison group isn't already affected by the thing you're studying?"),
     "whales": (["consilience", "hypotheses"], [
         ("consilience", "Ear bones, walking whale fossils, tiny hind legs, embryos that start to grow legs, DNA insertions, and ankle bones come from five different fields. Once the 2001 ankles were found, all of them pointed the same way."),
         ("hypotheses", "For years, two family trees competed: whales from mesonychids, or whales from even-toed hoofed mammals. Each predicted a different ankle bone, so scientists knew exactly what fossil would tell them apart."),

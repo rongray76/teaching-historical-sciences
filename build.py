@@ -100,6 +100,7 @@ STRATA = """
     <li><a class="layer whales" href="{r}cases/whales.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 50 million years ago</span><span class="case">How whales got their flippers</span></span></a></li>
     <li><a class="layer dinos" href="{r}cases/dinosaurs.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">66 million years ago</span><span class="case">The end of the dinosaurs</span></span></a></li>
     <li><a class="layer mito" href="{r}cases/mitochondria.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">1.5 to 2 billion years ago</span><span class="case">The origin of mitochondria</span></span></a></li>
+    <li><a class="layer earth" href="{r}cases/age-of-earth.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 4.5 billion years ago</span><span class="case">How old is the Earth?</span></span></a></li>
     <li><a class="layer cosmos" href="{r}cases/big-bang.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 13.8 billion years ago</span><span class="case">Big Bang or Steady State?</span></span></a></li>
   </ol>
   <figcaption>The case studies, stacked like rock layers: the deeper you go, the further back in time. Choose a layer to open it.</figcaption>

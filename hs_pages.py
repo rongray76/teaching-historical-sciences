@@ -211,7 +211,7 @@ def toolkit(page):
     for (anchor, name, q, short, img, alt, cap, what, sci, cls, watch, practice, see) in STRATEGIES:
         from case_reasoning import REASONING
         titles = {"meteor-crater": "Meteor Crater", "cascadia": "The 1700 Cascadia earthquake", "scablands": "The Channeled Scablands",
-                  "dinosaurs": "The end of the dinosaurs", "mitochondria": "The origin of mitochondria", "big-bang": "Big Bang or Steady State?", "whales": "How whales got their flippers"}
+                  "dinosaurs": "The end of the dinosaurs", "mitochondria": "The origin of mitochondria", "big-bang": "Big Bang or Steady State?", "whales": "How whales got their flippers", "age-of-earth": "How old is the Earth?"}
         spot_in = [s for s, (sp, _, _) in REASONING.items() if anchor in sp]
         used_in = [s for s, (sp, it, _) in REASONING.items() if anchor not in sp and any(a == anchor for a, _ in it)]
         lk = lambda s: f'<a href="{{r}}cases/{s}.html#strategy-{anchor}">{titles[s]}</a>'
