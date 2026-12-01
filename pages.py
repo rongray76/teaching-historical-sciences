@@ -85,7 +85,7 @@ def annotated(src, alt, notes, caption, w, h):
         lines += f'<line x1="{lx}" y1="{ly}" x2="{x}" y2="{y}"/><circle cx="{x}" cy="{y}" r="5"/>'
         labels += f'<span class="anno" style="left:{lx / w * 100:.1f}%;top:{ly / h * 100:.1f}%">{text}</span>'
         items += f"<li>{text}</li>"
-    return f"""<figure class="case-photo annotated">
+    return f"""<figure class="case-photo annotated wide-figure">
     <div class="anno-wrap">
       <img src="{src}" alt="{alt}">
       <svg viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">{lines}</svg>
@@ -705,7 +705,7 @@ def scablands(page):
     <h2>The puzzle</h2>
     <p>Eastern Washington is dry country, covered in rich, wind-blown soil over dark volcanic basalt. But cut into that landscape is something strange: a branching maze of deep canyons with no rivers in them, cliffs shaped like enormous waterfalls with no water flowing over them, long tracts where the soil has been stripped away down to bare rock, and huge mounds of gravel. Geologist J Harlen Bretz named this landscape the Channeled Scabland.</p>
     <p>In the early 1900s, most geologists explained landscapes with slow, gradual processes acting over long stretches of time. The idea that the present is the key to the past, and that the processes we see today are enough to explain the rocks, had been a foundation of geology since the 1800s. So when Bretz looked at the scablands and saw the work of a flood bigger than anything in human experience, he was proposing something most of his colleagues considered unscientific.</p>
-    {figure("{USGS}thumbnails/image/gc19.jpg", "Scalloped basalt cliffs of Dry Falls above a small lake", "Dry Falls, Washington: the cliffs of an ancient waterfall, about 350 feet high and 3 miles wide. USGS Geology and Ecology of National Parks (public domain).")}
+    {annotated("{USGS}thumbnails/image/gc19.jpg", "Basalt cliffs curving around a set of lakes at Dry Falls", [(250, 150, 30, 18, "Cliffs of the former waterfall, about 350 feet high"), (610, 120, 540, 18, "The lip of the falls, where the floodwater poured over"), (110, 285, 24, 470, "Plunge pools, scoured out where the water crashed down")], "Dry Falls, Washington: the cliffs of an ancient waterfall about 3 miles wide. USGS Geology and Ecology of National Parks (public domain).", 800, 600)}
 
     <h2>The traces</h2>
     <ul>
@@ -878,4 +878,11 @@ def meteor(page):
           ("Main fields", "Geology, mineralogy, planetary science"),
           ("Best for", "Middle or high school Earth and space science"),
           ("NGSS", "HS-ESS1-6, MS-ESS1-4, MS-ESS2-2")],
-         METEOR_BODY, "How scientists worked out what made Meteor Crater in Arizona, and how to teach the case.")
+         METEOR_BODY, "How scientists worked out what made Meteor Crater in Arizona, and how to teach the case.",
+         hero_figure=annotated("{USGS}thumbnails/image/hwb00352.jpg",
+                               "Black-and-white aerial photograph of Meteor Crater with a road and buildings at its rim",
+                               [(330, 212, 300, 70, "Raised rim, about 45 m above the plain"),
+                                (430, 300, 560, 250, "Crater floor, about 170 m below the rim"),
+                                (590, 370, 600, 450, "Hummocky ground of debris thrown out of the crater"),
+                                (215, 332, 30, 420, "Buildings and road, for scale")],
+                               "Aerial view of Meteor Crater. Photo: USGS (public domain).", 800, 628))

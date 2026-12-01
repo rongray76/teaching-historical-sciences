@@ -122,6 +122,13 @@ page("index.html", "Teaching the Historical Sciences", f"""
   </div>
 </section>
 
+<section class="quote-band" aria-label="Quotation">
+  <blockquote>
+    <p>All other hypotheses meet fatal objections.</p>
+    <footer>J Harlen Bretz, 1923, on the floods that carved the <a href="{{r}}cases/scablands.html">Channeled Scablands</a>. His colleagues rejected the idea for decades. He was right.</footer>
+  </blockquote>
+</section>
+
 <section class="wrap feature">
   <figure>
     <img src="{USGS}thumbnails/image/rdj00001_cp.jpg" alt="Aerial view of Meteor Crater, a large bowl-shaped crater in the Arizona desert">

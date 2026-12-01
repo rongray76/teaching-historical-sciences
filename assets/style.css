@@ -364,3 +364,36 @@ a.dt-mark:hover { background: var(--field-blue); }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* ---------- Home: a deeper column, deposited once ---------- */
+
+.hero .strata .layer.today .rock, .hero .strata .layer.today .label { min-height: 58px; }
+.hero .strata .layer.cascadia .rock { min-height: 96px; }
+.hero .strata .layer.scablands .rock { min-height: 112px; }
+.hero .strata .layer.crater .rock { min-height: 128px; }
+.hero .strata .layer.dinos .rock { min-height: 158px; }
+.hero .strata .layer.mito .rock { min-height: 196px; }
+.hero .layer .case { font-size: 1.18rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .strata li { animation: deposit 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .hero .strata li:nth-child(6) { animation-delay: 0.10s; }
+  .hero .strata li:nth-child(5) { animation-delay: 0.30s; }
+  .hero .strata li:nth-child(4) { animation-delay: 0.50s; }
+  .hero .strata li:nth-child(3) { animation-delay: 0.70s; }
+  .hero .strata li:nth-child(2) { animation-delay: 0.90s; }
+  .hero .strata li:nth-child(1) { animation-delay: 1.10s; }
+}
+@keyframes deposit {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.quote-band { background: var(--ink); color: #fff; }
+.quote-band blockquote { max-width: var(--wide); margin: 0 auto; padding: 4rem 1.5rem; }
+.quote-band blockquote p {
+  font-family: var(--font-body); font-style: italic; font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.15; margin: 0 0 1.2rem; max-width: 20ch;
+}
+.quote-band footer { font-family: var(--font-head); font-size: 1rem; color: #c9d1d4; max-width: 60ch; }
+.quote-band a { color: #fff; }
