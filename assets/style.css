@@ -781,3 +781,15 @@ aside.callout h3 { margin-top: 0; }
 @media (max-width: 960px) { .fgrid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } .f-l { width: 100%; } }
 @media print { .filters, .f-count { display: none; } .fc { break-inside: avoid; } }
+
+/* ---------- Rock-column layers: real traces from each case (tools/make_strata.py) ---------- */
+.layer.today .rock { background: var(--s-mud) url("img/strata/today.jpg") center / cover no-repeat; }
+.layer.cascadia .rock { background: var(--s-mud) url("img/strata/cascadia.jpg") center / cover no-repeat; }
+.layer.scablands .rock { background: var(--s-mud) url("img/strata/scablands.jpg") center / cover no-repeat; }
+.layer.crater .rock { background: var(--s-mud) url("img/strata/crater.jpg") center / cover no-repeat; }
+.layer.whales .rock { background: var(--s-mud) url("img/strata/whales.jpg") center / cover no-repeat; }
+.layer.dinos .rock { background: var(--s-mud) url("img/strata/dinos.jpg") center / cover no-repeat; }
+.layer.mito .rock { background: var(--s-mud) url("img/strata/mito.jpg") center / cover no-repeat; }
+.layer.earth .rock { background: var(--s-mud) url("img/strata/earth.jpg") center / cover no-repeat; }
+.layer.cosmos .rock { background: var(--s-mud) url("img/strata/cosmos.jpg") center / cover no-repeat; }
+.layer .rock::before, .layer .rock::after { content: none; }

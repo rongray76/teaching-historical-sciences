@@ -103,7 +103,7 @@ STRATA = """
     <li><a class="layer earth" href="{r}cases/age-of-earth.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 4.5 billion years ago</span><span class="case">How old is the Earth?</span></span></a></li>
     <li><a class="layer cosmos" href="{r}cases/big-bang.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 13.8 billion years ago</span><span class="case">Big Bang or Steady State?</span></span></a></li>
   </ol>
-  <figcaption>The case studies, stacked like rock layers: the deeper you go, the further back in time. Choose a layer to open it.</figcaption>
+  <figcaption>The case studies, stacked like rock layers: the deeper you go, the further back in time. Each layer shows a real trace from its case. Choose a layer to open it.</figcaption>
 </figure>
 """
 
@@ -202,6 +202,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
 
 <section class="wrap" aria-label="Image credits">
   <p class="credit">Image credits: Trilobite, NPS/Megan Norr (public domain). Mitochondria, Louisa Howard, Dartmouth Electron Microscope Facility (public domain). Fossil collections, USGS (public domain). Meteor Crater, D. Roddy, USGS (public domain).</p>
+  <p class="credit">Rock column: Grand Canyon walls, USGS; tsunami sand in a Cascadia marsh core, USGS; basalt cliffs of Lower Grand Coulee, NPS/Dunbar; Meteor Crater, D. Roddy, USGS; hip bone of an early whale (USNM 310633), Smithsonian (CC0); K-Pg boundary layer, FHWA; mitochondria, Louisa Howard, Dartmouth Electron Microscope Facility; GISP2 ice core, Anthony Gow, USACE/NOAA; microwave sky, NASA/WMAP Science Team. All public domain except where noted.</p>
 </section>
 """, description="How scientists reconstruct the past from the traces it left behind, and how to bring that reasoning into science classrooms.")
 
@@ -267,6 +268,7 @@ def _finder():
   </ol>
   <p class="f-empty" hidden>No case matches all of those. <button type="button" class="f-reset">Clear the filters</button></p>
   <p class="f-note">Every case includes a student handout, printable evidence cards, and a competing hypotheses chart. Each has one or two spotlight strategies, but most use several more; the case page lists them all.</p>
+  <p class="credit" style="margin-top:0.8rem">Strip images: Grand Canyon walls, USGS; tsunami sand in a Cascadia marsh core, USGS; basalt cliffs of Lower Grand Coulee, NPS/Dunbar; Meteor Crater, D. Roddy, USGS; hip bone of an early whale (USNM 310633), Smithsonian (CC0); K-Pg boundary layer, FHWA; mitochondria, Louisa Howard, Dartmouth Electron Microscope Facility; GISP2 ice core, Anthony Gow, USACE/NOAA; microwave sky, NASA/WMAP Science Team. All public domain except where noted.</p>
 </section>
 <script>
 (function () {{
