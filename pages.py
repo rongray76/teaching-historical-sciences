@@ -161,6 +161,12 @@ def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_
     if m:
         body = (body[:m.start()] + "<h2>The evidence, converging</h2>\n" + conv_map(slug)
                 + "\n    " + case_reasoning.section(slug) + body[m.end():])
+    import case_resources
+    res = case_resources.section(slug)
+    if res:
+        sm = _re.search(r"\s*<h2>Sources", body)
+        body = body[:sm.start()] + res + body[sm.start():] if sm else body + res
+        items = [(k, v + '<br><a href="#watch">Free videos and podcasts</a>') if k == "Classroom materials" else (k, v) for k, v in items]
     items = list(items)
     items.insert(2, ("Strategy spotlight", case_reasoning.glance_value(slug)))
     fig = hero_figure or f'<figure class="case-photo"><img src="{hero}" alt="{hero_alt}">{f"<figcaption>{hero_caption}</figcaption>" if hero_caption else ""}</figure>'
