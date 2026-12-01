@@ -53,8 +53,78 @@ def deeptime(current):
   </nav>"""
 
 
+# ---------------------------------------------------------------- specimen cards and convergence maps
+
+CONV = {
+    "cascadia": (["A magnitude 9 earthquake", "January 26, 1700"],
+                 [("Buried soils", "Coastal geology"), ("Sand sheets", "Sedimentology"), ("Ghost forests", "Tree-ring dating"),
+                  ("Japanese records", "History"), ("Oral histories", "Indigenous knowledge"), ("Offshore turbidites", "Marine geology")]),
+    "scablands": (["Dozens of floods from", "glacial Lake Missoula"],
+                  [("Dry coulees", "Geomorphology"), ("Dry Falls", "Geomorphology"), ("Giant ripples", "Sedimentology"),
+                   ("Old shorelines", "Glacial geology"), ("Stranded boulders", "Glacial geology"), ("Stacked flood layers", "Stratigraphy")]),
+    "meteor-crater": (["An iron meteorite impact", "about 50,000 years ago"],
+                      [("Bowl-shaped crater", "Geomorphology"), ("Overturned rim layers", "Structural geology"), ("Iron fragments", "Meteoritics"),
+                       ("Coesite", "Mineralogy"), ("Test-explosion craters", "Analogy"), ("No volcanic rock", "Petrology")]),
+    "dinosaurs": (["An asteroid impact at Chicxulub", "66 million years ago"],
+                  [("Disappearing fossils", "Paleontology"), ("Worldwide clay layer", "Stratigraphy"), ("Iridium", "Geochemistry"),
+                   ("Shocked quartz", "Mineralogy"), ("Glass spherules", "Petrology"), ("Buried crater", "Geophysics")]),
+    "mitochondria": (["Mitochondria descend from", "free-living bacteria"],
+                     [("Their own DNA", "Molecular biology"), ("Bacterial ribosomes", "Biochemistry"), ("Dividing in two", "Cell biology"),
+                      ("Two membranes", "Cell biology"), ("Gene sequences", "Phylogenetics"), ("Partnerships today", "Analogy")]),
+}
+
+
+def conv_map(slug):
+    import math
+    center, ev = CONV[slug]
+    parts = ""
+    for i, (name, field) in enumerate(ev):
+        a = math.radians(-90 + i * 60)
+        cx, cy = 380 + 275 * math.cos(a), 260 + 185 * math.sin(a)
+        ax, ay = 380 + 150 * math.cos(a), 260 + 62 * math.sin(a)
+        bx, by = cx - 92 * math.cos(a), cy - 34 * math.sin(a)
+        parts += (f'<line class="cm-arrow" x1="{bx:.0f}" y1="{by:.0f}" x2="{ax:.0f}" y2="{ay:.0f}" marker-end="url(#cm-head-{slug})"/>'
+                  f'<rect class="cm-box" x="{cx-95:.0f}" y="{cy-32:.0f}" width="190" height="64" rx="4"/>'
+                  f'<rect class="cm-swatch" x="{cx-95:.0f}" y="{cy-32:.0f}" width="8" height="64"/>'
+                  f'<text class="cm-name" x="{cx-78:.0f}" y="{cy-4:.0f}">{name}</text>'
+                  f'<text class="cm-field" x="{cx-78:.0f}" y="{cy+17:.0f}">{field}</text>')
+    label = f"Evidence convergence map: {', '.join(n for n, _ in ev)}, each pointing to the conclusion: {' '.join(center)}."
+    return f"""<figure class="conv-figure">
+      <svg viewBox="0 0 760 520" role="img" aria-label="{label}">
+        <defs><marker id="cm-head-{slug}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="cm-head"/></marker></defs>
+        {parts}
+        <ellipse class="cm-center" cx="380" cy="260" rx="150" ry="62"/>
+        <text class="cm-center-text" x="380" y="255" text-anchor="middle">{center[0]}</text>
+        <text class="cm-center-text" x="380" y="279" text-anchor="middle">{center[1]}</text>
+      </svg>
+      <figcaption>Independent lines of evidence, from different fields, all pointing to the same conclusion. Students can build a map like this with the <a href="{{r}}templates.html">blank template</a>.</figcaption>
+    </figure>"""
+
+
+def specimen_grid(slug, body):
+    """Turn the bullet list under 'The traces' into a grid of specimen cards."""
+    import re
+    from cards import CARDS
+    m = re.search(r'(<h2>The traces</h2>\s*(?:<p>.*?</p>\s*)?)<ul>(.*?)</ul>', body, re.S)
+    if not m:
+        return body
+    lis = re.findall(r'<li>(.*?)</li>', m.group(2), re.S)
+    specimens = []
+    if lis and all(li.strip().startswith("<strong>") for li in lis):
+        for li in lis:
+            t = re.match(r'\s*<strong>(.*?)</strong>\s*(.*)', li, re.S)
+            specimens.append((t.group(1).rstrip('.'), t.group(2).strip()))
+    else:
+        specimens = [(name, text) for name, text, _ in CARDS[slug][1]]
+    cards = "".join(f'<li class="specimen"><h3>{n}</h3><p>{t}</p></li>' for n, t in specimens)
+    return body[:m.start()] + m.group(1) + f'<ul class="specimens">{cards}</ul>' + body[m.end():]
+
+
 def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
     items = items + [("Classroom materials", f'<a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
+    body = specimen_grid(slug, body)
+    if "<h2>Reasoning at work</h2>" in body:
+        body = body.replace("<h2>Reasoning at work</h2>", "<h2>The evidence, converging</h2>\n" + conv_map(slug) + "\n    <h2>Reasoning at work</h2>", 1)
     fig = hero_figure or f'<figure class="case-photo"><img src="{hero}" alt="{hero_alt}">{f"<figcaption>{hero_caption}</figcaption>" if hero_caption else ""}</figure>'
     page(f"cases/{slug}.html", f"{title} | Teaching the Historical Sciences", f"""
 <div class="theme-{slug}">

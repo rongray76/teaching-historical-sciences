@@ -397,3 +397,25 @@ a.dt-mark:hover { background: var(--field-blue); }
 }
 .quote-band footer { font-family: var(--font-head); font-size: 1rem; color: #c9d1d4; max-width: 60ch; }
 .quote-band a { color: #fff; }
+
+/* ---------- Specimen cards (the traces) ---------- */
+
+.article ul.specimens { list-style: none; padding: 0; margin: 1.2rem 0 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.specimen { margin: 0 !important; border: 1px solid var(--rule); background: var(--paper); padding: 1rem 1.1rem 0.9rem; position: relative; }
+.specimen::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 8px; background: var(--rock, var(--stone)); border: 1px solid var(--ink); }
+.specimen h3 { font-size: 1.05rem; margin: 0.4rem 0 0.4rem; }
+.specimen p { font-size: 0.95rem; line-height: 1.5; margin: 0; }
+@media (max-width: 640px) { .article ul.specimens { grid-template-columns: 1fr; } }
+
+/* ---------- Convergence maps ---------- */
+
+.conv-figure { margin: 1rem 0 2rem; }
+.conv-figure svg { width: 100%; height: auto; display: block; }
+.cm-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.cm-swatch { fill: var(--accent, var(--field-blue)); }
+.cm-name { font-family: var(--font-head); font-weight: 650; font-size: 16px; fill: var(--ink); }
+.cm-field { font-family: var(--font-head); font-size: 13px; fill: var(--ink-soft); }
+.cm-arrow { stroke: var(--ink); stroke-width: 1.6; }
+.cm-head { fill: var(--ink); }
+.cm-center { fill: var(--stone); stroke: var(--ink); stroke-width: 2; }
+.cm-center-text { font-family: var(--font-head); font-weight: 700; font-size: 17px; fill: var(--ink); }
