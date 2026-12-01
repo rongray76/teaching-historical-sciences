@@ -14,7 +14,7 @@ NAV = [
     ("historical-sciences.html", "What are the historical sciences?"),
     ("cases/index.html", "Case studies"),
     ("classroom.html", "In the classroom"),
-    ("many-ways.html", "Many ways of knowing the past"),
+    ("many-ways.html", "Indigenous knowledge"),
 ]
 
 
@@ -80,14 +80,14 @@ def stub(path, title, section=None):
 STRATA = """
 <figure class="column-figure">
   <ol class="strata" aria-label="Case studies, from most recent to oldest">
-    <li><div class="layer today" aria-hidden="true"><span class="rock"></span><span class="label"><span class="age">Today</span><span class="case">The traces we can still see</span></span></div></li>
+    <li><a class="layer today" href="{r}historical-sciences.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">Today</span><span class="case">How scientists read the traces</span></span></a></li>
     <li><a class="layer cascadia" href="{r}cases/cascadia.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">January 1700</span><span class="case">The Cascadia earthquake</span></span></a></li>
     <li><a class="layer scablands" href="{r}cases/scablands.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">18,000 to 15,000 years ago</span><span class="case">The Channeled Scablands</span></span></a></li>
     <li><a class="layer crater" href="{r}cases/meteor-crater.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 50,000 years ago</span><span class="case">Meteor Crater</span></span></a></li>
     <li><a class="layer dinos" href="{r}cases/dinosaurs.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">66 million years ago</span><span class="case">The end of the dinosaurs</span></span></a></li>
     <li><a class="layer mito" href="{r}cases/mitochondria.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">1.5 to 2 billion years ago</span><span class="case">The origin of mitochondria</span></span></a></li>
   </ol>
-  <figcaption>The case studies, stacked like rock layers: the deeper you go, the further back in time.</figcaption>
+  <figcaption>The case studies, stacked like rock layers: the deeper you go, the further back in time. Choose a layer to open it.</figcaption>
 </figure>
 """
 
@@ -96,10 +96,25 @@ page("index.html", "Teaching the Historical Sciences", f"""
   <div class="intro">
     <h1>How can we know what happened when no one was there?</h1>
     <p class="lede">How scientists reconstruct the past from the traces it left behind, and how to bring that reasoning into your classroom.</p>
+    <p class="offer">Free case studies, printable evidence cards, and classroom templates for grades 6–12.</p>
+    <p class="actions"><a class="button" href="{{r}}cases/index.html">Browse the cases</a><a class="button secondary" href="{{r}}classroom.html">Get classroom materials</a></p>
     <p>Along the Washington coast stand forests of dead cedar trees, killed all at once when the land suddenly dropped and seawater rushed in. In Japan, records from January 1700 describe a tsunami that arrived with no earthquake felt anywhere nearby. In the cells of every plant and animal are tiny structures with their own DNA, strikingly similar to bacteria.</p>
     <p>No one watched these events unfold. Yet scientists have pieced together what happened, with remarkable confidence. They didn't do it with controlled experiments. They did it by reading the traces the past left behind, testing competing explanations, and looking for independent lines of evidence that point to the same answer. That's the work of the historical sciences.</p>
   </div>
   {STRATA}
+</section>
+
+<section class="wrap inside" aria-labelledby="inside-h">
+  <h2 id="inside-h">Inside every case</h2>
+  <p class="inside-dek">Each case follows a real scientific puzzle the way scientists worked it out, so students can reason through it themselves.</p>
+  <ol class="inside-steps">
+    <li><h3>The puzzle</h3><p>A strange observation that needs explaining, told as a story students can follow.</p></li>
+    <li><h3>The traces</h3><p>The clues the past left behind, one card per line of evidence.</p></li>
+    <li><h3>Competing explanations</h3><p>The hypotheses scientists actually argued over, and why most were ruled out.</p></li>
+    <li><h3>The evidence, converging</h3><p>A map showing how evidence from different fields points to one answer.</p></li>
+    <li><h3>In the classroom</h3><p>Discussion questions, printable evidence cards, and blank charts for students.</p></li>
+  </ol>
+  <p class="inside-link"><a href="{{r}}cases/cascadia.html">See a full example: the Cascadia earthquake</a></p>
 </section>
 
 <section class="band" aria-label="Where to start">
@@ -122,12 +137,6 @@ page("index.html", "Teaching the Historical Sciences", f"""
   </div>
 </section>
 
-<section class="quote-band" aria-label="Quotation">
-  <blockquote>
-    <p>All other hypotheses meet fatal objections.</p>
-    <footer>J Harlen Bretz, 1923, on the floods that carved the <a href="{{r}}cases/scablands.html">Channeled Scablands</a>. His colleagues rejected the idea for decades. He was right.</footer>
-  </blockquote>
-</section>
 
 <section class="wrap feature">
   <figure>
@@ -140,6 +149,13 @@ page("index.html", "Teaching the Historical Sciences", f"""
     <p>When school science treats experiments as the only real science, students can come away thinking these fields are less rigorous, or that their conclusions are "just a theory." Those are the very fields behind some of the biggest questions students will face: how life changed over time, how our climate is shifting, and which natural hazards threaten their communities.</p>
     <p>This site is here to help teachers show students the full range of how science builds knowledge, including the careful, evidence-based reasoning that lets us know the past.</p>
   </div>
+</section>
+
+<section class="quote-band" aria-label="Quotation">
+  <blockquote>
+    <p>All other hypotheses meet fatal objections.</p>
+    <footer>J Harlen Bretz, 1923, on the floods that carved the <a href="{{r}}cases/scablands.html">Channeled Scablands</a>. His colleagues rejected the idea for decades. He was right.</footer>
+  </blockquote>
 </section>
 
 <section class="wrap" aria-label="Image credits">

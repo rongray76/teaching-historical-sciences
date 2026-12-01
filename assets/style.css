@@ -419,3 +419,35 @@ a.dt-mark:hover { background: var(--field-blue); }
 .cm-head { fill: var(--ink); }
 .cm-center { fill: var(--stone); stroke: var(--ink); stroke-width: 2; }
 .cm-center-text { font-family: var(--font-head); font-weight: 700; font-size: 17px; fill: var(--ink); }
+
+/* ---------- Home: offer, buttons, clickable strata, inside every case ---------- */
+
+.hero .offer { font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; color: var(--ink); margin: 1.2rem 0 1rem; max-width: 42ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 2rem; }
+.button { display: inline-block; font-family: var(--font-head); font-weight: 650; font-size: 1rem; padding: 0.7rem 1.15rem; background: var(--field-blue); color: #fff; border: 2px solid var(--field-blue); text-decoration: none; }
+.button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.button.secondary { background: transparent; color: var(--field-blue); }
+.button.secondary:hover { background: var(--field-blue); color: #fff; }
+.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+a.layer .label { position: relative; padding-right: 2.4rem; }
+a.layer .label::after { content: ""; position: absolute; right: 1rem; top: 50%; width: 0.55rem; height: 0.55rem; border-top: 2px solid var(--ink-soft); border-right: 2px solid var(--ink-soft); transform: translateY(-50%) rotate(45deg); transition: right 0.15s; }
+a.layer:hover .label::after { border-color: var(--ink); right: 0.8rem; }
+@media (prefers-reduced-motion: reduce) { a.layer .label::after { transition: none; } }
+
+.inside { padding-top: 1rem; }
+.inside h2 { margin: 0 0 0.4rem; }
+.inside-dek { max-width: 60ch; margin: 0 0 1.5rem; }
+.inside-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 1px solid var(--ink); counter-reset: step; }
+.inside-steps li { padding: 1rem 1rem 1.1rem; border-left: 1px solid var(--rule); counter-increment: step; }
+.inside-steps li:first-child { border-left: 0; }
+.inside-steps li::before { content: counter(step); display: block; font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; color: var(--field-blue); line-height: 1; margin-bottom: 0.5rem; }
+.inside-steps h3 { font-size: 1.02rem; margin: 0 0 0.35rem; }
+.inside-steps p { font-size: 0.93rem; line-height: 1.5; margin: 0; }
+.inside-link { margin: 1rem 0 0; font-family: var(--font-head); font-weight: 600; }
+@media (max-width: 900px) {
+  .inside-steps { grid-template-columns: 1fr; }
+  .inside-steps li { border-left: 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 2.2rem 1fr; column-gap: 0.5rem; }
+  .inside-steps li:first-child { border-top: 0; }
+  .inside-steps li::before { grid-row: span 2; margin: 0; }
+}
