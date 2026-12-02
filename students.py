@@ -51,6 +51,16 @@ STUDENT = {
             "In the 1990s, DNA studies said whales' closest living relatives are hippos. Many fossil experts were not convinced, because the idea that whales came from mesonychids was based on their teeth.",
             "Then, in 2001, two teams found early whale skeletons with ankle bones. The ankles had the double-pulley shape found only in even-toed hoofed mammals. One of the scientists who had supported the mesonychid idea changed his mind. The fossils and the DNA finally agreed: whales are even-toed hoofed mammals, and their closest living relatives are hippos.",
         ],
+        gallery=dict(
+            title="Some of the early whales",
+            items=[
+                ("https://upload.wikimedia.org/wikipedia/commons/3/34/Pakicetus_BW.jpg", "Pakicetus", "About 50 million years ago. Lived on land and waded in streams."),
+                ("https://upload.wikimedia.org/wikipedia/commons/e/e6/Ambulocetus_BW.jpg", "Ambulocetus", "About 48 million years ago. Walked on land and swam along the shore."),
+                ("https://upload.wikimedia.org/wikipedia/commons/5/58/Rhodocetus_BW.jpg", "Rodhocetus", "About 47 million years ago. Lived mostly in the sea."),
+                ("https://upload.wikimedia.org/wikipedia/commons/1/1d/Dorudon_fossil_at_Wadi_El-Hitan%2C_Egypt%2C_March_2008.jpg", "Dorudon", "About 40 million years ago. Lived in the open ocean. Its skeleton still lies in the Egyptian desert."),
+            ],
+            credit="The first three are artists' drawings based on fossils, by Nobu Tamura (CC BY 3.0); skin and fur are guesses. Dorudon fossil photo: Further to Fly (CC BY-SA 2.0). All via Wikimedia Commons.",
+        ),
         debated="The oldest hippo fossils are millions of years younger than the first whales. Where are the fossils that connect them? Scientists are still searching.",
         words=[("mammal", "an animal with hair that breathes air and feeds its young milk"), ("fossil", "the remains or traces of a living thing from long ago"),
                ("ancestor", "a relative that lived long before"), ("embryo", "an animal in its earliest stage of development, before birth"),
@@ -250,6 +260,13 @@ td.blank { height: 1.15in; }
 td .name { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; display: block; margin-bottom: 2pt; }
 .help { font-size: 10.5pt; color: #4a5a63; }
 .teacher-note { font-family: 'Archivo', Arial, sans-serif; font-size: 9.5pt; border: 1px dashed #1f2a30; padding: 5pt 8pt; margin-bottom: 10pt; }
+.gal-h { font-size: 11.5pt; margin: 8pt 0 4pt; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+.gallery figure { margin: 0; }
+.gallery img { height: 0.9in; object-fit: contain; background: #fff; border: 1px solid #b9c2c6; }
+.gallery img[src*="dorudon"] { object-fit: cover; }
+.gallery figcaption { font-size: 8pt; line-height: 1.3; }
+.gal-credit { font-family: 'Archivo', Arial, sans-serif; font-size: 7.5pt; color: #4a5a63; margin: 4pt 0 6pt; }
 .words { display: grid; grid-template-columns: max-content 1fr max-content 1fr; gap: 2pt 10pt; margin: 4pt 0 0; font-size: 9.5pt; line-height: 1.3; }
 .words dt { font-weight: 700; }
 .words dd { margin: 0; }
@@ -259,6 +276,14 @@ td .name { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; display:
 
 def lines(n):
     return '<div class="lines">' + "<span></span>" * n + "</div>"
+
+
+def gallery(d):
+    g = d.get("gallery")
+    if not g:
+        return ""
+    cells = "".join(f'<figure><img src="{img}" alt="{name}"><figcaption><strong><em>{name}</em></strong> {cap}</figcaption></figure>' for img, name, cap in g["items"])
+    return f'<h3 class="gal-h">{g["title"]}</h3><div class="gallery">{cells}</div><p class="gal-credit">{g["credit"]}</p>'
 
 
 def student_html(slug):
@@ -310,6 +335,7 @@ def student_html(slug):
 <p class="teacher-note">Teachers: you may want to hold this page until students have written their own explanation.</p>
 <h2 style="border-top:0;margin-top:0">What scientists concluded</h2>
 {concl}
+{gallery(d)}
 <h2>Still being figured out</h2>
 <p>{d['debated']}</p>
 <h2>Think about it</h2>
