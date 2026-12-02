@@ -27,6 +27,9 @@ def page(path, title, body, section=None, description=""):
     for href, label in NAV:
         current = ' aria-current="page"' if href == (section or path) else ""
         nav_items.append(f'<li><a href="{r}{href}"{current}>{label}</a></li>')
+    from html import escape as _esc
+    _url = "https://www.teachingthehistoricalsciences.com/" + ("" if path == "index.html" else path)
+    _desc = _esc(description or "Free case studies, a reasoning toolkit, and classroom materials for teaching how scientists reconstruct the past, for grades 6-12.")
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,6 +43,17 @@ def page(path, title, body, section=None, description=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
+<link rel="canonical" href="{_url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teaching the Historical Sciences">
+<meta property="og:title" content="{_esc(title)}">
+<meta property="og:description" content="{_desc}">
+<meta property="og:url" content="{_url}">
+<meta property="og:image" content="https://www.teachingthehistoricalsciences.com/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teaching the Historical Sciences: How can we know what happened when no one was there? Eight case studies shown as photo layers.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
