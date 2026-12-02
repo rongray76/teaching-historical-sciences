@@ -523,6 +523,40 @@ def dinosaurs(page):
 
 # ===================================================================== Classroom
 
+import re
+
+
+def _slug(text):
+    import html as _h
+    return re.sub(r"[^a-z0-9]+", "-", _h.unescape(re.sub("<[^>]+>", "", text)).lower()).strip("-")[:40]
+
+
+def _classroom_menu(body):
+    """Give the page's h2 and h3 headings ids, and add an 'On this page' menu under the title."""
+    sections = []  # (id, title, [(id, title)])
+    def tag(m):
+        level, text = m.group(1), m.group(2)
+        hid = _slug(text)
+        if level == "2":
+            sections.append((hid, text, []))
+        elif sections and sections[-1][0] == "teaching-routines":
+            sections[-1][2].append((hid, text))
+        return f'<h{level} id="{hid}">{text}</h{level}>'
+    body = re.sub(r"<h([23])>(.*?)</h\1>", tag, body)
+    items = '<li><a href="#ready-to-use-materials">Ready-to-use materials</a></li>'
+    for hid, text, subs in sections:
+        sub = ""
+        if subs:
+            sub = '<ul>' + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in subs) + "</ul>"
+        items += f'<li><a href="#{hid}">{text}</a>{sub}</li>'
+    menu = f"""<nav class="page-menu" aria-label="On this page">
+  <p class="pm-label">On this page</p>
+  <ul class="pm-main">{items}</ul>
+  <p class="pm-more">Also: <a href="{{r}}start-here.html">Start here</a> &middot; <a href="{{r}}units.html">Fit it into your units</a> &middot; <a href="{{r}}resources/backyard.html">Backyard case</a> &middot; <a href="{{r}}pushback.html">When students push back</a> &middot; <a href="{{r}}scientific-method.html">&ldquo;The scientific method&rdquo;</a></p>
+</nav>"""
+    return body.replace("</div>\n<div class=\"hero-image\">", "</div>\n" + menu + "\n<div class=\"hero-image\">", 1)
+
+
 def classroom(page):
     ngss = table(
         ["Standard", "What students do", "Reasoning strategies"],
@@ -544,7 +578,7 @@ def classroom(page):
          ["\"Scientists keep changing their minds, so why trust them?\"", "Revision in light of new evidence is a strength. Show how the Cascadia explanation grew stronger as each new line of evidence was added."],
          ["\"The past must have worked differently.\"", "Sometimes conditions were different, but the underlying processes were the same. Compare ancient ripple marks or layers with ones forming today."]])
 
-    page("classroom.html", "In the classroom | Teaching the Historical Sciences", f"""
+    body = f"""
 <div class="case-head">
   <h1>In the classroom</h1>
   <p class="dek">Routines, standards, and assessment ideas for bringing historical reasoning into your science classroom.</p>
@@ -630,7 +664,9 @@ def classroom(page):
   </div>
   <p class="credit">Image credits: Grand Canyon rock layers (banner) and Glen Canyon ripple marks, USGS Geology and Ecology of National Parks. Both public domain.</p>
 </div>
-""", description="Classroom routines, NGSS connections, and assessment ideas for teaching historical reasoning.")
+"""
+    page("classroom.html", "In the classroom | Teaching the Historical Sciences", _classroom_menu(body),
+         description="Classroom routines, NGSS connections, and assessment ideas for teaching historical reasoning.")
 
 
 # ===================================================================== Many ways

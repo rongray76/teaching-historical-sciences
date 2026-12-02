@@ -825,3 +825,19 @@ ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
 .yard-places h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
 .yard-places ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
 @media (max-width: 760px) { .yard-places { grid-template-columns: 1fr; } .wide-table table.compare { display: block; overflow-x: auto; } }
+
+/* ---------- On this page menu (In the classroom) ---------- */
+.page-menu { max-width: var(--wide); margin: 0 auto 1.5rem; padding: 1rem 1.5rem 0.9rem; }
+.page-menu > * { max-width: 100%; }
+.page-menu .pm-label { font: 700 0.85rem var(--font-head); color: var(--ink-soft); margin: 0 0 0.5rem; }
+.page-menu .pm-main { list-style: none; margin: 0; padding: 0.9rem 1.1rem; background: var(--stone); border-radius: 4px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-auto-flow: dense; gap: 0.35rem 2rem; font-family: var(--font-head); font-size: 0.95rem; }
+.page-menu .pm-main > li { grid-column: 1; }
+.page-menu .pm-main > li:nth-child(2) { grid-column: 2; grid-row: 1 / span 5; }
+.page-menu .pm-main > li:nth-child(2) ul { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 0.2rem 1.5rem; }
+.page-menu .pm-main > li:nth-child(2) ul li { margin: 0; }
+.page-menu .pm-main > li > a { font-weight: 650; }
+.page-menu .pm-main ul { list-style: none; margin: 0.3rem 0 0; padding: 0 0 0 0.8rem; border-left: 2px solid var(--rule); font-size: 0.88rem; }
+.page-menu .pm-main ul li { margin: 0.15rem 0; }
+.page-menu .pm-more { font-family: var(--font-head); font-size: 0.85rem; color: var(--ink-soft); margin: 0.6rem 0 0; }
+[id] { scroll-margin-top: 1rem; }
+@media (max-width: 760px) { .page-menu .pm-main { grid-template-columns: 1fr; } .page-menu .pm-main > li:nth-child(2) { grid-column: 1; grid-row: auto; } .page-menu .pm-main > li:nth-child(2) ul { display: block; } }
