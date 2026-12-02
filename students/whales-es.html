@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>De la tierra al mar</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
+<style>
+@page { size: letter; margin: 0.6in 0.65in 0.7in; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Literata', Georgia, serif; font-size: 11pt; line-height: 1.45; color: #1f2a30; }
+h1, h2, h3, .kicker, .meta, th, .clue h3, .words dt { font-family: 'Archivo', Arial, sans-serif; }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1f2a30; padding-bottom: 6pt; margin-bottom: 14pt; font-family: 'Archivo', Arial, sans-serif; font-size: 10pt; }
+.top .line { display: inline-block; width: 2.2in; border-bottom: 1px solid #1f2a30; }
+.kicker { font-size: 10.5pt; font-weight: 600; color: #4a5a63; margin: 0 0 2pt; }
+h1 { font-size: 24pt; line-height: 1.1; margin: 0 0 6pt; }
+.question { font-size: 14pt; font-style: italic; margin: 0 0 12pt; }
+h2 { font-size: 13.5pt; margin: 12pt 0 5pt; padding-top: 6pt; border-top: 1px solid #b9c2c6; }
+figure { margin: 0 0 10pt; }
+figure img { width: 100%; height: 1.8in; object-fit: cover; display: block; border: 1px solid #1f2a30; }
+figcaption { font-family: 'Archivo', Arial, sans-serif; font-size: 8.5pt; color: #4a5a63; margin-top: 3pt; }
+p { margin: 0 0 8pt; }
+.lines { margin: 4pt 0 10pt; }
+.lines span { display: block; border-bottom: 1px solid #8a969c; height: 23pt; }
+.break { break-before: page; }
+.clues { display: grid; grid-template-columns: 1fr 1fr; gap: 9pt 12pt; }
+.clue { break-inside: avoid; margin: 0 !important; border: 1px solid #1f2a30; border-top-width: 5px; padding: 7pt 10pt 4pt; margin-bottom: 9pt; }
+.clue h3 { font-size: 12pt; margin: 0 0 3pt; }
+.clue p { margin: 0 0 3pt; font-size: 10pt; line-height: 1.35; }
+.clue .ask { font-weight: 600; }
+.clue .lines span { height: 18pt; }
+.many .clue p { font-size: 9.5pt; line-height: 1.3; }
+.many .clue .lines span { height: 14pt; }
+.many .clue h3 { font-size: 11pt; }
+.many .clues { gap: 7pt 10pt; }
+.many .clue { padding: 5pt 8pt 3pt; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 10.5pt; }
+th, td { border: 1px solid #1f2a30; padding: 5pt 6pt; vertical-align: top; text-align: left; }
+th { background: #eef1f0; font-size: 10pt; }
+td.blank { height: 1.15in; }
+.four td.blank { height: 0.85in; }
+td .name { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; display: block; margin-bottom: 2pt; }
+.help { font-size: 10.5pt; color: #4a5a63; }
+.teacher-note { font-family: 'Archivo', Arial, sans-serif; font-size: 9.5pt; border: 1px dashed #1f2a30; padding: 5pt 8pt; margin-bottom: 10pt; }
+.gal-h { font-size: 11.5pt; margin: 8pt 0 4pt; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+.gallery figure { margin: 0; }
+.gallery img { height: 0.9in; object-fit: contain; background: #fff; border: 1px solid #b9c2c6; }
+.gallery img[src*="dorudon"] { object-fit: cover; }
+.gallery figcaption { font-size: 8pt; line-height: 1.3; }
+.gal-credit { font-family: 'Archivo', Arial, sans-serif; font-size: 7.5pt; color: #4a5a63; margin: 4pt 0 6pt; }
+.words { display: grid; grid-template-columns: max-content 1fr max-content 1fr; gap: 2pt 10pt; margin: 4pt 0 0; font-size: 9.5pt; line-height: 1.3; }
+.words dt { font-weight: 700; }
+.words dd { margin: 0; }
+.foot { margin-top: 14pt; font-family: 'Archivo', Arial, sans-serif; font-size: 8pt; color: #4a5a63; border-top: 1px solid #b9c2c6; padding-top: 4pt; }
+
+/* Spanish runs about 20 percent longer: tighten a little so each handout stays at four pages */
+html[lang="es"] body { font-size: 10.5pt; line-height: 1.4; }
+html[lang="es"] figure img { height: 1.45in; }
+html[lang="es"] .lines span { height: 21pt; }
+html[lang="es"] .clues { gap: 7pt 10pt; }
+html[lang="es"] .clue { padding: 5pt 8pt 3pt; }
+html[lang="es"] .clue h3 { font-size: 11pt; }
+html[lang="es"] .clue p { font-size: 9.5pt; line-height: 1.3; }
+html[lang="es"] .clue .lines span { height: 15pt; }
+html[lang="es"] .many .clue p { font-size: 9pt; line-height: 1.25; }
+html[lang="es"] .many .clue .lines span { height: 13pt; }
+html[lang="es"] td.blank { height: 1in; }
+html[lang="es"] .four td.blank { height: 0.75in; }
+html[lang="es"] h2 { margin-top: 9pt; }
+html[lang="es"] .gallery img { height: 0.7in; }
+html[lang="es"] .gallery figcaption { font-size: 7.5pt; }
+</style></head><body>
+<div class="top"><span>Nombre <span class="line"></span></span><span>Fecha <span class="line" style="width:1.2in"></span></span></div>
+<p class="kicker">Un caso de las ciencias históricas</p>
+<h1>De la tierra al mar</h1>
+<p class="question">¿De qué animales terrestres vienen las ballenas?</p>
+<figure><img src="../assets/img/humpback-breaching-nps.jpg" alt="Una ballena jorobada saltando fuera del océano"><figcaption>Una ballena jorobada saltando. Foto: Servicio de Parques Nacionales (dominio público).</figcaption></figure>
+<h2>El enigma</h2>
+<p>Las ballenas y los delfines pasan toda su vida en el agua, y se parecen mucho a los peces. Pero son mamíferos. Respiran aire, amamantan a sus crías y dentro de sus aletas tienen los mismos huesos que tú tienes en el brazo y la mano.</p><p>Desde hace mucho tiempo, los científicos pensaban que las ballenas debían venir de animales que vivían en tierra. Pero ¿de cuáles? ¿Y cómo pudo un animal terrestre terminar viviendo en mar abierto? Durante más de cien años, todas las ballenas fósiles que se encontraban ya se parecían mucho a una ballena moderna.</p><p>Para la década de 1990, los científicos tenían dos ideas principales sobre qué animales terrestres eran parientes de las ballenas. ¿Cómo podían averiguar cuál idea era la correcta?</p>
+<h2>Palabras clave</h2>
+<dl class="words"><dt>mamífero</dt><dd>un animal con pelo que respira aire y alimenta a sus crías con leche</dd><dt>fósil</dt><dd>los restos o las huellas de un ser vivo de hace mucho tiempo</dd><dt>ancestro</dt><dd>un pariente que vivió mucho antes</dd><dt>embrión</dt><dd>un animal en su etapa más temprana de desarrollo, antes de nacer</dd><dt>ADN</dt><dd>las instrucciones químicas que hay dentro de cada célula</dd></dl>
+<h2>Tu primera idea</h2>
+<p>Antes de mirar las pistas, ¿qué crees que pasó? Escribe tu mejor hipótesis.</p>
+<div class="lines"><span></span><span></span></div>
+
+<div class="break"></div>
+<h2 style="border-top:0;margin-top:0">Las pistas</h2>
+<p>Los científicos no pueden viajar al pasado. En cambio, estudian las huellas que dejó. Lee cada pista y responde su pregunta.</p>
+<div class="clues many"><div class="clue"><h3>Pista 1: El hueso del oído de una ballena</h3><p>Las ballenas tienen una pared gruesa de hueso alrededor del oído medio. Ningún otro mamífero vivo la tiene. Un cráneo de 50 millones de años de Pakistán también la tiene.</p><p class="ask">¿Qué significa que dos animales compartan una característica que ningún otro animal tiene?</p><div class="lines"><span></span><span></span></div></div><div class="clue"><h3>Pista 2: Un "rey lagarto" con patas</h3><p>Un fósil gigante al que primero se le dio nombre de reptil marino resultó ser una ballena antigua. Esqueletos encontrados después mostraron diminutas patas traseras, con rodillas y dedos.</p><p class="ask">¿Por qué tendría patas diminutas un animal que vivía en el mar?</p><div class="lines"><span></span><span></span></div></div><div class="clue"><h3>Pista 3: Una ballena que camina (1994)</h3><p>Un fósil de 48 millones de años de Pakistán tiene un cráneo parecido al de una ballena, patas fuertes y pies grandes. Vivía en la orilla de un mar antiguo.</p><p class="ask">¿Qué tipo de vida concuerda con un animal hecho así?</p><div class="lines"><span></span><span></span></div></div><div class="clue"><h3>Pista 4: Brotes de patas en los embriones</h3><p>Los embriones de delfín empiezan a desarrollar brotes de patas traseras, el comienzo de unas patas. Unas semanas después, los brotes dejan de crecer y desaparecen.</p><p class="ask">¿Por qué un delfín empezaría a desarrollar patas que nunca usa?</p><div class="lines"><span></span><span></span></div></div><div class="clue"><h3>Pista 5: Inserciones de ADN compartidas (1999)</h3><p>Algunos tramos de ADN se copian en lugares nuevos del genoma y se quedan ahí. Las ballenas y los hipopótamos comparten inserciones que ningún otro animal tiene.</p><p class="ask">¿Qué sugiere una inserción compartida sobre la historia de dos animales?</p><div class="lines"><span></span><span></span></div></div><div class="clue"><h3>Pista 6: Un tobillo de doble polea (2001)</h3><p>Los mamíferos con pezuñas de dedos pares, como los hipopótamos, los cerdos y los venados, tienen un hueso del tobillo con forma de doble polea. Los esqueletos de las ballenas antiguas también lo tienen.</p><p class="ask">¿Qué árbol genealógico apoya esto? ¿Por qué importa tanto un solo hueso?</p><div class="lines"><span></span><span></span></div></div><div class="clue"><h3>Pista 7: Un primo que vadeaba (2007)</h3><p>Un mamífero con pezuñas del tamaño de un mapache, de la India, de 48 millones de años, tenía el hueso grueso del oído de las ballenas y huesos de las patas pesados, como los animales que vadean.</p><p class="ask">¿Qué podrían haber estado haciendo los parientes de las ballenas antes de que existieran las ballenas?</p><div class="lines"><span></span><span></span></div></div></div>
+
+<div class="break"></div>
+<h2 style="border-top:0;margin-top:0">Compara las explicaciones</h2>
+<p>Los científicos consideraron más de una explicación. Para cada una, piensa: <em>Si esta explicación es correcta, ¿qué pistas esperaríamos encontrar?</em> Luego revisa las pistas.</p>
+<table class=""><thead><tr><th style="width:30%">Explicación</th><th>Pistas que concuerdan (escribe los números)</th><th>Pistas que no concuerdan</th><th style="width:17%">¿Sigue siendo posible? ¿Por qué sí o por qué no?</th></tr></thead>
+<tbody><tr><td><span class="name">Mesoníquidos</span>Las ballenas vienen de un grupo extinto de animales con pezuñas que comían carne, cuyos dientes se parecían mucho a los de las primeras ballenas.</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr><tr><td><span class="name">Mamíferos con pezuñas de dedos pares</span>Las ballenas vienen del grupo de animales con pezuñas que incluye a los hipopótamos, los cerdos, las vacas y los venados.</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></tbody></table>
+<h2>Tu explicación</h2>
+<p>¿Qué explicación apoyan mejor las pistas? Usa al menos tres pistas como evidencia y explica por qué las otras explicaciones no funcionan tan bien.</p>
+<p class="help">Para empezar: "Creo que ___ porque..." · "La pista ___ muestra que..." · "Esto no concuerda con la explicación de ___ porque..."</p>
+<div class="lines"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<div class="break"></div>
+<p class="teacher-note">Para el docente: tal vez quiera guardar esta página hasta que los estudiantes hayan escrito su propia explicación.</p>
+<h2 style="border-top:0;margin-top:0">Lo que concluyeron los científicos</h2>
+<p>A partir de la década de 1980, científicos que trabajaban en Pakistán y la India encontraron fósiles de ballenas antiguas con patas. Algunas caminaban en tierra y vadeaban arroyos. Otras, como Ambulocetus, la "ballena que camina", vivían en la orilla del mar. Ballenas posteriores vivían en mar abierto pero todavía tenían diminutas patas traseras.</p><p>En la década de 1990, los estudios de ADN indicaron que los parientes vivos más cercanos de las ballenas son los hipopótamos. Muchos expertos en fósiles no quedaron convencidos, porque la idea de que las ballenas venían de los mesoníquidos se basaba en sus dientes.</p><p>Luego, en 2001, dos equipos encontraron esqueletos de ballenas antiguas con los huesos del tobillo. Los tobillos tenían la forma de doble polea que solo tienen los mamíferos con pezuñas de dedos pares. Uno de los científicos que había apoyado la idea de los mesoníquidos cambió de opinión. Los fósiles y el ADN por fin coincidieron: las ballenas son mamíferos con pezuñas de dedos pares, y sus parientes vivos más cercanos son los hipopótamos.</p>
+<h3 class="gal-h">Algunas de las primeras ballenas</h3><div class="gallery"><figure><img src="../assets/img/remote/wiki-pakicetus-tamura.jpg" alt="Pakicetus"><figcaption><strong><em>Pakicetus</em></strong> Hace unos 50 millones de años. Vivía en tierra y vadeaba arroyos.</figcaption></figure><figure><img src="../assets/img/remote/wiki-ambulocetus-tamura.jpg" alt="Ambulocetus"><figcaption><strong><em>Ambulocetus</em></strong> Hace unos 48 millones de años. Caminaba en tierra y nadaba cerca de la orilla.</figcaption></figure><figure><img src="../assets/img/remote/wiki-rodhocetus-tamura.jpg" alt="Rodhocetus"><figcaption><strong><em>Rodhocetus</em></strong> Hace unos 47 millones de años. Vivía sobre todo en el mar.</figcaption></figure><figure><img src="../assets/img/remote/wiki-dorudon-wadi-al-hitan.jpg" alt="Dorudon"><figcaption><strong><em>Dorudon</em></strong> Hace unos 40 millones de años. Vivía en mar abierto. Su esqueleto todavía está en el desierto de Egipto.</figcaption></figure></div><p class="gal-credit">Los tres primeros son dibujos de un artista basados en fósiles, de Nobu Tamura (CC BY 3.0); la piel y el pelo son suposiciones. Foto del fósil de Dorudon: Further to Fly (CC BY-SA 2.0). Todas vía Wikimedia Commons.</p>
+<h2>Lo que todavía se investiga</h2>
+<p>Los fósiles de hipopótamo más antiguos son millones de años más recientes que las primeras ballenas. ¿Dónde están los fósiles que los conectan? Los científicos todavía los están buscando.</p>
+<h2>Para reflexionar</h2>
+<p>¿Cómo se compara tu explicación con lo que concluyeron los científicos? ¿Qué pista cambió más tu manera de pensar?</p>
+<div class="lines"><span></span><span></span><span></span><span></span><span></span></div>
+<p class="foot">Teaching the Historical Sciences · www.teachingthehistoricalsciences.com · Se puede copiar y adaptar libremente para uso no comercial (CC BY-NC 4.0). Traducción al español.</p>
+</body></html>

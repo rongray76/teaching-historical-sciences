@@ -24,6 +24,7 @@ function para(b, inCell = false) {
   if (st === "kicker") return new Paragraph({ ...base, children: R(b.runs, { font: HEAD, size: 20, bold: true, color: SOFT }) });
   if (st === "question") return new Paragraph({ ...base, spacing: { after: 160 }, children: R(b.runs, { italics: true, size: 28 }) });
   if (st === "small") return new Paragraph({ ...base, children: R(b.runs, { size: 18, color: SOFT }) });
+  if (st === "clue") return new Paragraph({ spacing: { after: 50 }, children: R(b.runs, { size: 19 }) });
   if (st === "card") return new Paragraph({ ...base, children: R(b.runs, { size: 22 }) });
   if (st === "note") return new Paragraph({ ...base, border: { top: dashed(), bottom: dashed(), left: dashed(), right: dashed() }, children: R(b.runs, { font: HEAD, size: 18 }) });
   return new Paragraph({ ...base, children: R(b.runs) });
@@ -37,7 +38,7 @@ function lines(n, h, width = TEXTW) {
   const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
   const rows = [];
   for (let i = 0; i < n; i++) rows.push(new TableRow({ height: { value: Math.round(h * IN), rule: HeightRule.EXACT }, children: [new TableCell({ width: { size: width, type: WidthType.DXA }, borders: { top: none, left: none, right: none, bottom: line() }, children: [new Paragraph("")] })] }));
-  return [new Table({ width: { size: width, type: WidthType.DXA }, columnWidths: [width], borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none }, rows }), new Paragraph({ spacing: { after: 60 }, children: [] })];
+  return [new Table({ width: { size: width, type: WidthType.DXA }, columnWidths: [width], borders: { top: none, bottom: none, left: none, right: none, insideHorizontal: none, insideVertical: none }, rows }), new Paragraph({ spacing: { before: 0, after: 0, line: 120, lineRule: "exact" }, children: [] })];
 }
 
 function image(b, inCell = false) {
@@ -100,7 +101,7 @@ function render(b, inCell = false) {
     case "bullets": return b.items.map(it => new Paragraph({ numbering: { reference: "bullets", level: 0 }, spacing: { after: 80 }, children: R(it) }));
     case "numbers": { render.n = (render.n || 0) + 1; const ref = "numbers" + render.n; return b.items.map(it => new Paragraph({ numbering: { reference: ref, level: 0 }, spacing: { after: 80 }, children: R(it) })); }
     case "break": render.pending = true; return [];
-    case "nameline": return [new Paragraph({ spacing: { after: 200 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: INK, space: 4 } }, children: [new TextRun({ text: "Name: ________________________________     Date: ______________", font: HEAD, size: 20 })] })];
+    case "nameline": return [new Paragraph({ spacing: { after: 200 }, border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: INK, space: 4 } }, children: [new TextRun({ text: `${b.name || "Name"}: ________________________________     ${b.date || "Date"}: ______________`, font: HEAD, size: 20 })] })];
     case "image": return image(b, inCell);
     case "table": return table(b);
     case "grid": return grid(b);
@@ -120,7 +121,7 @@ function render(b, inCell = false) {
     const doc = new Document({
       title: d.title, creator: "Teaching the Historical Sciences",
       styles: {
-        default: { document: { run: { font: BODY, size: 22, color: INK } } },
+        default: { document: { run: { font: BODY, size: 22, color: INK, language: { value: d.lang === "es" ? "es-MX" : "en-US" } } } },
         paragraphStyles: [
           { id: "Heading1", name: "Heading 1", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: HEAD, size: 40, bold: true, color: INK }, paragraph: { spacing: { before: 0, after: 120 }, keepNext: true, outlineLevel: 0 } },
           { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: HEAD, size: 27, bold: true, color: INK }, paragraph: { spacing: { before: 200, after: 100 }, keepNext: true, outlineLevel: 1 } },
@@ -132,7 +133,7 @@ function render(b, inCell = false) {
         properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1080, bottom: 1080, left: 1080, right: 1080 } } },
         footers: { default: new Footer({ children: [new Paragraph({
           tabStops: [{ type: TabStopType.RIGHT, position: TEXTW }],
-          children: [new TextRun({ text: "Teaching the Historical Sciences · teachingthehistoricalsciences.com · Free to copy and adapt for noncommercial use (CC BY-NC 4.0)", size: 15, color: SOFT, font: HEAD }),
+          children: [new TextRun({ text: d.foot || "Teaching the Historical Sciences · teachingthehistoricalsciences.com · Free to copy and adapt for noncommercial use (CC BY-NC 4.0)", size: 15, color: SOFT, font: HEAD }),
                      new TextRun({ children: ["\t", PageNumber.CURRENT], size: 18, color: SOFT, font: HEAD })] })] }) },
         children,
       }],

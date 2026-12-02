@@ -271,6 +271,23 @@ td .name { font-family: 'Archivo', Arial, sans-serif; font-weight: 700; display:
 .words dt { font-weight: 700; }
 .words dd { margin: 0; }
 .foot { margin-top: 14pt; font-family: 'Archivo', Arial, sans-serif; font-size: 8pt; color: #4a5a63; border-top: 1px solid #b9c2c6; padding-top: 4pt; }
+
+/* Spanish runs about 20 percent longer: tighten a little so each handout stays at four pages */
+html[lang="es"] body { font-size: 10.5pt; line-height: 1.4; }
+html[lang="es"] figure img { height: 1.45in; }
+html[lang="es"] .lines span { height: 21pt; }
+html[lang="es"] .clues { gap: 7pt 10pt; }
+html[lang="es"] .clue { padding: 5pt 8pt 3pt; }
+html[lang="es"] .clue h3 { font-size: 11pt; }
+html[lang="es"] .clue p { font-size: 9.5pt; line-height: 1.3; }
+html[lang="es"] .clue .lines span { height: 15pt; }
+html[lang="es"] .many .clue p { font-size: 9pt; line-height: 1.25; }
+html[lang="es"] .many .clue .lines span { height: 13pt; }
+html[lang="es"] td.blank { height: 1in; }
+html[lang="es"] .four td.blank { height: 0.75in; }
+html[lang="es"] h2 { margin-top: 9pt; }
+html[lang="es"] .gallery img { height: 0.7in; }
+html[lang="es"] .gallery figcaption { font-size: 7.5pt; }
 """
 
 
@@ -286,60 +303,96 @@ def gallery(d):
     return f'<h3 class="gal-h">{g["title"]}</h3><div class="gallery">{cells}</div><p class="gal-credit">{g["credit"]}</p>'
 
 
-def student_html(slug):
-    d = STUDENT[slug]
+UI_EN = {
+    "lang": "en", "name": "Name", "date": "Date", "kicker": "A case from the historical sciences",
+    "puzzle": "The puzzle", "words": "Words to know", "first_idea": "Your first idea",
+    "first_idea_p": "Before you look at the clues, what do you think happened? Write your best guess.",
+    "clues": "The clues",
+    "clues_p": "Scientists can't go back in time. Instead, they study the traces the past left behind. Read each clue and answer its question.",
+    "clue": "Clue", "weigh": "Weigh the explanations",
+    "weigh_p": "Scientists considered more than one explanation. For each one, think: <em>If this explanation is true, what clues would we expect to find?</em> Then check the clues.",
+    "th_expl": "Explanation", "th_fit": "Clues that fit (write clue numbers)", "th_nofit": "Clues that don't fit",
+    "th_still": "Still possible? Why or why not?", "your_expl": "Your explanation",
+    "your_expl_p": "Which explanation do the clues support best? Use at least three clues as evidence, and explain why the other explanations don't work as well.",
+    "starters": 'Sentence starters: "I think ___ because..." &middot; "Clue ___ shows that..." &middot; "This doesn\'t fit the ___ explanation because..."',
+    "teacher_note": "Teachers: you may want to hold this page until students have written their own explanation.",
+    "concluded": "What scientists concluded", "debated": "Still being figured out", "think": "Think about it",
+    "think_p": "How did your explanation compare with what scientists concluded? Which clue changed your thinking the most?",
+    "foot": "Teaching the Historical Sciences &middot; www.teachingthehistoricalsciences.com &middot; Free to copy and adapt for noncommercial use (CC BY-NC 4.0).",
+}
+
+
+def handout_data(slug, lang="en"):
+    """The handout's text in the given language, plus its clues and UI strings."""
+    d = dict(STUDENT[slug])
+    clues = CARDS[slug][1]
+    ui = UI_EN
+    if lang == "es":
+        import students_es
+        es = students_es.ES[slug]
+        ui = students_es.UI
+        d.update({k: v for k, v in es.items() if k not in ("clues", "gallery")})
+        clues = es["clues"]
+        if "gallery" in es:
+            g = d["gallery"]
+            d["gallery"] = dict(title=es["gallery"]["title"], credit=es["gallery"]["credit"],
+                                items=[(img, n, c) for (img, _, _), (n, c) in zip(g["items"], es["gallery"]["items"])])
+    return d, clues, ui
+
+
+def student_html(slug, lang="en"):
+    d, clue_list, u = handout_data(slug, lang)
     clues = "".join(
-        f'<div class="clue"><h3>Clue {i}: {name}</h3><p>{text}</p><p class="ask">{ask}</p>{lines(2)}</div>'
-        for i, (name, text, ask) in enumerate(CARDS[slug][1], 1))
+        f'<div class="clue"><h3>{u["clue"]} {i}: {name}</h3><p>{text}</p><p class="ask">{ask}</p>{lines(2)}</div>'
+        for i, (name, text, ask) in enumerate(clue_list, 1))
     rows = "".join(
         f'<tr><td><span class="name">{n}</span>{c}</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>'
         for n, c in d["explanations"])
     words = "".join(f"<dt>{w}</dt><dd>{m}</dd>" for w, m in d["words"])
     story = "".join(f"<p>{p}</p>" for p in d["story"])
     concl = "".join(f"<p>{p}</p>" for p in d["conclusion"])
-    foot = ('<p class="foot">Teaching the Historical Sciences &middot; www.teachingthehistoricalsciences.com &middot; '
-            'Free to copy and adapt for noncommercial use (CC BY-NC 4.0).</p>')
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>{d['title']}: student handout</title>
+    foot = f'<p class="foot">{u["foot"]}</p>'
+    return f"""<!DOCTYPE html><html lang="{u['lang']}"><head><meta charset="utf-8">
+<title>{d['title']}</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<div class="top"><span>Name <span class="line"></span></span><span>Date <span class="line" style="width:1.2in"></span></span></div>
-<p class="kicker">A case from the historical sciences</p>
+<div class="top"><span>{u['name']} <span class="line"></span></span><span>{u['date']} <span class="line" style="width:1.2in"></span></span></div>
+<p class="kicker">{u['kicker']}</p>
 <h1>{d['title']}</h1>
 <p class="question">{d['question']}</p>
 <figure><img src="{d['img']}" alt="{d['alt']}"><figcaption>{d['credit']}</figcaption></figure>
-<h2>The puzzle</h2>
+<h2>{u['puzzle']}</h2>
 {story}
-<h2>Words to know</h2>
+<h2>{u['words']}</h2>
 <dl class="words">{words}</dl>
-<h2>Your first idea</h2>
-<p>Before you look at the clues, what do you think happened? Write your best guess.</p>
+<h2>{u['first_idea']}</h2>
+<p>{u['first_idea_p']}</p>
 {lines(2)}
 
 <div class="break"></div>
-<h2 style="border-top:0;margin-top:0">The clues</h2>
-<p>Scientists can't go back in time. Instead, they study the traces the past left behind. Read each clue and answer its question.</p>
-<div class="clues{' many' if len(CARDS[slug][1]) > 6 else ''}">{clues}</div>
+<h2 style="border-top:0;margin-top:0">{u['clues']}</h2>
+<p>{u['clues_p']}</p>
+<div class="clues{' many' if len(clue_list) > 6 else ''}">{clues}</div>
 
 <div class="break"></div>
-<h2 style="border-top:0;margin-top:0">Weigh the explanations</h2>
-<p>Scientists considered more than one explanation. For each one, think: <em>If this explanation is true, what clues would we expect to find?</em> Then check the clues.</p>
-<table class="{'four' if len(d['explanations']) > 3 else ''}"><thead><tr><th style="width:30%">Explanation</th><th>Clues that fit (write clue numbers)</th><th>Clues that don't fit</th><th style="width:17%">Still possible? Why or why not?</th></tr></thead>
+<h2 style="border-top:0;margin-top:0">{u['weigh']}</h2>
+<p>{u['weigh_p']}</p>
+<table class="{'four' if len(d['explanations']) > 3 else ''}"><thead><tr><th style="width:30%">{u['th_expl']}</th><th>{u['th_fit']}</th><th>{u['th_nofit']}</th><th style="width:17%">{u['th_still']}</th></tr></thead>
 <tbody>{rows}</tbody></table>
-<h2>Your explanation</h2>
-<p>Which explanation do the clues support best? Use at least three clues as evidence, and explain why the other explanations don't work as well.</p>
-<p class="help">Sentence starters: "I think ___ because..." &middot; "Clue ___ shows that..." &middot; "This doesn't fit the ___ explanation because..."</p>
+<h2>{u['your_expl']}</h2>
+<p>{u['your_expl_p']}</p>
+<p class="help">{u['starters']}</p>
 {lines(6)}
 
 <div class="break"></div>
-<p class="teacher-note">Teachers: you may want to hold this page until students have written their own explanation.</p>
-<h2 style="border-top:0;margin-top:0">What scientists concluded</h2>
+<p class="teacher-note">{u['teacher_note']}</p>
+<h2 style="border-top:0;margin-top:0">{u['concluded']}</h2>
 {concl}
 {gallery(d)}
-<h2>Still being figured out</h2>
+<h2>{u['debated']}</h2>
 <p>{d['debated']}</p>
-<h2>Think about it</h2>
-<p>How did your explanation compare with what scientists concluded? Which clue changed your thinking the most?</p>
+<h2>{u['think']}</h2>
+<p>{u['think_p']}</p>
 {lines(5)}
 {foot}
 </body></html>"""
@@ -351,6 +404,7 @@ def build():
     out.mkdir(exist_ok=True)
     for slug in STUDENT:
         (out / f"{slug}.html").write_text(localize(student_html(slug), "../"), encoding="utf-8")
+        (out / f"{slug}-es.html").write_text(localize(student_html(slug, "es"), "../"), encoding="utf-8")
 
 
 if __name__ == "__main__":

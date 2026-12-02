@@ -101,44 +101,37 @@ def GRID(cells, cols=2, dashed=True, minh=None):
 DOCS = []
 
 
-def doc(file, title, blocks):
-    DOCS.append({"file": file, "title": _html.unescape(re.sub("<[^>]+>", "", title)), "blocks": blocks})
+def doc(file, title, blocks, lang="en", foot=None):
+    DOCS.append({"file": file, "title": _html.unescape(re.sub("<[^>]+>", "", title)), "blocks": blocks, "lang": lang, "foot": foot})
 
 
-# ------------------------------------------------------------------ student handouts
-for slug, d in students.STUDENT.items():
-    clue_list = cardsmod.CARDS[slug][1]
-    b = [NAMELINE, P("A case from the historical sciences", style="kicker"), H1(d["title"]),
-         P(d["question"], style="question"), IMG(d["img"], 6.9, maxh=2.2, caption=d["credit"]), H2("The puzzle")]
+# ------------------------------------------------------------------ student handouts (English and Spanish)
+for slug in students.STUDENT:
+  for lang, suffix in (("en", ""), ("es", "-es")):
+    d, clue_list, u = students.handout_data(slug, lang)
+    b = [{"t": "nameline", "name": u["name"], "date": u["date"]}, P(u["kicker"], style="kicker"), H1(d["title"]),
+         P(d["question"], style="question"), IMG(d["img"], 6.9, maxh=2.2, caption=d["credit"]), H2(u["puzzle"])]
     b += [P(p) for p in d["story"]]
-    b += [H2("Words to know")] + [P(f"<strong>{w}:</strong> {m}") for w, m in d["words"]]
-    b += [H2("Your first idea"), P("Before you look at the clues, what do you think happened? Write your best guess."), LINES(2)]
-    b += [BREAK, H2("The clues"),
-          P("Scientists can't go back in time. Instead, they study the traces the past left behind. Read each clue and answer its question.")]
-    b.append(GRID([[H3(f"Clue {i}: {n}"), P(t), P(f"<strong>{a}</strong>"), LINES(2, 0.28)]
+    b += [H2(u["words"])] + [P(f"<strong>{w}:</strong> {m}") for w, m in d["words"]]
+    b += [H2(u["first_idea"]), P(u["first_idea_p"]), LINES(2)]
+    b += [BREAK, H2(u["clues"]), P(u["clues_p"])]
+    b.append(GRID([[H3(f"{u['clue']} {i}: {n}"), P(t, style="clue"), P(f"<strong>{a}</strong>", style="clue"), LINES(2, 0.26 if lang == "es" else 0.28)]
                    for i, (n, t, a) in enumerate(clue_list, 1)], cols=2, dashed=False))
-    b += [BREAK, H2("Weigh the explanations"),
-          P("Scientists considered more than one explanation. For each one, think: <em>If this explanation is true, what clues would we expect to find?</em> Then check the clues."),
-          TABLE(["Explanation", "Clues that fit (write clue numbers)", "Clues that don't fit", "Still possible? Why or why not?"],
+    b += [BREAK, H2(u["weigh"]), P(u["weigh_p"]),
+          TABLE([u["th_expl"], u["th_fit"], u["th_nofit"], u["th_still"]],
                 [[f"<strong>{n}</strong> {c}", "", "", ""] for n, c in d["explanations"]], [30, 23, 23, 24],
                 minh=1.05 if len(d["explanations"]) < 4 else 0.8),
-          H2("Your explanation"),
-          P("Which explanation do the clues support best? Use at least three clues as evidence, and explain why the other explanations don't work as well."),
-          P("Sentence starters: \"I think ___ because...\" · \"Clue ___ shows that...\" · \"This doesn't fit the ___ explanation because...\"", style="small"),
-          LINES(6),
-          BREAK, P("Teachers: you may want to hold this page until students have written their own explanation.", style="note"),
-          H2("What scientists concluded")]
+          H2(u["your_expl"]), P(u["your_expl_p"]), P(u["starters"], style="small"), LINES(6),
+          BREAK, P(u["teacher_note"], style="note"), H2(u["concluded"])]
     b += [P(p) for p in d["conclusion"]]
     g = d.get("gallery")
     if g:
         b.append(H3(g["title"]))
-        b.append(GRID([[IMG(img, 1.55, maxh=0.85), P(f"<strong><em>{n}</em></strong> {c}", style="small")]
+        b.append(GRID([[IMG(img, 1.55, maxh=0.85 if lang == "en" else 0.7), P(f"<strong><em>{n}</em></strong> {c}", style="small")]
                        for img, n, c in g["items"]], cols=4, dashed=False))
         b.append(P(g["credit"], style="small"))
-    b += [H2("Still being figured out"), P(d["debated"]), H2("Think about it"),
-          P("How did your explanation compare with what scientists concluded? Which clue changed your thinking the most?"),
-          LINES(5)]
-    doc(f"{slug}-student.docx", f"{d['title']}: student handout", b)
+    b += [H2(u["debated"]), P(d["debated"]), H2(u["think"]), P(u["think_p"]), LINES(4 if lang == "es" else 5)]
+    doc(f"{slug}-student{suffix}.docx", d["title"], b, lang=lang, foot=_html.unescape(re.sub("<[^>]+>", "", u["foot"])))
 
 # ------------------------------------------------------------------ card sort
 L = "ABCDEFGHIJKLMNOPQR"

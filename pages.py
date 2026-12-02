@@ -156,7 +156,7 @@ def _link_strategies(body):
 
 
 def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
-    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
+    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><span lang="es">En espa&ntilde;ol: <a href="{{r}}downloads/{slug}-student-es.pdf" hreflang="es">PDF</a> &middot; <a href="{{r}}downloads/word/{slug}-student-es.docx" hreflang="es">Word</a></span><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
     body = _link_strategies(body)
     import re as _re
@@ -600,7 +600,7 @@ def classroom(page):
       <li><a href="{{r}}resources/backyard.html">Build a case from your own backyard</a>: a guide and planning sheet for investigating a local trace.</li>
       <li><a href="{{r}}templates.html">Classroom templates</a>: a blank competing hypotheses chart and evidence convergence map.</li>
     </ul>
-    <p>Every case also has <a href="{{r}}cases/index.html">printable evidence cards and a student handout</a>. The handouts and materials come as PDFs and as editable Word files, which also open in Google Docs. Planning a unit? See <a href="{{r}}units.html">Fit it into your units</a>. New to the site? <a href="{{r}}start-here.html">Start here</a>.</p>
+    <p>Every case also has <a href="{{r}}cases/index.html">printable evidence cards and a student handout</a>. The handouts and materials come as PDFs and as editable Word files, which also open in Google Docs. Student handouts are also available in Spanish (<span lang="es">en espa&ntilde;ol</span>), linked from each case page. Planning a unit? See <a href="{{r}}units.html">Fit it into your units</a>. New to the site? <a href="{{r}}start-here.html">Start here</a>.</p>
   </div>
 
   <h2>Teaching routines</h2>

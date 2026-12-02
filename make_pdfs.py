@@ -10,9 +10,10 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page()
     for slug in students.STUDENT:
-        pg.goto((root / "students" / f"{slug}.html").as_uri(), wait_until="networkidle")
-        pg.evaluate("document.fonts.ready")
-        pg.wait_for_timeout(800)
-        pg.pdf(path=str(root / "downloads" / f"{slug}-student.pdf"), format="Letter", print_background=True, prefer_css_page_size=True)
-        print("wrote", slug)
+        for suffix in ("", "-es"):
+            pg.goto((root / "students" / f"{slug}{suffix}.html").as_uri(), wait_until="networkidle")
+            pg.evaluate("document.fonts.ready")
+            pg.wait_for_timeout(800)
+            pg.pdf(path=str(root / "downloads" / f"{slug}-student{suffix}.pdf"), format="Letter", print_background=True, prefer_css_page_size=True)
+            print("wrote", slug + suffix)
     b.close()
