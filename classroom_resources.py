@@ -225,7 +225,7 @@ def model_revise(page):
     <li><strong>New evidence:</strong> a core of marsh mud showing an old forest soil buried suddenly under tidal mud, with a layer of sand on top. Many students now add the ground dropping all at once, and a wave from the sea.</li>
     <li><strong>New evidence:</strong> tree rings showing the trees died between the 1699 and 1700 growing seasons, and Japanese records of a tsunami in January 1700 with no earthquake felt in Japan. Students connect the coast of Washington to the far side of the Pacific: one giant earthquake.</li>
   </ol>
-  <p class="template-key">The same three-round pattern works with every case. Use the evidence cards for each case to decide what to release in each round. This routine draws on model-based inquiry; for full units built this way, see <em>Model-Based Inquiry in Biology</em> (NSTA Press, 2023).</p>
+  <p class="template-key">The same three-round pattern works with every case. Use the evidence cards for each case to decide what to release in each round. Rounds matter because some evidence only makes sense once a first model is on the table, what philosopher Adrian Currie calls investigative scaffolding. In the Cascadia example, the Japanese records mean little until students have proposed a sudden drop and a wave. This routine draws on model-based inquiry; for full units built this way, see <em>Model-Based Inquiry in Biology</em> (NSTA Press, 2023).</p>
   {_foot()}
 </section>
 """, section="classroom.html", description="A printable three-round modeling sheet with teacher notes and a worked Cascadia example.")

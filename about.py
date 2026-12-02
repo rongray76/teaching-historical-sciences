@@ -13,6 +13,10 @@ CHALLENGES = [
      "School science often presents the controlled experiment as the only scientific method, so this conclusion is a reasonable one for students to reach.",
      "Historical scientists test their ideas by predicting traces no one has found yet, then going to look. If the dinosaurs died from an impact, there should be a crater of the right age somewhere. Years after the idea was proposed, the buried Chicxulub crater was found. Philosopher Carol Cleland calls evidence like this a “smoking gun.” Historical scientists also run experiments when they can, such as test explosions that make craters like Meteor Crater. See also <a href=\"{r}scientific-method.html\">What about “the scientific method”?</a>",
      "Use the <a href=\"{r}cases/dinosaurs.html\">end of the dinosaurs</a> case and stop before the crater is found. Ask students what the impact hypothesis predicts, and where they would look."),
+    ("“That was millions of years ago. There can’t be enough evidence left.”",
+     "A reasonable intuition. Bones rot, rocks erode, and most living things never become fossils. Even some scientists have argued that certain questions about the past can never be answered.",
+     "Traces do get lost, and some questions may stay open. But philosopher Adrian Currie argues that betting against historical science is a bad bet. Scientists keep inventing new ways to pull evidence out of what survives. From a few skeletons, paleontologists worked out how Australia&rsquo;s extinct &ldquo;marsupial lion&rdquo; moved and hunted: they compared its limb proportions with living mammals, estimated its bite force by treating its jaw as a lever, and compared its skull with dogs and cats. It turned out to be less like a lion than a bulldog with an enormous bite. And some clues only become meaningful once an earlier idea points to them, so we tend to underestimate how much evidence is out there. In 1950, no one could read DNA, yet DNA later helped settle where whales came from.",
+     "Before revealing the later evidence in the <a href=\"{r}cases/whales.html\">whale case</a>, ask students to list every kind of evidence that could possibly tell us which land animals whales came from. Then compare their list with what scientists actually used. Which kinds of evidence did no one expect?"),
     ("“Scientists keep changing their minds, so why trust them now?”",
      "Students hear about reversals in the news and reasonably wonder whether today’s answer will last.",
      "Changing your mind when the evidence changes is how science corrects itself. J Harlen Bretz proposed giant floods in the 1920s and was rejected for decades. As evidence accumulated, the field came around. Some conclusions are also far more settled than others, and good science is clear about which is which.",
@@ -72,6 +76,7 @@ def build(page):
   <h2>Go deeper</h2>
   <ul class="sources">
     <li>Cleland, C. E. (2001). Historical science, experimental science, and the scientific method. <em>Geology, 29</em>(11), 987&ndash;990.</li>
+    <li>Currie, A. (2015). Marsupial lions and methodological omnivory: Function, success and reconstruction in paleobiology. <em>Biology &amp; Philosophy, 30</em>(2), 187&ndash;209.</li>
     <li>Gould, S. J. (1981, May). Evolution as fact and theory. <em>Discover.</em></li>
     <li>Gray, R. (2014). The distinction between experimental and historical sciences as a framework for improving classroom inquiry. <em>Science Education, 98</em>(2), 327&ndash;341.</li>
   </ul>

@@ -148,7 +148,7 @@ def what_are(page):
   <h2>The past leaves a lot behind</h2>
   <p>If scientists can’t rerun the past, how can they be confident about it? Cleland points out that in some ways the past is easier to know than the future. A big event spreads its effects in many directions at once. An asteroid impact scatters fragments, crushes rock, flips rock layers, changes minerals, and leaves chemical fingerprints that end up thousands of kilometers apart. Most of those traces are eventually erased, but an event big enough to matter usually leaves more than enough for a careful investigator to find some.</p>
   <p>That is why historical scientists hunt for a <strong>smoking gun</strong>: a trace that only one of the competing explanations could have produced. Finding one, like the high-pressure mineral coesite at Meteor Crater, can settle a debate that has run for decades.</p>
-  <p>Philosopher Adrian Currie calls historical scientists “methodological omnivores.” They combine whatever tools help: fieldwork and lab work, models and simulations, comparisons with living things and present-day processes, and new technologies that let old traces answer new questions.</p>
+  <p>Philosopher Adrian Currie calls historical scientists “methodological omnivores.” They combine whatever tools help: fieldwork and lab work, models and simulations, comparisons with living things and present-day processes, and new technologies that let old traces answer new questions. Currie also points out that some evidence only becomes meaningful once an earlier hypothesis points to it, so it is easy to underestimate how much the past has left behind.</p>
 
   <h2 id="kelvin">When physics reasoned about the past</h2>
   <p>Historical reasoning isn’t only for the field sciences. In 1862, the physicist William Thomson, later Lord Kelvin, set out to calculate the age of the Earth. Miners knew that the deeper you dig, the hotter it gets, so heat is flowing out of the planet. Kelvin assumed the Earth began as a molten ball and had been cooling ever since. Using the mathematics of heat flow, he worked backward from today’s rate of cooling and arrived at somewhere between 20 million and 400 million years, later narrowing it toward the low end. That was a problem for geologists, and an even bigger one for Darwin, whose theory needed far more time.</p>
@@ -172,6 +172,7 @@ def what_are(page):
   {figure(CHICXULUB, "Shaded relief map of the Yucatan Peninsula with a faint curved trough marking the buried crater rim", "The rim of the buried Chicxulub crater shows up as a faint curved trough on the Yucat&aacute;n Peninsula. NASA/JPL (public domain).")}
   <p><strong>They look for a smoking gun.</strong> Some traces can only be explained by one hypothesis. Finding one can settle a debate.</p>
   <p><strong>They demand consilience.</strong> A single piece of evidence might mislead. But when fossils, rock layers, DNA, and radiometric dating all tell the same story, the explanation becomes extremely hard to doubt.</p>
+  <p><strong>They keep finding new ways to read old traces.</strong> In 1950, no one could read DNA or search for coesite, a mineral that hadn&rsquo;t yet been made in a lab. Both later became key evidence in cases on this site. Some scientists have argued that certain questions about the past can never be answered. Philosopher Adrian Currie calls that a bad bet: historical scientists keep inventing tools that pull new evidence out of old remains, and some clues only become meaningful once an earlier hypothesis points to them.</p>
   <p>Historical science doesn’t produce weaker knowledge than experimental science. It produces knowledge in a different way, and some of its conclusions, like the age of Earth or the shared ancestry of living things, are among the best-supported ideas in science. For ways to respond when students push back, see <a href="{{r}}pushback.html">When students push back</a>.</p>
 
   <h2>It’s already in your standards</h2>
@@ -193,6 +194,7 @@ def what_are(page):
   <h2>Want to go deeper?</h2>
   <ul class="sources">
     <li>Cleland, C. E. (2002). Methodological and epistemic differences between historical science and experimental science. <em>Philosophy of Science, 69</em>(3), 474&ndash;496.</li>
+    <li>Currie, A. (2015). Marsupial lions and methodological omnivory: Function, success and reconstruction in paleobiology. <em>Biology &amp; Philosophy, 30</em>(2), 187&ndash;209.</li>
     <li>Currie, A. (2018). <em>Rock, bone, and ruin: An optimist's guide to the historical sciences.</em> MIT Press.</li>
     <li>England, P., Molnar, P., &amp; Richter, F. (2007). John Perry's neglected critique of Kelvin's age for the Earth: A missed opportunity in geodynamics. <em>GSA Today, 17</em>(1), 4&ndash;9.</li>
     <li>Gray, R. (2014). The distinction between experimental and historical sciences as a framework for improving classroom inquiry. <em>Science Education, 98</em>(2), 327&ndash;341.</li>
@@ -264,6 +266,11 @@ def toolkit(page):
     <p>Abduction usually works by weighing many traces, most of which fit more than one explanation. Sometimes a single trace does the work. Philosopher Carol Cleland calls this a smoking gun: a trace that clearly singles out one hypothesis as the best explanation. Coesite plays this role at Meteor Crater, and iridium and shocked quartz did in the dinosaur debate.</p>
     <p>A smoking gun is only as good as what we know about how the trace forms. Coesite counted because lab work had already shown that it needs extreme pressure.</p>
   </aside>
+  <aside class="callout" id="scaffolding">
+    <h3>Scaffolding: clues that only matter later</h3>
+    <p>Some evidence means nothing until an earlier idea is in place. Philosopher Adrian Currie calls this <strong>investigative scaffolding</strong>. His example is Australia&rsquo;s extinct &ldquo;marsupial lion.&rdquo; Comparing its limb bones with living mammals left two possibilities: a runner like the Tasmanian devil or a climber like the koala. Only then did its size become evidence, because an animal that heavy can&rsquo;t climb the way a koala does.</p>
+    <p>The cases on this site are full of scaffolds. Japanese records of a 1700 tsunami became evidence about Cascadia only after geologists found signs of a sudden great earthquake there. A whale ankle bone mattered once the question was which of two family trees was right. Searching for coesite made sense only once an impact was a serious idea. This is one reason to release evidence in rounds: students feel a clue snap into place once they have a hypothesis that needs it.</p>
+  </aside>
 
   <h2>One case, seven strategies</h2>
   <p>Each case on this site highlights a few strategies, but real investigations use them all at once. The end of the dinosaurs shows how. In the late 1970s, geologist Walter Alvarez was studying a thin clay layer near Gubbio, Italy, at the boundary where many fossil groups disappear. With his father, physicist Luis Alvarez, and chemists Frank Asaro and Helen Michel, he found far more iridium in the clay than expected. In 1980 the team proposed that a large asteroid had struck the Earth. More than a decade of work followed that used every strategy in the toolkit.</p>
@@ -273,7 +280,7 @@ def toolkit(page):
   <h2>Teaching with the toolkit</h2>
   <ul>
     <li><strong>Keep several hypotheses on the board.</strong> Resist the pull toward a quick answer. A board with several live hypotheses is a sign things are working.</li>
-    <li><strong>Release evidence in rounds.</strong> Hold some traces back and introduce them later, the way they arrived historically, so students experience evidence changing a conclusion.</li>
+    <li><strong>Release evidence in rounds.</strong> Hold some traces back and introduce them later, the way they arrived historically, so students experience evidence changing a conclusion, and see clues that only make sense once a hypothesis is on the table (see <a href="#scaffolding">scaffolding</a>).</li>
     <li><strong>Ask about assumptions, not just evidence.</strong> “What were they assuming when they ran that test?” is often the most important question you can ask.</li>
     <li><strong>Separate traces from conclusions.</strong> When a student offers a conclusion as evidence, ask, “What can we actually observe?”</li>
     <li><strong>Use the names.</strong> Say retrodiction, abduction, and consilience out loud, and expect students to use them.</li>
@@ -289,6 +296,7 @@ def toolkit(page):
     <li>Alvarez, L. W., Alvarez, W., Asaro, F., &amp; Michel, H. V. (1980). Extraterrestrial cause for the Cretaceous-Tertiary extinction. <em>Science, 208</em>(4448), 1095&ndash;1108.</li>
     <li>Chamberlin, T. C. (1890). The method of multiple working hypotheses. <em>Science, 15</em>(366), 92&ndash;96.</li>
     <li>Cleland, C. E. (2002). Methodological and epistemic differences between historical science and experimental science. <em>Philosophy of Science, 69</em>(3), 474&ndash;496.</li>
+    <li>Currie, A. (2015). Marsupial lions and methodological omnivory: Function, success and reconstruction in paleobiology. <em>Biology &amp; Philosophy, 30</em>(2), 187&ndash;209.</li>
     <li>Currie, A. (2018). <em>Rock, bone, and ruin: An optimist's guide to the historical sciences.</em> MIT Press.</li>
     <li>Currie, A. M. (2026). <em>The science of lost worlds.</em> University of Calgary Press.</li>
     <li>Daeschler, E. B., Shubin, N. H., &amp; Jenkins, F. A., Jr. (2006). A Devonian tetrapod-like fish and the evolution of the tetrapod body plan. <em>Nature, 440</em>, 757&ndash;763.</li>
