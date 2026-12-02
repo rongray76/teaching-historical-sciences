@@ -34,7 +34,14 @@ def _head(title, dek, pdf):
   <h1>{title}</h1>
   <p class="dek">{dek}</p>
   <p class="res-actions"><a class="button" href="{{r}}downloads/{pdf}">Download the PDF</a><a class="button secondary" href="{{r}}downloads/word/{WORD[pdf]}">Word (editable)</a><button type="button" class="print-button" onclick="window.print()">Print this page</button></p>
+  {_es(pdf)}
 </div>"""
+
+
+def _es(pdf):
+    import classroom_es
+    slug = next(s for s, _, p, _ in RESOURCES if p == pdf)
+    return classroom_es.link_es(slug)
 
 
 def _name_line():
@@ -430,6 +437,8 @@ def backyard(page):
 
 
 def build(page):
+    import classroom_es
+    classroom_es.build(page)
     card_sort(page)
     what_traces(page)
     model_revise(page)

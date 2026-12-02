@@ -7,11 +7,12 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from classroom_resources import RESOURCES  # noqa: E402
+from classroom_es import SHEETS  # noqa: E402
 
 with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page()
-    for slug, title, pdf, _ in RESOURCES:
+    for slug, title, pdf, _ in RESOURCES + [(s, t, p, w) for s, _, t, p, w in SHEETS]:
         pg.goto((ROOT / "resources" / f"{slug}.html").as_uri(), wait_until="networkidle")
         pg.evaluate("document.fonts.ready")
         pg.wait_for_timeout(600)

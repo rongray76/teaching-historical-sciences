@@ -21,7 +21,7 @@ NAV = [
 ]
 
 
-def page(path, title, body, section=None, description=""):
+def page(path, title, body, section=None, description="", lang="en"):
     depth = path.count("/")
     r = "../" * depth
     nav_items = []
@@ -31,12 +31,12 @@ def page(path, title, body, section=None, description=""):
     nav_items.append('<li class="nav-search"><button type="button" class="search-toggle" aria-haspopup="dialog" aria-controls="search-dialog">'
                      '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>'
                      '<path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</button></li>')
-    indexed = not (path.endswith("-cards.html") or path == "404.html")
+    indexed = not (path.endswith("-cards.html") or path == "404.html" or lang != "en")
     from html import escape as _esc
     _url = "https://www.teachingthehistoricalsciences.com/" + ("" if path == "index.html" else path)
     _desc = _esc(description or "Free case studies, a reasoning toolkit, and classroom materials for teaching how scientists reconstruct the past, for grades 6-12.")
     html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K5TQX6VM"></script>
 <script>

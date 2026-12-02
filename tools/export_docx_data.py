@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 import students            # noqa: E402
 import cards as cardsmod   # noqa: E402
 import classroom_resources as cr  # noqa: E402
+import classroom_es as es  # noqa: E402
 from PIL import Image      # noqa: E402
 
 WIKI = "https://upload.wikimedia.org/wikipedia/commons/"
@@ -249,5 +250,72 @@ by += [H2("Six steps"), NUMBERS([f"<strong>{h}.</strong> {t}" for h, t in cr.STE
        P("<strong>Other evidence we could check</strong> (photos, maps, records, people, processes happening now)"), LINES(2),
        P("<strong>Our best explanation, and what is still uncertain</strong>"), LINES(4)]
 doc("build-a-backyard-case.docx", "Build a case from your own backyard", by)
+
+# ------------------------------------------------------------------ Spanish student sheets (classroom_es.py)
+ES_FOOT = _html.unescape(re.sub("<[^>]+>", "", es.FOOT))
+ES_NAME = {"t": "nameline", "name": "Nombre", "date": "Fecha"}
+
+
+def es_doc(i, blocks):
+    slug, en, title, pdf, _ = es.SHEETS[i]
+    doc(es.word_name(pdf), title, blocks, lang="es", foot=ES_FOOT)
+
+
+es_doc(0, [H1("Preguntas para clasificar"), P(es.CARD_NOTE, style="small"),
+           GRID([[P(f"<strong>{p}</strong>", style="card")] for p in es.PILES], cols=3, minh=0.45),
+           GRID([[P(f"<strong>{L[i]}</strong>", style="small"), P(t, style="card")] for i, t in enumerate(es.CARDS)], cols=3, minh=1.05)])
+
+W = es.WT
+wt = [ES_NAME, H1(es.SHEETS[1][2]),
+      P(f"<strong>{W['hyp']}.</strong> {W['si']} ________________________________________________________________"), LINES(1),
+      P(f"<strong>{W['then']}:</strong>"),
+      TABLE(list(W["th"]), [["", "", ""]] * 5, [42, 30, 28], minh=0.55),
+      P(f"<strong>{W['gun']}.</strong> {W['gun_q']}"), LINES(3),
+      P(f"<strong>{W['other']}.</strong> {W['other_q']}"), LINES(3),
+      BREAK, H2(W["list_h"]), P(W["list_p"], style="small")]
+for t, h in es.HYP.values():
+    wt += [H3(t), P(f"<em>{W['si']} {h}, {W['q']}</em>")]
+es_doc(1, wt)
+
+M = es.MR
+mr = [ES_NAME, H1(es.SHEETS[2][2]), P(f"{M['trace']} _____________________________________________________________")]
+for t, pr in M["rounds"]:
+    mr += [P(f"<strong>{t}</strong>"), P(pr, style="small"), {"t": "box", "h": 1.3},
+           P(f"{M['ev']} _________________________________________", style="small")]
+mr += [P(f"<strong>{M['back']}.</strong> {M['back_q']}"), LINES(2)]
+es_doc(2, mr)
+
+T = es.TOM
+half = [P(f"<strong>{T['label'].replace('&nbsp;', ' ')}</strong>")]
+for q in T["qs"]:
+    half += [P(f"<strong>{q}</strong>", style="small"), LINES(2, 0.27)]
+tm = [H1(f"La huella del mes: {T['sheet'].lower()}")] + half + [{"t": "cut"}] + half
+tm += [BREAK, H1("La huella del mes: las nueve huellas"),
+       P("Proyecta la foto y la pregunta al comienzo del mes. Abre la revelaci&oacute;n al final del mes.", style="small")]
+for i, (en_t, (alt, credit, q, reveal, label)) in enumerate(zip(cr.TRACES, es.TRACES), 1):
+    mo, img, href, strat = en_t[0], en_t[1], en_t[6][0], en_t[7]
+    tm += [H2(f"{T['trace']} {i}: {es.MONTHS[mo]}"), IMG(img, 4.2, maxh=2.4, caption=credit), P(f"<strong>{q}</strong>"),
+           P(f"<em>{T['reveal']}</em>", style="small")] + [P(p) for p in reveal] + \
+          [P(f"{T['strat']}: {es.STRATEGY[strat]}. {T['more']}: teachingthehistoricalsciences.com/{href}", style="small")]
+es_doc(3, tm)
+
+A = es.AS
+tk = [[P(f"<strong>{es.STRATEGY[s]}</strong>"), P(q, style="small"), LINES(3, 0.27), P(es.TICKET_FOOT.replace("&nbsp;", " "), style="small")]
+      for (s, _), q in zip(cr.TICKETS, es.TICKETS)]
+es_doc(4, [H1(A["tickets"]), P(A["tickets_p"], style="small"),
+           GRID(tk[:4], cols=2, minh=4.0), BREAK, GRID(tk[4:], cols=2, minh=4.0), BREAK,
+           H1(A["rubric"]), P(A["rubric_p"], style="small"),
+           TABLE(list(es.RUBRIC_HEAD), [[f"<strong>{r[0]}</strong>", *r[1:]] for r in es.RUBRIC], [14, 22, 22, 21, 21], small=True),
+           P(A["rubric_end"], style="small")])
+
+B = es.BY
+es_doc(5, [ES_NAME, H1(B["title"]),
+           P(f"<strong>{B['trace']}</strong> ______________________________________________________________"),
+           P(f"<strong>{B['where']}</strong> ____________________________________________________________"),
+           P(f"<strong>{B['observe']}</strong>"), LINES(3),
+           P(f"<strong>{B['expl']}</strong>"),
+           TABLE(list(B["th"]), [["", "", ""]] * 3, [30, 40, 30], minh=0.9),
+           P(f"<strong>{B['other']}</strong>"), LINES(2),
+           P(f"<strong>{B['best']}</strong>"), LINES(4)])
 
 json.dump(DOCS, sys.stdout)

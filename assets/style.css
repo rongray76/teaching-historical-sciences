@@ -876,3 +876,15 @@ ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
   --pagefind-ui-border-radius: 4px; --pagefind-ui-font: var(--font-body); --pagefind-ui-scale: 0.85; }
 #site-search .pagefind-ui__result-link { font-family: var(--font-head); }
 @media print { .nav-search, .search-dialog { display: none !important; } }
+
+/* Spanish student sheets (classroom_es.py) */
+.res-es { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.es-note { font-size: 0.9rem; color: var(--ink-soft); margin: 0.5rem 0 0; }
+.pile-cards { list-style: none; padding: 0; margin: 0.6rem 0 0.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.pile-card { border: 1.5px dashed var(--ink-soft); margin: -0.75px; padding: 0.5rem 0.8rem; font-family: var(--font-head); font-weight: 800; font-size: 1rem; text-align: center; background: #f1ece2; }
+@media print {
+  html[lang="es"] .q-card { font-size: 0.95rem; min-height: 6.1rem; padding: 0.75rem 0.8rem 0.8rem; }
+  .pile-card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+html[lang="es"] .model-round .tpl-label { min-height: 2.6em; }
+html[lang="es"] .model-round .mr-prompt { min-height: 4.2em; }
