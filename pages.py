@@ -156,7 +156,7 @@ def _link_strategies(body):
 
 
 def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
-    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><span lang="es">En espa&ntilde;ol: <a href="{{r}}downloads/{slug}-student-es.pdf" hreflang="es">PDF</a> &middot; <a href="{{r}}downloads/word/{slug}-student-es.docx" hreflang="es">Word</a></span><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
+    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><span lang="es">En espa&ntilde;ol: <a href="{{r}}downloads/{slug}-student-es.pdf" hreflang="es">PDF</a> &middot; <a href="{{r}}downloads/word/{slug}-student-es.docx" hreflang="es">Word</a> &middot; <a href="{{r}}cases/{slug}-cards-es.html" hreflang="es">tarjetas de evidencia</a></span><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
     body = _link_strategies(body)
     import re as _re

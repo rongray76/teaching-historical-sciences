@@ -72,28 +72,76 @@ CARDS = {
 }
 
 
-def cards_page(page, slug):
+ES_UI = dict(
+    think="Piensa:", back="Volver al caso (en ingl&eacute;s)", h1="Tarjetas de evidencia",
+    dek="Imprime las tarjetas, rec&oacute;rtalas y rep&aacute;rtelas una a la vez mientras los estudiantes construyen y revisan sus explicaciones.",
+    print="Imprimir las tarjetas", tpl="Tablas y mapas en blanco para usar con ellas",
+    note="Spanish translation for students, from the Spanish student handout. The English cards are",
+)
+
+
+def cards_page(page, slug, lang="en"):
     title, cards = CARDS[slug]
+    if lang == "es":
+        import classroom_es
+        import students_es
+        title, cards = classroom_es.HYP[slug][0], students_es.ES[slug]["clues"]
+        u = ES_UI
+        think, path = u["think"], f"cases/{slug}-cards-es.html"
+        head = f"""<div class="screen-only case-head">
+  <p class="crumb"><a href="{{r}}cases/{slug}.html" lang="en">{u["back"]}</a> &middot; <a href="{{r}}cases/{slug}-cards.html" lang="en" hreflang="en">English cards</a></p>
+  <h1>{u["h1"]}: {title}</h1>
+  <p class="dek">{u["dek"]}</p>
+  <p><button type="button" class="print-button" onclick="window.print()">{u["print"]}</button> &nbsp; <a href="{{r}}templates-es.html">{u["tpl"]}</a></p>
+  <p class="es-note" lang="en">{u["note"]} <a href="{{r}}cases/{slug}-cards.html">here</a>.</p>
+</div>"""
+        ptitle, desc = f"Tarjetas de evidencia: {title}", f"Spanish evidence cards for the {CARDS[slug][0]} case."
+    else:
+        think, path = "Think about it:", f"cases/{slug}-cards.html"
+        head = f"""<div class="screen-only case-head">
+  <p class="crumb"><a href="{{r}}cases/{slug}.html">Back to the case</a></p>
+  <h1>Evidence cards: {title}</h1>
+  <p class="dek">Print these, cut them apart, and hand them out one at a time as students build and revise their explanations.</p>
+  <p><button type="button" class="print-button" onclick="window.print()">Print the cards</button> &nbsp; <a href="{{r}}templates.html">Blank charts and maps to use with them</a></p>
+  <p class="res-es"><span lang="es">En espa&ntilde;ol:</span> <a href="{{r}}cases/{slug}-cards-es.html" hreflang="es">Spanish evidence cards</a></p>
+</div>"""
+        ptitle, desc = f"Evidence cards: {title}", f"Printable evidence cards for the {title} case."
     items = "".join(f"""
     <article class="evidence-card">
       <p class="card-case">{title}</p>
       <h2>{name}</h2>
       <p>{text}</p>
-      <p class="card-ask"><strong>Think about it:</strong> {ask}</p>
+      <p class="card-ask"><strong>{think}</strong> {ask}</p>
     </article>""" for name, text, ask in cards)
-    page(f"cases/{slug}-cards.html", f"Evidence cards: {title} | Teaching the Historical Sciences", f"""
-<div class="screen-only case-head">
-  <p class="crumb"><a href="{{r}}cases/{slug}.html">Back to the case</a></p>
-  <h1>Evidence cards: {title}</h1>
-  <p class="dek">Print these, cut them apart, and hand them out one at a time as students build and revise their explanations.</p>
-  <p><button type="button" class="print-button" onclick="window.print()">Print the cards</button> &nbsp; <a href="{{r}}templates.html">Blank charts and maps to use with them</a></p>
-</div>
+    page(path, f"{ptitle} | Teaching the Historical Sciences", f"""
+{head}
 <div class="card-sheet">{items}
 </div>
-""", section="cases/index.html", description=f"Printable evidence cards for the {title} case.")
+""", section="cases/index.html", description=desc, lang=lang)
 
 
-def templates_page(page):
+TPL = {
+    "en": dict(path="templates.html", title="Classroom templates", dek="Blank charts to print and use with any case. Each prints on its own page.",
+               print="Print both templates", chart="Competing hypotheses chart", case="Case", names="Names",
+               key="For each piece of evidence, mark each hypothesis: <strong>+</strong> supports it &nbsp; <strong>&minus;</strong> contradicts it &nbsp; <strong>?</strong> doesn't help tell them apart",
+               ev="Evidence", hyp="Hypothesis", q="Which hypothesis does the evidence support best so far? What evidence would help you decide?",
+               map="Evidence convergence map",
+               mapkey="Write the best explanation in the center. Write one independent line of evidence in each box. Which arrow is strongest on its own? Why is the whole set stronger than any one arrow?",
+               evbox="Evidence:", best="Our best explanation:",
+               aria="Blank map with a central oval for the explanation and six boxes for evidence, each with an arrow pointing to the center"),
+    "es": dict(path="templates-es.html", title="Plantillas para la clase", dek="Tablas en blanco para imprimir y usar con cualquier caso. Cada una se imprime en su propia p&aacute;gina.",
+               print="Imprimir las dos plantillas", chart="Tabla de hip&oacute;tesis en competencia", case="Caso", names="Nombres",
+               key="Para cada evidencia, marca cada hip&oacute;tesis: <strong>+</strong> la apoya &nbsp; <strong>&minus;</strong> la contradice &nbsp; <strong>?</strong> no ayuda a distinguirlas",
+               ev="Evidencia", hyp="Hip&oacute;tesis", q="&iquest;Qu&eacute; hip&oacute;tesis apoya mejor la evidencia hasta ahora? &iquest;Qu&eacute; evidencia te ayudar&iacute;a a decidir?",
+               map="Mapa de convergencia de evidencias",
+               mapkey="Escribe la mejor explicaci&oacute;n en el centro. Escribe una l&iacute;nea de evidencia independiente en cada recuadro. &iquest;Qu&eacute; flecha es la m&aacute;s fuerte por s&iacute; sola? &iquest;Por qu&eacute; el conjunto completo es m&aacute;s fuerte que cualquier flecha sola?",
+               evbox="Evidencia:", best="Nuestra mejor explicaci&oacute;n:",
+               aria="Mapa en blanco con un &oacute;valo central para la explicaci&oacute;n y seis recuadros para la evidencia, cada uno con una flecha hacia el centro"),
+}
+
+
+def templates_page(page, lang="en"):
+    t = TPL[lang]
     rows = "".join("<tr><td></td><td></td><td></td><td></td><td></td></tr>" for _ in range(9))
     boxes = ""
     import math
@@ -104,39 +152,45 @@ def templates_page(page):
         bx, by = cx - 95 * math.cos(a), cy - 45 * math.sin(a)
         boxes += f'<line x1="{bx:.0f}" y1="{by:.0f}" x2="{ax:.0f}" y2="{ay:.0f}" stroke="#1f2a30" stroke-width="2" marker-end="url(#arrow)"/>'
         boxes += f'<rect x="{cx-95:.0f}" y="{cy-40:.0f}" width="190" height="80" rx="6" fill="#fff" stroke="#1f2a30" stroke-width="1.5"/>'
-        boxes += f'<text x="{cx-85:.0f}" y="{cy-22:.0f}" font-family="Archivo, Arial" font-size="13" fill="#4b5860">Evidence:</text>'
-    page("templates.html", "Classroom templates | Teaching the Historical Sciences", f"""
+        boxes += f'<text x="{cx-85:.0f}" y="{cy-22:.0f}" font-family="Archivo, Arial" font-size="13" fill="#4b5860">{t['evbox']}</text>'
+    hyps = "".join(f'<th scope="col">{t['hyp']} {x}:</th>' for x in "ABCD")
+    other = ('<p class="res-es"><span lang="es">En espa&ntilde;ol:</span> <a href="{r}templates-es.html" hreflang="es">Spanish templates</a></p>' if lang == "en"
+             else '<p class="es-note" lang="en">Spanish version. <a href="{r}templates.html">English templates</a>.</p>')
+    page(t["path"], f"{t['title']} | Teaching the Historical Sciences", f"""
 <div class="screen-only case-head">
-  <h1>Classroom templates</h1>
-  <p class="dek">Blank charts to print and use with any case. Each prints on its own page.</p>
-  <p><button type="button" class="print-button" onclick="window.print()">Print both templates</button></p>
+  <h1>{t['title']}</h1>
+  <p class="dek">{t['dek']}</p>
+  <p><button type="button" class="print-button" onclick="window.print()">{t['print']}</button></p>
+  {other}
 </div>
 <section class="template">
-  <h2>Competing hypotheses chart</h2>
-  <p>Case: ______________________________ &nbsp;&nbsp; Names: ______________________________</p>
-  <p class="template-key">For each piece of evidence, mark each hypothesis: <strong>+</strong> supports it &nbsp; <strong>&minus;</strong> contradicts it &nbsp; <strong>?</strong> doesn't help tell them apart</p>
+  <h2>{t['chart']}</h2>
+  <p>{t['case']}: ______________________________ &nbsp;&nbsp; {t['names']}: ______________________________</p>
+  <p class="template-key">{t['key']}</p>
   <table class="hyp-chart">
-    <thead><tr><th scope="col">Evidence</th><th scope="col">Hypothesis A:</th><th scope="col">Hypothesis B:</th><th scope="col">Hypothesis C:</th><th scope="col">Hypothesis D:</th></tr></thead>
+    <thead><tr><th scope="col">{t['ev']}</th>{hyps}</tr></thead>
     <tbody>{rows}</tbody>
   </table>
-  <p>Which hypothesis does the evidence support best so far? What evidence would help you decide?</p>
+  <p>{t['q']}</p>
   <div class="write-lines"></div>
 </section>
 <section class="template" id="map">
-  <h2>Evidence convergence map</h2>
-  <p>Case: ______________________________ &nbsp;&nbsp; Names: ______________________________</p>
-  <p class="template-key">Write the best explanation in the center. Write one independent line of evidence in each box. Which arrow is strongest on its own? Why is the whole set stronger than any one arrow?</p>
-  <svg class="conv-map" viewBox="0 0 800 600" role="img" aria-label="Blank map with a central oval for the explanation and six boxes for evidence, each with an arrow pointing to the center">
+  <h2>{t['map']}</h2>
+  <p>{t['case']}: ______________________________ &nbsp;&nbsp; {t['names']}: ______________________________</p>
+  <p class="template-key">{t['mapkey']}</p>
+  <svg class="conv-map" viewBox="0 0 800 600" role="img" aria-label="{t['aria']}">
     <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a30"/></marker></defs>
     {boxes}
     <ellipse cx="400" cy="300" rx="120" ry="75" fill="#eef1f0" stroke="#1f2a30" stroke-width="2"/>
-    <text x="400" y="270" text-anchor="middle" font-family="Archivo, Arial" font-size="14" fill="#4b5860">Our best explanation:</text>
+    <text x="400" y="270" text-anchor="middle" font-family="Archivo, Arial" font-size="14" fill="#4b5860">{t['best']}</text>
   </svg>
 </section>
-""", section="classroom.html", description="Printable competing hypotheses chart and evidence convergence map.")
+""", section="classroom.html", description="Printable competing hypotheses chart and evidence convergence map." + (" (Spanish)" if lang == "es" else ""), lang=lang)
 
 
 def build(page):
     for slug in CARDS:
         cards_page(page, slug)
+        cards_page(page, slug, "es")
     templates_page(page)
+    templates_page(page, "es")
