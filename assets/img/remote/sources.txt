@@ -26,3 +26,14 @@ https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-publ
 https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/Meteor_Crater_floor_view.jpg	usgs-meteor-crater-floor-view.jpg
 https://upload.wikimedia.org/wikipedia/commons/b/bc/GISP2D1837_crop.jpg	wiki-gisp2-ice-core-1837m.jpg
 https://upload.wikimedia.org/wikipedia/commons/e/e6/Eocetus_wardii_Uhen%2C_1999.jpg	wiki-eocetus-wardii-innominate-usnm-310633.jpg
+https://upload.wikimedia.org/wikipedia/commons/9/9c/Pakicetus_attocki_mounted_cast.png	wiki-pakicetus-mounted-cast-lacm.jpg
+https://upload.wikimedia.org/wikipedia/commons/3/34/Pakicetus_BW.jpg	wiki-pakicetus-tamura.jpg
+https://upload.wikimedia.org/wikipedia/commons/b/bc/Pakicetus_Ambulocetus_Skeletons_comparison.jpg	wiki-pakicetus-ambulocetus-skeletons-thewissen.jpg
+https://upload.wikimedia.org/wikipedia/commons/e/e6/Ambulocetus_BW.jpg	wiki-ambulocetus-tamura.jpg
+https://upload.wikimedia.org/wikipedia/commons/1/1c/Indohyus_and_raccoon.jpg	wiki-indohyus-and-raccoon.jpg
+https://upload.wikimedia.org/wikipedia/commons/9/9b/Indohyus_BW.jpg	wiki-indohyus-tamura.jpg
+https://upload.wikimedia.org/wikipedia/commons/a/a3/FMNH_Rodhocetus.jpg	wiki-rodhocetus-fmnh.jpg
+https://upload.wikimedia.org/wikipedia/commons/5/58/Rhodocetus_BW.jpg	wiki-rodhocetus-tamura.jpg
+https://upload.wikimedia.org/wikipedia/commons/6/63/Adult_female_and_fetal_Maiacetus.jpg	wiki-maiacetus-adult-fetus.jpg
+https://upload.wikimedia.org/wikipedia/commons/f/f6/Fig_1._Skeletons_of_Basilosaurus_isis_%28A%3B_CGM_42195%29_and_Dorudon_atrox_%28B%3B_CGM_42183_and_UM_97512%2C_100146%2C_101215%2C_101222%29_from_Wadi_Al_Hitan%2C_Egypt%2C_as_exhibited_at_the_University_of_Michigan.png	wiki-basilosaurus-dorudon-skeletons-voss2019.jpg
+https://upload.wikimedia.org/wikipedia/commons/1/1d/Dorudon_fossil_at_Wadi_El-Hitan%2C_Egypt%2C_March_2008.jpg	wiki-dorudon-wadi-al-hitan.jpg
