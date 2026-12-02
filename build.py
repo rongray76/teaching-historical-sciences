@@ -3,6 +3,7 @@
 Run:  python3 build.py
 Each page shares the same header, navigation and footer.
 """
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -27,6 +28,10 @@ def page(path, title, body, section=None, description=""):
     for href, label in NAV:
         current = ' aria-current="page"' if href == (section or path) else ""
         nav_items.append(f'<li><a href="{r}{href}"{current}>{label}</a></li>')
+    nav_items.append('<li class="nav-search"><button type="button" class="search-toggle" aria-haspopup="dialog" aria-controls="search-dialog">'
+                     '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>'
+                     '<path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</button></li>')
+    indexed = not (path.endswith("-cards.html") or path == "404.html")
     from html import escape as _esc
     _url = "https://www.teachingthehistoricalsciences.com/" + ("" if path == "index.html" else path)
     _desc = _esc(description or "Free case studies, a reasoning toolkit, and classroom materials for teaching how scientists reconstruct the past, for grades 6-12.")
@@ -73,7 +78,7 @@ def page(path, title, body, section=None, description=""):
   </div>
   <div class="site-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </header>
-<main id="main">
+<main id="main"{' data-pagefind-body' if indexed else ''}>
 {body.replace('{r}', r).replace('{USGS}', USGS).replace('{WIKI}', WIKI)}
 </main>
 <footer class="site-footer">
@@ -82,6 +87,30 @@ def page(path, title, body, section=None, description=""):
     <p class="license">Text and classroom materials on this site are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Creative Commons Attribution-NonCommercial 4.0</a>: you may copy, adapt, and share them for noncommercial purposes with credit to Teaching the Historical Sciences. Images are credited on each page and keep their own licenses.</p>
   </div>
 </footer>
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+  <div class="sd-head"><h2 id="search-title">Search the site</h2><button type="button" class="sd-close" aria-label="Close search">&times;</button></div>
+  <div id="site-search"></div>
+  <noscript><p>Search needs JavaScript.</p></noscript>
+</dialog>
+<script>
+(function () {{
+  var dlg = document.getElementById('search-dialog'), loaded = false;
+  function load() {{
+    if (loaded) return; loaded = true;
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '{r}pagefind/pagefind-ui.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = '{r}pagefind/pagefind-ui.js';
+    js.onload = function () {{
+      new PagefindUI({{ element: '#site-search', bundlePath: '{r}pagefind/', showImages: false, showSubResults: true, autofocus: true,
+        translations: {{ placeholder: 'Search cases, the toolkit, classroom materials...' }} }});
+    }};
+    document.body.appendChild(js);
+  }}
+  function open() {{ load(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); var i = dlg.querySelector('input'); if (i) i.focus(); }}
+  document.querySelectorAll('.search-toggle').forEach(function (b) {{ b.addEventListener('click', open); }});
+  dlg.querySelector('.sd-close').addEventListener('click', function () {{ dlg.close(); }});
+  dlg.addEventListener('click', function (e) {{ if (e.target === dlg) dlg.close(); }});
+}})();
+</script>
 </body>
 </html>
 """
@@ -348,3 +377,12 @@ import extra_pages  # noqa: E402
 extra_pages.build(page)
 
 print("Built.")
+
+
+# Build the site search index (Pagefind). Install with: pip install "pagefind[extended]"
+import subprocess  # noqa: E402
+try:
+    subprocess.run([sys.executable, "-m", "pagefind", "--site", str(ROOT), "--output-subdir", "pagefind", "--quiet"], check=True)
+    print("Search index built.")
+except Exception as e:  # pagefind not installed: keep the existing index
+    print("Search index not rebuilt:", e)

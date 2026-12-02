@@ -36,12 +36,12 @@
   <div class="inner">
     <a class="site-name" href="../index.html"><svg class="site-mark" width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><path fill="#d9c49c" d="M16 3.6C9 3.6 4.8 7.2 4.8 11.4L5.2 18.2 8.3 13.4C8.6 18.4 9.4 23 10.9 25.6 12.2 27.8 14 28.8 16 28.8S19.8 27.8 21.1 25.6C22.6 23 23.4 18.4 23.7 13.4L26.8 18.2 27.2 11.4C27.2 7.2 23 3.6 16 3.6Z"/> <path fill="#9b8460" d="M16 4.9C14 4.9 12.6 6.5 12.6 8.6 12.6 10 13.1 11.2 13.6 12.2 13.6 18 14.2 23 15 26.2 15.3 27.2 16.7 27.2 17 26.2 17.8 23 18.4 18 18.4 12.2 18.9 11.2 19.4 10 19.4 8.6 19.4 6.5 18 4.9 16 4.9Z"/> <path d="M6.2 12.9Q16 15.2 25.8 12.9" fill="none" stroke="#1f2a30" stroke-width="1.1"/> <g fill="none" stroke="#1f2a30" stroke-width="1" stroke-linecap="round"><path d="M8.90 16 Q11.2 15.5 13.4 15.8 M23.10 16 Q20.8 15.5 18.6 15.8"/><path d="M9.25 18.6 Q11.2 18.1 13.4 18.400000000000002 M22.75 18.6 Q20.8 18.1 18.6 18.400000000000002"/><path d="M9.60 21.2 Q11.2 20.7 13.4 21.0 M22.40 21.2 Q20.8 20.7 18.6 21.0"/><path d="M9.95 23.8 Q11.2 23.3 13.4 23.6 M22.05 23.8 Q20.8 23.3 18.6 23.6"/></g></svg><span class="site-title"><small>Teaching the</small> Historical Sciences</span></a>
     <nav class="site-nav" aria-label="Main">
-      <ul><li><a href="../historical-sciences.html">What are the historical sciences?</a></li><li><a href="../toolkit.html">Reasoning toolkit</a></li><li><a href="../cases/index.html">Case studies</a></li><li><a href="../classroom.html" aria-current="page">In the classroom</a></li><li><a href="../many-ways.html">Indigenous knowledge</a></li><li><a href="../reading.html">Readings</a></li><li><a href="../about.html">About</a></li></ul>
+      <ul><li><a href="../historical-sciences.html">What are the historical sciences?</a></li><li><a href="../toolkit.html">Reasoning toolkit</a></li><li><a href="../cases/index.html">Case studies</a></li><li><a href="../classroom.html" aria-current="page">In the classroom</a></li><li><a href="../many-ways.html">Indigenous knowledge</a></li><li><a href="../reading.html">Readings</a></li><li><a href="../about.html">About</a></li><li class="nav-search"><button type="button" class="search-toggle" aria-haspopup="dialog" aria-controls="search-dialog"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</button></li></ul>
     </nav>
   </div>
   <div class="site-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </header>
-<main id="main">
+<main id="main" data-pagefind-body>
 
 <div class="screen-only case-head">
   <p><a href="../classroom.html">In the classroom</a></p>
@@ -87,5 +87,29 @@
     <p class="license">Text and classroom materials on this site are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Creative Commons Attribution-NonCommercial 4.0</a>: you may copy, adapt, and share them for noncommercial purposes with credit to Teaching the Historical Sciences. Images are credited on each page and keep their own licenses.</p>
   </div>
 </footer>
+<dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+  <div class="sd-head"><h2 id="search-title">Search the site</h2><button type="button" class="sd-close" aria-label="Close search">&times;</button></div>
+  <div id="site-search"></div>
+  <noscript><p>Search needs JavaScript.</p></noscript>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById('search-dialog'), loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '../pagefind/pagefind-ui.css'; document.head.appendChild(css);
+    var js = document.createElement('script'); js.src = '../pagefind/pagefind-ui.js';
+    js.onload = function () {
+      new PagefindUI({ element: '#site-search', bundlePath: '../pagefind/', showImages: false, showSubResults: true, autofocus: true,
+        translations: { placeholder: 'Search cases, the toolkit, classroom materials...' } });
+    };
+    document.body.appendChild(js);
+  }
+  function open() { load(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); var i = dlg.querySelector('input'); if (i) i.focus(); }
+  document.querySelectorAll('.search-toggle').forEach(function (b) { b.addEventListener('click', open); });
+  dlg.querySelector('.sd-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 </body>
 </html>

@@ -860,3 +860,19 @@ ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
 .hero .strata .layer.mito .rock { min-height: 110px; }
 .hero .strata .layer.earth .rock { min-height: 116px; }
 .hero .strata .layer.cosmos .rock { min-height: 124px; }
+
+/* ---------- Site search (Pagefind) ---------- */
+.nav-search { margin-left: 0.2rem; }
+.search-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font: inherit; font-family: var(--font-head); color: #d6dde0; background: transparent; border: 1px solid rgba(217, 196, 156, 0.55); border-radius: 999px; padding: 0.15rem 0.75rem; cursor: pointer; }
+.search-toggle:hover { color: #fff; border-color: #d9c49c; }
+.search-toggle:focus-visible { outline: 3px solid #d9c49c; outline-offset: 2px; }
+.search-dialog { width: min(720px, 94vw); max-height: 85vh; border: 0; border-radius: 6px; padding: 0; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35); }
+.search-dialog::backdrop { background: rgba(31, 42, 48, 0.6); }
+.sd-head { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: #fff; padding: 0.7rem 1.1rem; }
+.sd-head h2 { margin: 0; font-size: 1.1rem; color: #f3ecda; border: 0; padding: 0; }
+.sd-close { background: none; border: 0; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 0 0.2rem; }
+#site-search { padding: 1rem 1.1rem 1.2rem; overflow-y: auto; max-height: calc(85vh - 3.2rem);
+  --pagefind-ui-primary: #2b5c8a; --pagefind-ui-text: #1f2a30; --pagefind-ui-border: #b9c2c6; --pagefind-ui-tag: #eef1f0;
+  --pagefind-ui-border-radius: 4px; --pagefind-ui-font: var(--font-body); --pagefind-ui-scale: 0.85; }
+#site-search .pagefind-ui__result-link { font-family: var(--font-head); }
+@media print { .nav-search, .search-dialog { display: none !important; } }
