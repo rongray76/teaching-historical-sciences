@@ -5,21 +5,26 @@
 * { box-sizing: border-box; margin: 0; }
 body { width: 8.5in; height: 11in; overflow: hidden; display: flex; flex-direction: column; font-family: Archivo, Arial, sans-serif; color: #1f2a30; background: #fff; }
 .top, .band, .note, .foot { flex-shrink: 0; }
-.top { background: #1f2a30; color: #fff; padding: 0.36in 0.6in 0.3in; }
-.brand { display: flex; align-items: center; gap: 0.12in; margin-bottom: 0.22in; }
+.top { background: #1f2a30; color: #fff; padding: 0.32in 0.5in 0.26in; }
+.brand { display: flex; align-items: center; gap: 0.12in; margin-bottom: 0.16in; }
 .brand svg { width: 0.42in; height: 0.42in; }
 .brand span { font-size: 11.0pt; font-weight: 600; color: #d9c49c; }
-h1 { font-size: 28.0pt; line-height: 1.06; font-weight: 800; font-stretch: 108%; max-width: 6.8in; }
-h1 { max-width: 6.9in; }
-.sub { font-family: Literata, Georgia, serif; font-size: 13.0pt; line-height: 1.35; color: #d6dde0; margin-top: 0.12in; }
+h1 { font-size: 26.0pt; line-height: 1.06; font-weight: 800; font-stretch: 108%; max-width: 6.8in; }
+h1 { max-width: 7.4in; }
+.sub { font-family: Literata, Georgia, serif; font-size: 12.0pt; line-height: 1.35; color: #d6dde0; margin-top: 0.12in; }
 .band { display: flex; height: 0.11in; }
 .band span { flex: 1; }
-ul { list-style: none; padding: 0.26in 0.6in 0.06in; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 0.1in; }
-li { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center; gap: 0.03in; padding: 0.04in 0 0.04in 0.22in; border-left: 0.12in solid var(--c); }
-.q { font-size: 16.5pt; line-height: 1.18; font-weight: 700; }
-.n { font-family: Literata, Georgia, serif; font-size: 10.5pt; font-style: italic; color: #2b5c8a; }
-.note { margin: 0.12in 0.6in 0; font-family: Literata, Georgia, serif; font-size: 11.0pt; color: #4b5860; border-top: 1px solid #d5dad8; padding-top: 0.12in; }
-.foot { padding: 0.1in 0.6in 0.32in; font-size: 7.5pt; color: #6b777d; }
+ul { list-style: none; padding: 0.24in 0.5in 0.04in; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 0.1in; }
+li { flex: 1 1 0; min-height: 0; display: flex; align-items: stretch; background: #f3f0ea; border-radius: 0.08in; overflow: hidden; }
+li:nth-child(even) { flex-direction: row-reverse; }
+.ph { flex: 0 0 2.45in; background-size: cover; background-color: #0e1a33; border-right: 0.11in solid var(--c); }
+li:nth-child(even) .ph { border-right: 0; border-left: 0.11in solid var(--c); }
+.tx { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.05in; padding: 0.06in 0.26in; }
+.n { font-size: 19.5pt; line-height: 1.04; font-weight: 800; font-stretch: 106%; color: var(--c); }
+.q { font-family: Literata, Georgia, serif; font-size: 12.5pt; line-height: 1.28; color: #1f2a30; }
+.credit { padding: 0.03in 0.5in 0; font-size: 6.3pt; line-height: 1.3; color: #6b777d; flex-shrink: 0; }
+.note { margin: 0.1in 0.5in 0; font-family: Literata, Georgia, serif; font-size: 11.0pt; color: #4b5860; border-top: 1px solid #d5dad8; padding-top: 0.12in; }
+.foot { padding: 0.04in 0.5in 0.3in; font-size: 7.5pt; color: #6b777d; }
 </style></head><body>
 <div class="top"><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <path fill="#d9c49c" d="M16 3.6C9 3.6 4.8 7.2 4.8 11.4L5.2 18.2 8.3 13.4C8.6 18.4 9.4 23 10.9 25.6 12.2 27.8 14 28.8 16 28.8S19.8 27.8 21.1 25.6C22.6 23 23.4 18.4 23.7 13.4L26.8 18.2 27.2 11.4C27.2 7.2 23 3.6 16 3.6Z"/>
@@ -27,9 +32,10 @@ li { flex: 1 1 0; display: flex; flex-direction: column; justify-content: center
   <path d="M6.2 12.9Q16 15.2 25.8 12.9" fill="none" stroke="#1f2a30" stroke-width="1.1"/>
   <g fill="none" stroke="#1f2a30" stroke-width="1" stroke-linecap="round"><path d="M8.90 16 Q11.2 15.5 13.4 15.8 M23.10 16 Q20.8 15.5 18.6 15.8"/><path d="M9.25 18.6 Q11.2 18.1 13.4 18.400000000000002 M22.75 18.6 Q20.8 18.1 18.6 18.400000000000002"/><path d="M9.60 21.2 Q11.2 20.7 13.4 21.0 M22.40 21.2 Q20.8 20.7 18.6 21.0"/><path d="M9.95 23.8 Q11.2 23.3 13.4 23.6 M22.05 23.8 Q20.8 23.3 18.6 23.6"/></g>
 </svg><span>Teaching the Historical Sciences</span></div>
-<h1>Siete preguntas para razonar sobre el pasado</h1><p class="sub">Cuando nadie estuvo allí para verlo, los científicos que estudian el pasado preguntan:</p></div>
-<div class="band"><span style="background:#8a7d6b"></span><span style="background:#5d6b73"></span><span style="background:#b39a6b"></span><span style="background:#7d7362"></span><span style="background:#a77d3f"></span><span style="background:#4f6a7a"></span><span style="background:#8a5a3c"></span></div>
-<ul><li style="--c:#8a7d6b"><span class="q">¿Qué más podría explicar esto?</span><span class="n">Hipótesis de trabajo múltiples</span></li><li style="--c:#5d6b73"><span class="q">¿Qué explicación da cuenta mejor de toda la evidencia?</span><span class="n">Abducción</span></li><li style="--c:#b39a6b"><span class="q">¿A qué se parece esto hoy, y dónde deja de funcionar la comparación?</span><span class="n">Razonamiento por analogía</span></li><li style="--c:#7d7362"><span class="q">¿Distintos tipos de evidencia apuntan a la misma respuesta?</span><span class="n">Convergencia de evidencias</span></li><li style="--c:#a77d3f"><span class="q">Si nuestra explicación es correcta, ¿qué deberíamos encontrar, y dónde?</span><span class="n">Retrodicción</span></li><li style="--c:#4f6a7a"><span class="q">¿Podemos contar una sola historia que encaje con cada pieza, en el orden correcto?</span><span class="n">Razonamiento narrativo</span></li><li style="--c:#8a5a3c"><span class="q">¿Qué modelo conecta esta huella con lo que nos dice, y cómo sabemos que el modelo funciona?</span><span class="n">Inferencia basada en modelos</span></li></ul>
+<h1>Siete maneras en que los científicos razonan sobre el pasado</h1><p class="sub">Cuando nadie estuvo allí para verlo, los científicos que estudian el pasado usan estas estrategias. Cada una viene con una pregunta.</p></div>
+<div class="band"><span style="background:#9b3d23"></span><span style="background:#2b5c8a"></span><span style="background:#a8741a"></span><span style="background:#4a6b2f"></span><span style="background:#1f6f78"></span><span style="background:#6b3a5e"></span><span style="background:#8a4b2a"></span></div>
+<ul><li style="--c:#9b3d23"><div class="ph" style="background-image:url(../assets/img/remote/usgs-rdj00001-cp.jpg);background-position:50% 60%"></div><div class="tx"><span class="n">Hipótesis de trabajo múltiples</span><span class="q">¿Qué más podría explicar esto?</span></div></li><li style="--c:#2b5c8a"><div class="ph" style="background-image:url(../assets/img/remote/fhwa-82357-f1a-k-pg-boundary-with-hand-for-scale.jpg);background-position:50% 45%"></div><div class="tx"><span class="n">Abducción</span><span class="q">¿Qué explicación da cuenta mejor de toda la evidencia?</span></div></li><li style="--c:#a8741a"><div class="ph" style="background-image:url(../assets/img/remote/usgs-sidebar2-drownedforestalaska-1.jpg);background-position:40% 50%"></div><div class="tx"><span class="n">Razonamiento por analogía</span><span class="q">¿A qué se parece esto hoy, y dónde deja de funcionar la comparación?</span></div></li><li style="--c:#4a6b2f"><div class="ph" style="background-image:url(../assets/img/remote/usgs-sediment-core-with-tsunami-deposit-detail-annotated.jpg);background-position:50% 52%"></div><div class="tx"><span class="n">Convergencia de evidencias</span><span class="q">¿Distintos tipos de evidencia apuntan a la misma respuesta?</span></div></li><li style="--c:#1f6f78"><div class="ph" style="background-image:url(../assets/img/remote/wiki-tiktaalik-roseae-life-restor.jpg);background-position:50% 65%"></div><div class="tx"><span class="n">Retrodicción</span><span class="q">Si nuestra explicación es correcta, ¿qué deberíamos encontrar, y dónde?</span></div></li><li style="--c:#6b3a5e"><div class="ph" style="background-image:url(../assets/img/remote/wiki-mitochondria-mammalian-lung-tem.jpg);background-position:40% 40%"></div><div class="tx"><span class="n">Razonamiento narrativo</span><span class="q">¿Podemos contar una sola historia que encaje con cada pieza, en el orden correcto?</span></div></li><li style="--c:#8a4b2a"><div class="ph" style="background-image:url(../assets/img/wmap-9yr-microwave-sky.jpg);background-position:50% 50%; background-size: 150%"></div><div class="tx"><span class="n">Inferencia basada en modelos</span><span class="q">¿Qué modelo conecta esta huella con lo que nos dice, y cómo sabemos que el modelo funciona?</span></div></li></ul>
 <p class="note">No son pasos. Hazlas en cualquier orden, y vuelve a hacerlas cuando aparezca nueva evidencia.</p>
+<p class="credit">Fotos (dominio público): Cráter del Meteoro, D. Roddy, USGS; límite K-Pg, FHWA; bosque ahogado, USGS; núcleo con arena de tsunami, USGS; Tiktaalik, Zina Deretsky, NSF; mitocondrias, Louisa Howard; cielo de microondas, NASA/WMAP.</p>
 <p class="foot">Teaching the Historical Sciences · teachingthehistoricalsciences.com · Se puede copiar y adaptar para uso no comercial (CC BY-NC 4.0). Traducción al español.</p>
 </body></html>

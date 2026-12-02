@@ -238,10 +238,10 @@ def toolkit(page):
 </div>
 <div class="prose">
   <aside class="poster-callout" id="poster">
-    <a href="{{r}}downloads/toolkit-poster.pdf"><img src="{{r}}assets/img/toolkit-poster-thumb.png" alt="Thumbnail of a classroom poster listing the seven questions" width="150"></a>
+    <a href="{{r}}downloads/toolkit-poster.pdf"><img src="{{r}}assets/img/toolkit-poster-thumb.png" alt="Thumbnail of a classroom poster showing the seven strategies, each with a photo and its question" width="150"></a>
     <div>
       <h2>Put the questions on your wall</h2>
-      <p>A classroom poster of the seven questions, in the same order as this page. Print it on letter paper or as a large 11&times;17 poster.</p>
+      <p>A classroom poster of the seven strategies, each with a photo and its guiding question, in the same order as this page. Print it on letter paper or as a large 11&times;17 poster.</p>
       <p class="res-actions"><a class="button" href="{{r}}downloads/toolkit-poster.pdf">Poster (letter)</a><a class="button secondary" href="{{r}}downloads/toolkit-poster-11x17.pdf">Poster (11&times;17)</a></p>
       <p class="res-es"><span lang="es">En espa&ntilde;ol:</span> <a href="{{r}}downloads/toolkit-poster-es.pdf" hreflang="es">carta</a> &middot; <a href="{{r}}downloads/toolkit-poster-es-11x17.pdf" hreflang="es">11&times;17</a></p>
     </div>
