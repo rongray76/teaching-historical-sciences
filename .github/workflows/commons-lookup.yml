@@ -1,0 +1,23 @@
+name: Look up Commons images
+
+# Prints license and author details for Wikimedia Commons files, so images can be
+# checked before they're added to the site. Nothing is committed.
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: 'Quoted search terms ("search:...") or File: titles, separated by spaces'
+        required: true
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Look up
+        env:
+          QUERIES: ${{ inputs.queries }}
+        run: eval "python tools/commons_lookup.py $QUERIES"
