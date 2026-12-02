@@ -849,3 +849,14 @@ ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
 .pl-formats p { margin: 0; font-size: 0.95rem; }
 .pl-topics li { margin-bottom: 0.45rem; }
 @media (max-width: 640px) { .pl-formats { grid-template-columns: 1fr; } }
+
+/* ---------- Home column: tighter layers (Dec 2) so it matches the intro's height ---------- */
+.hero .strata .layer.today .rock, .hero .strata .layer.today .label { min-height: 56px; }
+.hero .strata .layer.cascadia .rock { min-height: 80px; }
+.hero .strata .layer.scablands .rock { min-height: 86px; }
+.hero .strata .layer.crater .rock { min-height: 92px; }
+.hero .strata .layer.whales .rock { min-height: 98px; }
+.hero .strata .layer.dinos .rock { min-height: 104px; }
+.hero .strata .layer.mito .rock { min-height: 110px; }
+.hero .strata .layer.earth .rock { min-height: 116px; }
+.hero .strata .layer.cosmos .rock { min-height: 124px; }
