@@ -140,6 +140,7 @@ a.layer:focus-visible { outline-offset: -3px; }
   linear-gradient(180deg, var(--s-mud) 0 62%, #7a8b6f 62% 70%, var(--s-mud) 70%); }
 .layer.scablands .rock { min-height: 96px; background:
   repeating-linear-gradient(180deg, #b9ad97 0 5px, #8d8371 5px 7px, #a99f8a 7px 13px, #e7dfcf 13px 14px); }
+.layer.lion .rock { min-height: 102px; background: repeating-linear-gradient(172deg, transparent 0 11px, rgba(110, 70, 40, 0.16) 11px 13px), #dcc3a3; }
 .layer.crater .rock { min-height: 108px; background:
   radial-gradient(rgba(120, 85, 40, 0.35) 1px, transparent 1.6px) 0 0 / 7px 7px,
   repeating-linear-gradient(168deg, transparent 0 14px, rgba(140, 100, 50, 0.18) 14px 16px),
@@ -259,6 +260,7 @@ table.codes td:first-child { white-space: nowrap; }
 
 .theme-cascadia { --accent: #5e7356; --rock: repeating-linear-gradient(180deg, transparent 0 6px, rgba(255,255,255,0.10) 6px 7px), linear-gradient(180deg, #4a4238 0 58%, #7a8b6f 58% 70%, #4a4238 70%); }
 .theme-scablands { --accent: #7d7362; --rock: repeating-linear-gradient(180deg, #b9ad97 0 5px, #8d8371 5px 7px, #a99f8a 7px 13px, #e7dfcf 13px 14px); }
+.theme-marsupial-lion { --accent: #8a5a3c; --rock: repeating-linear-gradient(172deg, transparent 0 11px, rgba(110, 70, 40, 0.16) 11px 13px), radial-gradient(rgba(110, 70, 40, 0.3) 1px, transparent 1.7px) 0 0 / 9px 9px, #dcc3a3; }
 .theme-meteor-crater { --accent: #a77d3f; --rock: radial-gradient(rgba(120, 85, 40, 0.35) 1px, transparent 1.6px) 0 0 / 7px 7px, repeating-linear-gradient(168deg, transparent 0 14px, rgba(140, 100, 50, 0.18) 14px 16px), #d9c49c; }
 .theme-dinosaurs { --accent: #9c7f22; --rock: linear-gradient(180deg, transparent 0 44%, #c7a64a 44% 56%, transparent 56%), repeating-linear-gradient(180deg, transparent 0 11px, rgba(31,42,48,0.10) 11px 12px), #9a9b92; }
 .theme-mitochondria { --accent: #3e4a5c; --rock: repeating-linear-gradient(176deg, transparent 0 8px, rgba(255,255,255,0.07) 8px 10px, transparent 10px 22px, rgba(160, 80, 60, 0.25) 22px 25px), #3e4a5c; }
@@ -385,6 +387,7 @@ a.dt-mark:hover { background: var(--field-blue); }
 .hero .strata .layer.today .rock, .hero .strata .layer.today .label { min-height: 58px; }
 .hero .strata .layer.cascadia .rock { min-height: 96px; }
 .hero .strata .layer.scablands .rock { min-height: 112px; }
+.hero .strata .layer.lion .rock { min-height: 120px; }
 .hero .strata .layer.crater .rock { min-height: 128px; }
 .hero .strata .layer.dinos .rock { min-height: 158px; }
 .hero .strata .layer.mito .rock { min-height: 196px; }
@@ -786,6 +789,7 @@ aside.callout h3 { margin-top: 0; }
 .layer.today .rock { background: var(--s-mud) url("img/strata/today.jpg") center / cover no-repeat; }
 .layer.cascadia .rock { background: var(--s-mud) url("img/strata/cascadia.jpg") center / cover no-repeat; }
 .layer.scablands .rock { background: var(--s-mud) url("img/strata/scablands.jpg") center / cover no-repeat; }
+.layer.lion .rock { background: var(--s-mud) url("img/strata/lion.jpg") center / cover no-repeat; }
 .layer.crater .rock { background: var(--s-mud) url("img/strata/crater.jpg") center / cover no-repeat; }
 .layer.whales .rock { background: var(--s-mud) url("img/strata/whales.jpg") center / cover no-repeat; }
 .layer.dinos .rock { background: var(--s-mud) url("img/strata/dinos.jpg") center / cover no-repeat; }
@@ -852,13 +856,14 @@ ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
 
 /* ---------- Home column: tighter layers (Dec 2) so it matches the intro's height ---------- */
 .hero .strata .layer.today .rock, .hero .strata .layer.today .label { min-height: 56px; }
-.hero .strata .layer.cascadia .rock { min-height: 80px; }
-.hero .strata .layer.scablands .rock { min-height: 86px; }
-.hero .strata .layer.crater .rock { min-height: 92px; }
-.hero .strata .layer.whales .rock { min-height: 98px; }
-.hero .strata .layer.dinos .rock { min-height: 104px; }
-.hero .strata .layer.mito .rock { min-height: 110px; }
-.hero .strata .layer.earth .rock { min-height: 116px; }
+.hero .strata .layer.cascadia .rock { min-height: 84px; }
+.hero .strata .layer.scablands .rock { min-height: 88px; }
+.hero .strata .layer.lion .rock { min-height: 92px; }
+.hero .strata .layer.crater .rock { min-height: 96px; }
+.hero .strata .layer.whales .rock { min-height: 101px; }
+.hero .strata .layer.dinos .rock { min-height: 106px; }
+.hero .strata .layer.mito .rock { min-height: 112px; }
+.hero .strata .layer.earth .rock { min-height: 118px; }
 .hero .strata .layer.cosmos .rock { min-height: 124px; }
 
 /* ---------- Site search (Pagefind) ---------- */
@@ -888,3 +893,11 @@ ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
 }
 html[lang="es"] .model-round .tpl-label { min-height: 2.6em; }
 html[lang="es"] .model-round .mr-prompt { min-height: 4.2em; }
+
+/* ---------- Marsupial lion case ---------- */
+.lion-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; margin: 1.2rem 0; }
+.lion-figs figure { margin: 0; }
+.lion-figs img { width: 100%; height: auto; display: block; border-radius: 4px; background: #fff; }
+.lion-figs figcaption { font-size: 0.85rem; line-height: 1.4; color: var(--ink-soft); margin-top: 0.4rem; }
+.lion-note { margin: 0; }
+@media (max-width: 700px) { .lion-figs { grid-template-columns: 1fr; } }

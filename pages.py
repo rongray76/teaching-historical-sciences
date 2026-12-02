@@ -24,6 +24,7 @@ TIMES = [
     # slug, short name, years ago (for placement), label
     ("cascadia", "Cascadia earthquake", 326, "January 1700"),
     ("scablands", "Channeled Scablands", 16500, "18,000 to 15,000 years ago"),
+    ("marsupial-lion", "The marsupial lion", 40000, "Until about 40,000 years ago"),
     ("meteor-crater", "Meteor Crater", 50000, "About 50,000 years ago"),
     ("whales", "How whales got their flippers", 5e7, "About 50 million years ago"),
     ("dinosaurs", "End of the dinosaurs", 66e6, "66 million years ago"),
@@ -62,6 +63,9 @@ CONV = {
     "age-of-earth": (["The Earth is about", "4.5 billion years old"],
                      [("Iron meteorite lead", "Geochemistry"), ("Stony meteorite lead", "Geochemistry"), ("Earth's ocean lead", "Geochemistry"),
                       ("Three dating methods agree", "Nuclear chemistry"), ("Uranium decay rates", "Physics"), ("Oldest Earth crystals", "Geology")]),
+    "marsupial-lion": (["A flesh-eating hunter", "that could climb"],
+                       [("Blade-like cheek teeth", "Dental anatomy"), ("Bite force", "Biomechanics"), ("Skull shape", "Comparative anatomy"),
+                        ("Elbow and thumb", "Comparative anatomy"), ("Cave claw marks", "Trace fossils"), ("A bracing tail", "Paleontology")]),
     "whales": (["Whales descend from", "hoofed land mammals"],
                [("A whale's ear bone", "Comparative anatomy"), ("Walking whales", "Paleontology"), ("Tiny hind legs", "Paleontology"),
                 ("Limb buds in embryos", "Developmental biology"), ("Shared DNA insertions", "Molecular biology"), ("Double-pulley ankles", "Paleontology")]),
@@ -229,6 +233,8 @@ def build(page):
     case_earth.build(page)
     import case_whales
     case_whales.build(page)
+    import case_lion
+    case_lion.build(page)
     import case_bigbang
     case_bigbang.build(page)
     classroom(page)

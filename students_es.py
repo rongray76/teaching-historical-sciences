@@ -163,6 +163,56 @@ ES["meteor-crater"] = dict(
     ],
 )
 
+ES["marsupial-lion"] = dict(
+    title="El león que no era león",
+    question="¿Cómo vivía y cazaba el \u201cleón marsupial\u201d de Australia?",
+    alt="Un cráneo fósil con su mandíbula, con grandes dientes delanteros y largas muelas en forma de cuchilla",
+    credit="Cráneo y mandíbula del león marsupial. Foto: David Hocking, Museums Victoria (CC BY 4.0).",
+    story=[
+        "Hasta hace unos 40,000 años, en Australia vivían canguros gigantes, herbívoros tan grandes como un rinoceronte y un depredador distinto a cualquier animal vivo hoy. Los científicos lo llaman Thylacoleo carnifex, el \u201cleón marsupial\u201d.",
+        "En realidad no era un león. Era un marsupial, un animal que cría a sus hijos en una bolsa, y sus parientes, como los wombats y los koalas, comen plantas. Pesaba unos 100 kilogramos, más o menos lo mismo que una leona. Su cráneo tenía colmillos diminutos, pero grandes dientes delanteros y enormes muelas en forma de cuchilla.",
+        "Nadie lo ha visto vivo. Los científicos solo tienen huesos, dientes y algunas otras huellas. Entonces, ¿cómo pueden saber qué comía, cómo se movía y cómo cazaba?",
+    ],
+    explanations=[
+        ("Un herbívoro", "Como sus parientes, comía plantas."),
+        ("Un carroñero", "Comía animales muertos y rompía sus huesos, como una hiena."),
+        ("Un cazador corredor", "Perseguía a sus presas en terreno abierto, como un león o un lobo."),
+        ("Un cazador al acecho que trepaba", "Esperaba escondido, atrapaba a sus presas con las patas delanteras y podía trepar."),
+    ],
+    conclusion=[
+        "Desde hace tiempo, los científicos están de acuerdo en que el león marsupial comía carne. Sus dientes en forma de cuchilla cortaban la carne, y su mordida era extraordinaria para su tamaño.",
+        "En 1988, unos científicos compararon las proporciones de sus patas con las de animales vivos y concluyeron que era un corredor. Pensaron que un animal tan pesado no podía trepar como un koala.",
+        "Luego, nueva evidencia cambió el panorama. En 2016, estudios de sus codos y de marcas de garras en lo alto de las paredes de una cueva mostraron que podía agarrar y trepar. En 2018, la primera cola completa mostró que podía apoyarse en ella como un demonio de Tasmania. Hoy la mayoría de los científicos imagina un cazador robusto que atrapaba a sus presas con las patas delanteras y podía trepar.",
+    ],
+    gallery=dict(
+        title="Nueva evidencia, nuevos modelos",
+        items=[("El esqueleto completo", "Reconstruido por primera vez en 2018. Observa la cola larga y gruesa."),
+               ("Marcas de garras", "Rasguños en las paredes de la cueva Tight Entrance, en Australia Occidental."),
+               ("Una restauración", "El modelo de un artista. El color y el pelaje son suposiciones.")],
+        credit="Esqueleto: Wells y Camens (2018), CC BY 4.0. Marcas de garras: Arman y Prideaux (2016), CC BY 4.0. Restauración: Nobu Tamura, CC BY 3.0.",
+    ),
+    debated="¿Cómo mataba: con sus dientes en forma de cuchilla, con una mordida en el cuello o con la garra del pulgar? Una científica dice que tal vez nunca lo sepamos. También se sigue debatiendo por qué desapareció.",
+    words=[("marsupial", "un mamífero que cría a sus hijos en una bolsa, como el canguro"), ("depredador", "un animal que caza y come a otros animales"),
+           ("presa", "un animal que es cazado y comido"), ("fósil", "los restos o las huellas de un ser vivo de hace mucho tiempo"),
+           ("pulgar oponible", "un pulgar que puede presionar contra los otros dedos para agarrar cosas")],
+    clues=[
+        ("Dientes extraños", "En lugar de colmillos largos, tenía grandes dientes delanteros y una larga muela en forma de cuchilla a cada lado de cada mandíbula. Las cuchillas se deslizaban una contra otra como tijeras.",
+         "¿Para qué tipo de comida sirven cuchillas como estas?"),
+        ("Una mordida poderosa", "Los científicos calcularon la fuerza de su mordida con el tamaño de los músculos de la mandíbula y la forma del cráneo, como si la mandíbula fuera una palanca. Para su tamaño, tenía la mordida más fuerte de los mamíferos estudiados.",
+         "¿Qué sugiere una mordida tan fuerte sobre el tamaño de sus presas?"),
+        ("Las proporciones de las patas", "Sus patas delanteras y traseras medían casi lo mismo, como en muchos animales corredores. Entre los marsupiales vivos, se parecía más al demonio de Tasmania, pero en algunas medidas, al koala.",
+         "¿Qué explicación apoya esto? ¿Se podría interpretar de otra manera?"),
+        ("Un antebrazo que gira", "Cada pulgar era en parte oponible y tenía una gran garra curva. Su codo permitía girar el antebrazo de forma parecida a un mono, más que en cualquier otro mamífero carnívoro.",
+         "¿Qué podría hacer un animal con antebrazos como estos?"),
+        ("Marcas de garras (2016)", "Una cueva de Australia Occidental tiene miles de rasguños, algunos a 3.3 metros de altura en roca empinada. Las marcas más anchas solo coinciden con la pata de un león marsupial. Muchas marcas pequeñas son de animales jóvenes.",
+         "¿Qué sugieren las marcas sobre cómo se movía y dónde criaba a sus hijos?"),
+        ("Huesos en la misma cueva", "De más de 10,000 huesos de animales encontrados en esa cueva, solo 2 tenían marcas que podrían ser de dientes de león marsupial.",
+         "Si rompiera huesos como una hiena, ¿qué esperarías encontrar?"),
+        ("Una cola como tercera pata (2018)", "La primera cola completa era larga, gruesa y rígida. Podía sostener el cuerpo como una tercera pata, como la cola del demonio de Tasmania, y dejar libres las patas delanteras.",
+         "¿Por qué querría un cazador tener libres las patas delanteras?"),
+    ],
+)
+
 ES["whales"] = dict(
     title="De la tierra al mar",
     question="¿De qué animales terrestres vienen las ballenas?",

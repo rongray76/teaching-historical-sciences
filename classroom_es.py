@@ -76,6 +76,7 @@ CARD_NOTE = ("Recorta por las l&iacute;neas punteadas. Clasifica las preguntas e
 HYP = {  # case slug: (case title, hypothesis)
     "cascadia": ("El terremoto de Cascadia de 1700", "un terremoto gigante sacudi&oacute; la costa del noroeste del Pac&iacute;fico hace unos 300 a&ntilde;os"),
     "scablands": ("Los Channeled Scablands", "una inundaci&oacute;n enorme arras&oacute; el este del estado de Washington"),
+    "marsupial-lion": ("El le&oacute;n marsupial", "el le&oacute;n marsupial era un cazador al acecho que pod&iacute;a trepar"),
     "meteor-crater": ("El Cr&aacute;ter del Meteoro", "un meteorito de hierro choc&oacute; contra el desierto del norte de Arizona"),
     "whales": ("C&oacute;mo las ballenas obtuvieron sus aletas", "las ballenas evolucionaron a partir de mam&iacute;feros terrestres"),
     "dinosaurs": ("El fin de los dinosaurios", "el impacto de un asteroide puso fin a la era de los dinosaurios"),

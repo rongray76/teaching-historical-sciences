@@ -57,7 +57,7 @@ def page(path, title, body, section=None, description="", lang="en"):
 <meta property="og:image" content="https://www.teachingthehistoricalsciences.com/assets/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Teaching the Historical Sciences: How can we know what happened when no one was there? Eight case studies shown as photo layers.">
+<meta property="og:image:alt" content="Teaching the Historical Sciences: How can we know what happened when no one was there? Nine case studies shown as photo layers.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +139,7 @@ STRATA = """
     <li><a class="layer today" href="{r}historical-sciences.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">Today</span><span class="case">How scientists read the traces</span></span></a></li>
     <li><a class="layer cascadia" href="{r}cases/cascadia.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">January 1700</span><span class="case">The Cascadia earthquake</span></span></a></li>
     <li><a class="layer scablands" href="{r}cases/scablands.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">18,000 to 15,000 years ago</span><span class="case">The Channeled Scablands</span></span></a></li>
+    <li><a class="layer lion" href="{r}cases/marsupial-lion.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">Until about 40,000 years ago</span><span class="case">The marsupial lion</span></span></a></li>
     <li><a class="layer crater" href="{r}cases/meteor-crater.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 50,000 years ago</span><span class="case">Meteor Crater</span></span></a></li>
     <li><a class="layer whales" href="{r}cases/whales.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">About 50 million years ago</span><span class="case">How whales got their flippers</span></span></a></li>
     <li><a class="layer dinos" href="{r}cases/dinosaurs.html"><span class="rock" aria-hidden="true"></span><span class="label"><span class="age">66 million years ago</span><span class="case">The end of the dinosaurs</span></span></a></li>
@@ -259,6 +260,8 @@ FINDER = [
      "Why did a whole forest die standing up, all at the same time?", ["earth"], "Grades 6–12", ["ms", "hs"]),
     ("scablands", "scablands", "The Channeled Scablands", "18,000 to 15,000 years ago",
      "Why does dry eastern Washington have giant ripples and waterfalls with no water?", ["earth"], "Grades 6–12", ["ms", "hs"]),
+    ("marsupial-lion", "lion", "The marsupial lion", "Until about 40,000 years ago",
+     "How can we tell how an animal hunted when no one has ever seen one alive?", ["life"], "Grades 6–12", ["ms", "hs"]),
     ("meteor-crater", "crater", "Meteor Crater", "About 50,000 years ago",
      "What could punch a hole almost a mile wide in a flat desert?", ["earth"], "Grades 6–12", ["ms", "hs"]),
     ("whales", "whales", "How whales got their flippers", "About 50 million years ago",
@@ -352,11 +355,11 @@ def _finder():
 page("cases/index.html", "Case studies | Teaching the Historical Sciences", f"""
 <div class="case-head">
   <h1>Case studies</h1>
-  <p class="dek">Eight real scientific puzzles from geology, biology, chemistry and astronomy, each followed from first clue to well-supported explanation.</p>
+  <p class="dek">Nine real scientific puzzles from geology, biology, chemistry and astronomy, each followed from first clue to well-supported explanation.</p>
 </div>
 {_finder()}
 """, section="cases/index.html",
-     description="Eight free case studies in the historical sciences for grades 6–12, filterable by subject, grade band and reasoning strategy.")
+     description="Nine free case studies in the historical sciences for grades 6–12, filterable by subject, grade band and reasoning strategy.")
 
 
 import pages  # noqa: E402  (the remaining pages live in pages.py)

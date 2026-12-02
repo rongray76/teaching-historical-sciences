@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 mark = re.sub(r"\s*<rect[^>]*/>", "", (ROOT / "favicon.svg").read_text(), count=1)
 LAYERS = [("cascadia", "The Cascadia earthquake"), ("scablands", "The Channeled Scablands"),
-          ("crater", "Meteor Crater"), ("whales", "How whales got their flippers"),
+          ("lion", "The marsupial lion"), ("crater", "Meteor Crater"), ("whales", "How whales got their flippers"),
           ("dinos", "The end of the dinosaurs"), ("mito", "The origin of mitochondria"),
           ("earth", "How old is the Earth?"), ("cosmos", "Big Bang or Steady State?")]
 rows = "".join(f'<li><span class="ph" style="background-image:url(../assets/img/strata/{k}.jpg)"></span><span>{n}</span></li>' for k, n in LAYERS)

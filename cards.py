@@ -43,6 +43,15 @@ CARDS = {
         ("Lead in Greenland snow (1969)", "Recent snow held about 200 times as much lead as ice that fell nearly 3,000 years ago.", "Why would new snow hold so much more lead than ancient ice?"),
         ("Lead in ancient bones (1979)", "Bones of people buried in Peru 1,600 years ago held hundreds of times less lead than modern bones.", "What does this suggest about where the lead in modern bones came from?"),
     ]),
+    "marsupial-lion": ("The marsupial lion", [
+        ("Strange teeth", "Instead of long fangs, it had big front teeth and one long, blade-shaped cheek tooth on each side of each jaw. The upper and lower blades slid past each other like scissors.", "What kind of food are blades like these good for?"),
+        ("A powerful bite", "Scientists estimated its bite force from the size of its jaw muscles and the shape of its skull, treating the jaw like a lever. For its size, it had the strongest bite of any mammal they studied.", "What does a very strong bite suggest about the size of its prey?"),
+        ("Leg proportions", "Its front and back legs were almost the same length, as in many running animals. Among living marsupials, its proportions were closest to the Tasmanian devil's, but a few matched the koala's.", "Which explanation does this support? Could it be read another way?"),
+        ("A twisting forearm", "Each thumb was partly opposable and carried a big hooked claw. Its elbow let the forearm twist much like a monkey's, more than in any other meat-eating mammal.", "What could an animal do with forearms like these?"),
+        ("Claw marks in a cave (2016)", "A cave in Western Australia has thousands of scratch marks, some 3.3 meters up steep rock. The widest marks match only a marsupial lion's paw. Many smaller marks were made by young animals.", "What do the marks suggest about how it moved and where it raised its young?"),
+        ("Bones in the same cave", "Of more than 10,000 animal bones found in that cave, only 2 had marks that might have come from marsupial lion teeth.", "If it cracked bones like a hyena, what would you expect to find?"),
+        ("A tail like a third leg (2018)", "The first complete tail was long, thick, and stiff. It could brace the body like a third leg, as a Tasmanian devil's tail does, leaving the front legs free.", "Why would a hunter want its front legs free?"),
+    ]),
     "whales": ("How whales got their flippers", [
         ("A whale's ear bone", "Whales have a thick wall of bone around the middle ear. No other living mammal has one. A 50-million-year-old skull from Pakistan has it too.", "What does it mean when two animals share a feature no other animal has?"),
         ("A \u201cking lizard\u201d with legs", "A giant fossil first named as a sea reptile turned out to be an early whale. Later skeletons showed tiny hind legs, with knees and toes.", "Why would an animal that lived in the sea have tiny legs?"),

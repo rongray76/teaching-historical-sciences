@@ -4,6 +4,7 @@ from pages import table
 
 CASE_NAMES = {
     "cascadia": "The Cascadia earthquake", "scablands": "The Channeled Scablands", "meteor-crater": "Meteor Crater",
+    "marsupial-lion": "The marsupial lion",
     "whales": "How whales got their flippers", "dinosaurs": "The end of the dinosaurs",
     "mitochondria": "The origin of mitochondria", "age-of-earth": "How old is the Earth?", "big-bang": "Big Bang or Steady State?",
 }
@@ -83,10 +84,10 @@ UNITS = [
      ["cascadia"], [],
      f"{R['model']} (worked Cascadia example); {R['traces']}.", "MS-ESS3-2, MS-ESS2-3, HS-ESS3-1"),
     ("Evolution and the fossil record", "Common ancestry, fossils, and comparing anatomy and DNA.",
-     ["whales"], ["dinosaurs", "mitochondria"],
+     ["whales"], ["marsupial-lion", "dinosaurs", "mitochondria"],
      f"{R['traces']}; {R['model']}.", "MS-LS4-1, MS-LS4-2, MS-LS4-3, HS-LS4-1"),
     ("Extinction and changing environments", "How sudden changes in Earth systems affect life.",
-     ["dinosaurs"], ["age-of-earth"],
+     ["dinosaurs"], ["marsupial-lion", "age-of-earth"],
      f"{R['traces']}; {R['exit']} on consilience.", "HS-LS4-5, HS-ESS2-7, MS-ESS1-4"),
     ("Cells and the origins of complex life", "Cell structure, organelles, and where they came from.",
      ["mitochondria"], [],

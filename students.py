@@ -31,6 +31,42 @@ STUDENT = {
                ("half-life", "the time it takes for half of a radioactive sample to decay"), ("meteorite", "a rock from space that lands on Earth"),
                ("contamination", "something unwanted that gets mixed into a sample")],
     ),
+    "marsupial-lion": dict(
+        title="The Lion That Wasn't",
+        question="How did Australia's \u201cmarsupial lion\u201d live and hunt?",
+        img="https://upload.wikimedia.org/wikipedia/commons/b/b4/Thylacoleo_carnifex_skull.jpg",
+        alt="A fossil skull and lower jaw with big front teeth and long blade-shaped cheek teeth",
+        credit="Skull and lower jaw of the marsupial lion. Photo: David Hocking, Museums Victoria (CC BY 4.0).",
+        story=[
+            "Until about 40,000 years ago, Australia was home to giant kangaroos, plant-eaters as big as a rhinoceros, and a predator unlike anything alive today. Scientists call it Thylacoleo carnifex, the \u201cmarsupial lion.\u201d",
+            "It wasn't really a lion. It was a marsupial, an animal that raises its young in a pouch, and its relatives, like wombats and koalas, eat plants. It weighed about 100 kilograms, about as much as a lioness. Its skull had tiny canine teeth but big front teeth and enormous blade-shaped cheek teeth.",
+            "No one has ever seen one alive. All scientists have are bones, teeth, and a few other traces. So how can they figure out what it ate, how it moved, and how it hunted?",
+        ],
+        explanations=[
+            ("A plant-eater", "Like its relatives, it ate plants."),
+            ("A scavenger", "It ate dead animals and cracked their bones, like a hyena."),
+            ("A running hunter", "It chased prey across open country, like a lion or a wolf."),
+            ("An ambush hunter that climbed", "It waited under cover, grabbed prey with its front legs, and could climb."),
+        ],
+        conclusion=[
+            "Scientists have long agreed that the marsupial lion ate meat. Its blade-like teeth sliced flesh, and its bite was extraordinary for its size.",
+            "In 1988, scientists compared its leg proportions with living animals and concluded it was a runner. An animal this heavy, they reasoned, couldn't climb the way a koala does.",
+            "Then new evidence changed the picture. In 2016, studies of its elbows and of claw marks high on cave walls showed it could grab and climb. In 2018, the first complete tail showed it could brace itself like a Tasmanian devil. Today most scientists picture a stocky hunter that grabbed prey with its front legs and could climb.",
+        ],
+        gallery=dict(
+            title="New evidence, new models",
+            items=[
+                ("https://upload.wikimedia.org/wikipedia/commons/0/06/Thylacoleo_skeleton_diagram.tiff", "The whole skeleton", "First reconstructed in 2018. Notice the long, thick tail."),
+                ("https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fsrep21372/MediaObjects/41598_2016_Article_BFsrep21372_Fig2_HTML.jpg", "Claw marks", "Scratches on the walls of Tight Entrance Cave, Western Australia."),
+                ("https://upload.wikimedia.org/wikipedia/commons/3/33/Thylacoleo_BW.jpg", "A restoration", "An artist's model. The color and fur are guesses."),
+            ],
+            credit="Skeleton: Wells and Camens (2018), CC BY 4.0. Claw marks: Arman and Prideaux (2016), CC BY 4.0. Restoration: Nobu Tamura, CC BY 3.0.",
+        ),
+        debated="How did it kill: with its blade-like teeth, a throat bite, or its thumb claw? One scientist says we may never know. Scientists also still debate why it disappeared.",
+        words=[("marsupial", "a mammal that raises its young in a pouch, like a kangaroo"), ("predator", "an animal that hunts and eats other animals"),
+               ("prey", "an animal that is hunted and eaten"), ("fossil", "the remains or traces of a living thing from long ago"),
+               ("opposable thumb", "a thumb that can press against the other fingers to grab things")],
+    ),
     "whales": dict(
         title="From Land to Sea",
         question="Which land animals did whales come from?",

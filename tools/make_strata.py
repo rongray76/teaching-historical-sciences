@@ -17,6 +17,7 @@ CROPS = {
     "today":     ("remote/usgs-grand-canyon-rocks-0.jpg", (0.00, 0.28, 0.62, 0.60)),
     "cascadia":  ("remote/usgs-sediment-core-with-tsunami-deposit-detail-annotated.jpg", (0.37, 0.27, 0.77, 0.55)),
     "scablands": ("scablands-lower-grand-coulee.jpg", (0.79, 0.24, 1.00, 0.50)),
+    "lion":      ("remote/wiki-thylacoleo-skeleton-naracoorte.jpg", (0.50, 0.40, 0.90, 0.68)),
     "crater":    ("remote/usgs-rdj00001-cp.jpg", (0.24, 0.63, 0.66, 0.85)),
     "whales":    ("remote/wiki-eocetus-wardii-innominate-usnm-310633.jpg", (0.12, 0.08, 0.72, 0.42)),
     "dinos":     ("remote/fhwa-82357-f1a-k-pg-boundary-with-hand-for-scale.jpg", (0.00, 0.06, 1.00, 0.60)),

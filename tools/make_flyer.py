@@ -28,14 +28,15 @@ mark = re.sub(r"\s*<rect[^>]*/>", "", mark, count=1)
 
 qs = "".join(f'<li><span class="q">{s[2]}</span><span class="n">{s[1]}</span></li>' for s in STRATEGIES)
 LAYERS = [
-    ("cascadia", "January 1700", "The Cascadia earthquake", 0.38),
-    ("scablands", "18,000 to 15,000 years ago", "The Channeled Scablands", 0.38),
-    ("crater", "About 50,000 years ago", "Meteor Crater", 0.39),
-    ("whales", "About 50 million years ago", "How whales got their flippers", 0.39),
-    ("dinos", "66 million years ago", "The end of the dinosaurs", 0.4),
-    ("mito", "1.5 to 2 billion years ago", "The origin of mitochondria", 0.4),
-    ("earth", "About 4.5 billion years ago", "How old is the Earth?", 0.41),
-    ("cosmos", "About 13.8 billion years ago", "Big Bang or Steady State?", 0.41),
+    ("cascadia", "January 1700", "The Cascadia earthquake", 0.34),
+    ("scablands", "18,000 to 15,000 years ago", "The Channeled Scablands", 0.34),
+    ("lion", "Until about 40,000 years ago", "The marsupial lion", 0.34),
+    ("crater", "About 50,000 years ago", "Meteor Crater", 0.35),
+    ("whales", "About 50 million years ago", "How whales got their flippers", 0.35),
+    ("dinos", "66 million years ago", "The end of the dinosaurs", 0.36),
+    ("mito", "1.5 to 2 billion years ago", "The origin of mitochondria", 0.36),
+    ("earth", "About 4.5 billion years ago", "How old is the Earth?", 0.37),
+    ("cosmos", "About 13.8 billion years ago", "Big Bang or Steady State?", 0.37),
 ]
 lay = "".join(
     f'<li class="layer {c}" style="height:{h}in"><span class="rock"></span><span class="lab"><span class="age">{a}</span><span class="case">{n}</span></span></li>'
@@ -99,7 +100,7 @@ ul.tk .n {{ font-family: var(--font-head); font-weight: 700; font-size: 8.5pt; c
 <div class="rb">{band}</div>
 <div class="mid">
   <div>
-    <h2>Eight case studies</h2>
+    <h2>Nine case studies</h2>
     <p class="sub">Real puzzles, stacked like rock layers from recent to ancient. Each layer is a real trace from its case.</p>
     <ol class="col">{lay}</ol>
     <div class="every">

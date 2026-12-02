@@ -54,6 +54,11 @@ RESOURCES = {
          "BBC Radio 4 (2003)",
          "Geologists on how the age of the Earth was worked out and how deep time is divided. For teacher background."),
     ],
+    "marsupial-lion": [
+        ("Video", "When A Marsupial Became An Apex Predator", "https://www.pbs.org/video/thylacoleo-is-the-missing-australian-apex-predator-yru7wo",
+         "10 min, PBS Eons",
+         "How a family of plant-eating marsupials produced Australia's top predator, with good views of the skull and teeth. A strong opener."),
+    ],
     "whales": [
         ("Video", "When Whales Walked", "https://www.pbs.org/video/when-whales-walked-jjfimk/",
          "5 min, PBS Eons",
