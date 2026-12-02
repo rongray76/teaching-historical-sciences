@@ -100,7 +100,7 @@ def page(path, title, body, section=None, description=""):
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '{r}pagefind/pagefind-ui.css'; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = '{r}pagefind/pagefind-ui.js';
     js.onload = function () {{
-      new PagefindUI({{ element: '#site-search', bundlePath: '{r}pagefind/', showImages: false, showSubResults: true, autofocus: true,
+      new PagefindUI({{ element: '#site-search', bundlePath: '/pagefind/', showImages: false, showSubResults: true, autofocus: true,
         translations: {{ placeholder: 'Search cases, the toolkit, classroom materials...' }} }});
     }};
     document.body.appendChild(js);
