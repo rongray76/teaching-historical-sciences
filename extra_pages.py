@@ -181,7 +181,64 @@ def research(page):
 """, section="about.html", description="A plain-language summary of the research in science education and philosophy of science behind the site, with references.")
 
 
+# ------------------------------------------------------------------ professional learning
+
+def professional_learning(page):
+    page("professional-learning.html", "Professional learning | Teaching the Historical Sciences", """
+<div class="case-head">
+  <p><a href="{r}about.html">About</a></p>
+  <h1>Professional learning</h1>
+  <p class="dek">Workshops for science teachers, coaches, and districts on teaching the historical sciences: how scientists reason about the past, and how to bring that reasoning into grades 6&ndash;12 classrooms.</p>
+</div>
+<div class="prose">
+  <h2>What a workshop looks like</h2>
+  <p>Teachers learn the way their students will. They work through a real case as learners, sorting evidence, weighing competing explanations, and arguing about what happened, then step back to look at the reasoning they used and how to teach it. Every session uses the free cases and materials on this site, so teachers leave with everything they need to teach the next week.</p>
+
+  <h2>Topics</h2>
+  <p>Workshops are built from these topics, chosen to fit your goals:</p>
+  <ul class="pl-topics">
+    <li><strong>The other half of science.</strong> What the historical sciences are, how they differ from experimental science, and why it matters for students' understanding of science.</li>
+    <li><strong>The reasoning toolkit.</strong> Seven strategies scientists use to reason about the past, such as multiple working hypotheses, retrodiction, and consilience of evidence, and the questions that make each one visible to students.</li>
+    <li><strong>Teaching a case.</strong> Experiencing a case as learners, then planning how to release evidence, run discussions, and keep the answer back.</li>
+    <li><strong>Building your own case.</strong> Finding traces of the past in your own community and turning them into investigations, including <a href="{r}resources/backyard.html">backyard cases</a> students can explore themselves.</li>
+    <li><strong>Assessing historical reasoning.</strong> Exit tickets, a rubric, and looking together at student work.</li>
+    <li><strong>When students push back.</strong> Responding to &ldquo;you weren't there, so how do you know?&rdquo; in units on evolution, Earth history, and the age of the universe.</li>
+    <li><strong>Many ways of knowing the past.</strong> How the historical sciences and Indigenous knowledge can each inform our understanding of the past, and how to bring both into the classroom respectfully.</li>
+    <li><strong>Connecting to the NGSS.</strong> Using the historical sciences to address the science and engineering practices and performance expectations in Earth, life, and space science.</li>
+  </ul>
+
+  <h2>Formats</h2>
+  <div class="pl-formats">
+    <div><h3>Conference session</h3><p>60 to 90 minutes. A hands-on taste: one case and the reasoning toolkit.</p></div>
+    <div><h3>One-day workshop</h3><p>Two cases, the toolkit, and planning time to adapt materials for your classes.</p></div>
+    <div><h3>Two- or three-day institute</h3><p>Deeper work on the toolkit, assessment, and designing your own local case, with time to plan a unit.</p></div>
+    <div><h3>Virtual sessions</h3><p>Shorter online sessions, alone or as follow-up during the school year.</p></div>
+  </div>
+  <p>Workshops can be held at your school or district, and adapted for middle school, high school, or mixed groups. They also work well for teacher educators and methods courses preparing new science teachers.</p>
+
+  <h2>Who it's for</h2>
+  <p>Science teachers in grades 6&ndash;12, instructional coaches, curriculum specialists, district science leaders, and teacher educators.</p>
+
+  <h2>Who leads it</h2>
+  <p>Workshops are led by Ron Gray, J. Lawrence Walkup Distinguished Professor and Chair of the Department of STEM Education at Northern Arizona University and a former middle school science teacher. His research on the historical sciences in science education is the basis for this site. See <a href="{r}research.html">The research behind this site</a>.</p>
+
+  <h2>Plan a workshop</h2>
+  <p>Email <a href="mailto:ron.gray@nau.edu?subject=Professional%20learning%20request">ron.gray@nau.edu</a> with your timeline, goals, the grade levels and number of participants, and whether you'd like an in-person or virtual session. You'll get a proposal and a quote. Costs usually include a workshop fee and, for in-person sessions, travel.</p>
+
+  <h2>On your own, for free</h2>
+  <p>Everything on this site is free, and it works well for a professional learning community or a self-guided study. One way to do it in four meetings:</p>
+  <ol>
+    <li><strong>The big idea.</strong> Before meeting, read <a href="{r}historical-sciences.html">What are the historical sciences?</a> Together, do the <a href="{r}resources/card-sort.html">card sort</a> yourselves and discuss where your own units fall.</li>
+    <li><strong>A case as learners.</strong> Work through a case's student handout as students would, then look at the <a href="{r}toolkit.html">reasoning toolkit</a> and name the strategies you used.</li>
+    <li><strong>Teach it.</strong> Each member teaches a case or routine. Bring back student work and score it together with the <a href="{r}resources/assessment.html">rubric</a>.</li>
+    <li><strong>Make it local.</strong> Plan a <a href="{r}resources/backyard.html">backyard case</a> for your community, and decide where historical reasoning fits in your units using <a href="{r}units.html">Fit it into your units</a>.</li>
+  </ol>
+</div>
+""", section="about.html", description="Workshops and professional learning on teaching the historical sciences for grades 6-12 science teachers, coaches, and districts, plus a free four-meeting plan for teacher groups.")
+
+
 def build(page):
+    professional_learning(page)
     start_here(page)
     units(page)
     research(page)
