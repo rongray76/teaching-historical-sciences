@@ -35,3 +35,8 @@ https://upload.wikimedia.org/wikipedia/commons/9/9b/Indohyus_BW.jpg	wiki-indohyu
 https://upload.wikimedia.org/wikipedia/commons/a/a3/FMNH_Rodhocetus.jpg	wiki-rodhocetus-fmnh.jpg
 https://upload.wikimedia.org/wikipedia/commons/5/58/Rhodocetus_BW.jpg	wiki-rodhocetus-tamura.jpg
 https://upload.wikimedia.org/wikipedia/commons/1/1d/Dorudon_fossil_at_Wadi_El-Hitan%2C_Egypt%2C_March_2008.jpg	wiki-dorudon-wadi-al-hitan.jpg
+https://upload.wikimedia.org/wikipedia/commons/f/f4/Thylacoleo_skeleton_in_Naracoorte_Caves.jpg	wiki-thylacoleo-skeleton-naracoorte.jpg
+https://upload.wikimedia.org/wikipedia/commons/b/b4/Thylacoleo_carnifex_skull.jpg	wiki-thylacoleo-skull-museums-victoria.jpg
+https://upload.wikimedia.org/wikipedia/commons/0/06/Thylacoleo_skeleton_diagram.tiff	wiki-thylacoleo-skeleton-wells-camens.jpg
+https://upload.wikimedia.org/wikipedia/commons/3/33/Thylacoleo_BW.jpg	wiki-thylacoleo-tamura.jpg
+https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fsrep21372/MediaObjects/41598_2016_Article_BFsrep21372_Fig2_HTML.jpg	srep21372-fig2-claw-marks.jpg
