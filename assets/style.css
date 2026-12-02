@@ -793,3 +793,20 @@ aside.callout h3 { margin-top: 0; }
 .layer.earth .rock { background: var(--s-mud) url("img/strata/earth.jpg") center / cover no-repeat; }
 .layer.cosmos .rock { background: var(--s-mud) url("img/strata/cosmos.jpg") center / cover no-repeat; }
 .layer .rock::before, .layer .rock::after { content: none; }
+
+/* ---------- Whale case: Meet the early whales ---------- */
+.article ol.ancestors { list-style: none; padding: 0; margin: 1.2rem 0 1.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.anc { margin: 0 !important; border: 1px solid var(--rule); background: #fff; display: flex; flex-direction: column; }
+.anc:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.anc-photo { margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: #111; }
+.anc:last-child:nth-child(odd) .anc-photo { aspect-ratio: 5 / 2; }
+.anc-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.anc-photo.contain img { object-fit: contain; }
+.anc-body { padding: 0.9rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.anc-body h3 { margin: 0; font-size: 1.15rem; }
+.anc-body p { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.anc-when { font-family: var(--font-head); font-size: 0.82rem !important; color: var(--ink-soft); }
+.anc-art { width: 62%; max-width: 260px; height: auto; align-self: flex-end; margin-top: auto; }
+.anc-credit { font-size: 0.75rem !important; color: var(--ink-soft); border-top: 1px dashed var(--rule); padding-top: 0.4rem; }
+@media (max-width: 640px) { .article ol.ancestors { grid-template-columns: 1fr; } .anc:last-child:nth-child(odd) .anc-photo { aspect-ratio: 3 / 2; } }
+@media print { .anc { break-inside: avoid; } }

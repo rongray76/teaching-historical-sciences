@@ -79,6 +79,69 @@ def habitats():
     </figure>"""
 
 
+W = "{WIKI}"
+BY = '<a href="https://creativecommons.org/licenses/by/{v}/">CC BY {v}</a>'
+BYSA = '<a href="https://creativecommons.org/licenses/by-sa/{v}/">CC BY-SA {v}</a>'
+
+# name, age and place, fossil image, fossil alt, fossil credit, fit, restoration image (or None), what it shows
+ANCESTORS = [
+    ("<em>Pakicetus</em>", "About 50 million years ago · Pakistan",
+     W + "9/9c/Pakicetus_attocki_mounted_cast.png",
+     "Mounted skeleton of Pakicetus in a museum: a long-legged, dog-sized animal with a long skull and tail",
+     "Skeleton cast, Natural History Museum of Los Angeles County. Photo: Eric Polk, " + BYSA.format(v="4.0"), "cover",
+     W + "3/34/Pakicetus_BW.jpg",
+     "A long-legged land animal about the size of a large dog. Only its thick ear bone and its teeth gave it away as a whale. Its skeleton shows a runner that probably waded in shallow streams."),
+    ("<em>Indohyus</em>", "About 48 million years ago · India",
+     W + "1/1c/Indohyus_and_raccoon.jpg",
+     "A fossil Indohyus skull, brown and cracked, beside a pale modern raccoon skull of similar size",
+     "<em>Indohyus</em> skull (left) beside a raccoon skull (right); the box marks the ear region. Photo: Akrasia25, " + BYSA.format(v="4.0"), "cover",
+     W + "9/9b/Indohyus_BW.jpg",
+     "A raccoon-sized hoofed mammal, not a whale but a close cousin. It has the whale's thick ear bone, and its heavy leg bones suggest it waded to stay safe or feed."),
+    ("<em>Ambulocetus</em>", "About 48 million years ago · Pakistan",
+     W + "b/bc/Pakicetus_Ambulocetus_Skeletons_comparison.jpg",
+     "Two reconstructed skeletons on black: the large Ambulocetus above, with a crocodile-like skull and big feet, and the smaller, slender Pakicetus below",
+     "<em>Ambulocetus</em> (top) and <em>Pakicetus</em> (bottom). Image: Hans Thewissen, " + BY.format(v="2.0"), "contain",
+     W + "e/e6/Ambulocetus_BW.jpg",
+     "The “walking whale that swims,” about the size of a sea lion. It had strong legs and huge hind feet, so it could still walk on land, but it probably swam by paddling with its feet and flexing its back."),
+    ("<em>Rodhocetus</em>", "About 47 million years ago · Pakistan",
+     W + "a/a3/FMNH_Rodhocetus.jpg",
+     "Fossil casts of a Rodhocetus skull, long and toothy, and its hip bones on museum stands",
+     "Skull and hip bones, Field Museum, Chicago. Photo: Zissoudisctrucker, " + BYSA.format(v="4.0"), "cover",
+     W + "5/58/Rhodocetus_BW.jpg",
+     "A whale that spent most of its time in the sea. Its hip bones still joined its backbone, so it could probably haul itself onto land, much like a seal. Its ankle bones, found in 2001, have the double-pulley shape."),
+    ("<em>Dorudon</em> and <em>Basilosaurus</em>", "About 40 million years ago · Egypt and the southern U.S.",
+     W + "1/1d/Dorudon_fossil_at_Wadi_El-Hitan%2C_Egypt%2C_March_2008.jpg",
+     "A long fossil whale skeleton lying on the desert floor at Wadi Al-Hitan, Egypt, its backbone and ribs exposed in the sand",
+     "<em>Dorudon</em> skeleton where it was found, Wadi Al-Hitan, Egypt. Photo: Further to Fly, " + BYSA.format(v="2.0"), "cover",
+     None,
+     "Fully ocean-going whales. Their tiny hind legs, with knees and toes, no longer touched the backbone and could not have held them up. Wadi Al-Hitan, “Valley of the Whales,” was a shallow sea; today it is desert, scattered with their skeletons."),
+]
+
+
+def ancestors():
+    cards = ""
+    for name, when, img, alt, credit, fit, art, text in ANCESTORS:
+        art_html = (f'<img class="anc-art" src="{art}" alt="" loading="lazy">' if art else "")
+        cards += f"""
+      <li class="anc">
+        <figure class="anc-photo{' contain' if fit == 'contain' else ''}"><img src="{img}" alt="{alt}" loading="lazy"{' style="object-position: 15% 50%"' if 'Rodhocetus' in img else ''}></figure>
+        <div class="anc-body">
+          <h3>{name}</h3>
+          <p class="anc-when">{when}</p>
+          <p>{text}</p>
+          {art_html}
+          <p class="anc-credit">{credit}</p>
+        </div>
+      </li>"""
+    return f"""
+    <h2 id="early-whales">Meet the early whales</h2>
+    <p>Here are the fossils behind the story, from oldest to youngest. They aren't a single line of ancestors. Each is a relative on a branching family tree, and together they show how the body changed as whales moved into the sea.</p>
+    <ol class="ancestors">{cards}
+    </ol>
+    <p class="callout"><strong>Bones, then a model.</strong> The color drawings are artists' restorations, made by Nobu Tamura (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). They're models built from the bones: the skeleton sets the shape, but fur, skin color, and ears are informed guesses. Ask students what in each drawing comes from the fossil, and what the artist had to imagine.</p>
+"""
+
+
 def build(page):
     alts = table(
         ["Explanation", "What it claims", "What it predicts"],
@@ -115,6 +178,7 @@ def build(page):
       <li><span class="when">2001: The ankle settles it</span>Paleontologists had long hoped that an early whale ankle would settle the question. In September 2001, two teams reported early whale skeletons with ankle bones, one led by Thewissen and one by Gingerich. All of them had the double-pulley ankle of the even-toed hoofed mammals. Gingerich, who had supported the mesonychid idea, changed his mind. The fossils now agreed with the DNA.</li>
       <li><span class="when">2007: A wading cousin</span><em>Indohyus</em>, a small hoofed mammal with a whale's ear bone, turned out to be whales' closest known relative. Its heavy bones suggest it waded in water, so whales' relatives may have taken to the water before whales themselves evolved.</li>
     </ol>
+    {ancestors()}
     {habitats()}
     <p>Developmental biology added one more line of evidence. In 2006, Thewissen and colleagues showed that dolphin embryos start hind limbs in the normal mammal way, but key genes that keep a limb growing switch off, and the buds disappear. The legs are still there in the instructions; they just never finish.</p>
 
@@ -150,7 +214,7 @@ def build(page):
       <li>Thewissen, J. G. M., Hussain, S. T., &amp; Arif, M. (1994). Fossil evidence for the origin of aquatic locomotion in archaeocete whales. <em>Science, 263</em>, 210&ndash;212.</li>
       <li>Thewissen, J. G. M., Williams, E. M., Roe, L. J., &amp; Hussain, S. T. (2001). Skeletons of terrestrial cetaceans and the relationship of whales to artiodactyls. <em>Nature, 413</em>, 277&ndash;281.</li>
     </ul>
-    <p class="credit">Image credits: Humpback whale breaching (banner), National Park Service (public domain). Diagrams: Teaching the Historical Sciences.</p>
+    <p class="credit">Image credits: Humpback whale breaching (banner), National Park Service (public domain). Early whale photos as credited above, via Wikimedia Commons. Restorations of <em>Pakicetus</em>, <em>Indohyus</em>, <em>Ambulocetus</em>, and <em>Rodhocetus</em>: Nobu Tamura, CC BY 3.0, via Wikimedia Commons. Diagrams: Teaching the Historical Sciences.</p>
 """
     case(page, "whales", "How whales got their flippers",
          "A sea creature with a land mammal's bones, fossils and DNA that disagreed, and one small ankle bone that settled it.",
