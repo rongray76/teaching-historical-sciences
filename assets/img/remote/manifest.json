@@ -17,12 +17,15 @@
  "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/wardlaw_nmnh.jpg": "usgs-wardlaw-nmnh.jpg",
  "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/vhp_img1264.jpg": "usgs-vhp-img1264.jpg",
  "https://fhwaapps.fhwa.dot.gov/bywaysp/uploads/asset_files/81484/82357_F1a%20K-Pg%20Boundary%20with%20hand%20for%20scale.jpg": "fhwa-82357-f1a-k-pg-boundary-with-hand-for-scale.jpg",
+ "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fsrep21372/MediaObjects/41598_2016_Article_BFsrep21372_Fig2_HTML.jpg": "srep21372-fig2-claw-marks.jpg",
  "https://pubs.usgs.gov/of/1997/of97-487/site/craterlake.jpg": "usgs-craterlake.jpg",
+ "https://upload.wikimedia.org/wikipedia/commons/0/06/Thylacoleo_skeleton_diagram.tiff": "wiki-thylacoleo-skeleton-wells-camens.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/0/0c/Mitochondria,_mammalian_lung_-_TEM.jpg": "wiki-mitochondria-mammalian-lung-tem.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/1/1c/Indohyus_and_raccoon.jpg": "wiki-indohyus-and-raccoon.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/1/1d/Dorudon_fossil_at_Wadi_El-Hitan%2C_Egypt%2C_March_2008.jpg": "wiki-dorudon-wadi-al-hitan.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/2/26/Endosymbiotic_theory_diagram_in_CMX_Biology_Textbook_(Figure_23_01_04).png": "wiki-endosymbiotic-theory-diagram-openstax.png",
  "https://upload.wikimedia.org/wikipedia/commons/2/2b/Tiktaalik_roseae_life_restor.jpg": "wiki-tiktaalik-roseae-life-restor.jpg",
+ "https://upload.wikimedia.org/wikipedia/commons/3/33/Thylacoleo_BW.jpg": "wiki-thylacoleo-tamura.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/3/34/Pakicetus_BW.jpg": "wiki-pakicetus-tamura.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/5/58/Rhodocetus_BW.jpg": "wiki-rodhocetus-tamura.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/9/95/Eugene_Shoemaker_at_Meteor_Crater_1.jpg": "wiki-eugene-shoemaker-at-meteor-crater-1.jpg",
@@ -30,8 +33,10 @@
  "https://upload.wikimedia.org/wikipedia/commons/9/9b/Indohyus_BW.jpg": "wiki-indohyus-tamura.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/9/9c/Pakicetus_attocki_mounted_cast.png": "wiki-pakicetus-mounted-cast-lacm.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/a/a3/FMNH_Rodhocetus.jpg": "wiki-rodhocetus-fmnh.jpg",
+ "https://upload.wikimedia.org/wikipedia/commons/b/b4/Thylacoleo_carnifex_skull.jpg": "wiki-thylacoleo-skull-museums-victoria.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/b/bc/GISP2D1837_crop.jpg": "wiki-gisp2-ice-core-1837m.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/b/bc/Pakicetus_Ambulocetus_Skeletons_comparison.jpg": "wiki-pakicetus-ambulocetus-skeletons-thewissen.jpg",
  "https://upload.wikimedia.org/wikipedia/commons/e/e6/Ambulocetus_BW.jpg": "wiki-ambulocetus-tamura.jpg",
- "https://upload.wikimedia.org/wikipedia/commons/e/e6/Eocetus_wardii_Uhen%2C_1999.jpg": "wiki-eocetus-wardii-innominate-usnm-310633.jpg"
+ "https://upload.wikimedia.org/wikipedia/commons/e/e6/Eocetus_wardii_Uhen%2C_1999.jpg": "wiki-eocetus-wardii-innominate-usnm-310633.jpg",
+ "https://upload.wikimedia.org/wikipedia/commons/f/f4/Thylacoleo_skeleton_in_Naracoorte_Caves.jpg": "wiki-thylacoleo-skeleton-naracoorte.jpg"
 }
