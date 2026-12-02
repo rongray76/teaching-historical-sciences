@@ -4,6 +4,13 @@ Each page prints cleanly (site header and intro hidden; each .template section o
 and tools/make_resource_pdfs.py saves a PDF copy of each in downloads/.
 """
 
+WORD = {"card-sort-historical-or-experimental.pdf": "card-sort-historical-or-experimental.docx",
+        "what-traces-would-we-expect.pdf": "what-traces-would-we-expect.docx",
+        "model-then-revise.pdf": "model-then-revise.docx",
+        "trace-of-the-month-response-sheet.pdf": "trace-of-the-month.docx",
+        "assessing-historical-reasoning.pdf": "assessing-historical-reasoning.docx",
+        "build-a-backyard-case.pdf": "build-a-backyard-case.docx"}
+
 RESOURCES = [
     # slug, title, PDF file name, one-line description
     ("card-sort", "Historical or experimental? Card sort", "card-sort-historical-or-experimental.pdf",
@@ -16,6 +23,8 @@ RESOURCES = [
      "Nine photos of traces from the past to project, one per school month, with reveals and a response sheet."),
     ("assessment", "Assessing historical reasoning", "assessing-historical-reasoning.pdf",
      "Exit tickets for each reasoning strategy and a four-level rubric."),
+    ("backyard", "Build a case from your own backyard", "build-a-backyard-case.pdf",
+     "A guide and planning sheet for turning a local trace into a student investigation."),
 ]
 
 
@@ -24,7 +33,7 @@ def _head(title, dek, pdf):
   <p><a href="{{r}}classroom.html">In the classroom</a></p>
   <h1>{title}</h1>
   <p class="dek">{dek}</p>
-  <p class="res-actions"><a class="button" href="{{r}}downloads/{pdf}">Download the PDF</a><button type="button" class="print-button" onclick="window.print()">Print this page</button></p>
+  <p class="res-actions"><a class="button" href="{{r}}downloads/{pdf}">Download the PDF</a><a class="button secondary" href="{{r}}downloads/word/{WORD[pdf]}">Word (editable)</a><button type="button" class="print-button" onclick="window.print()">Print this page</button></p>
 </div>"""
 
 
@@ -359,9 +368,71 @@ def assessment(page):
 """, section="classroom.html", description="Exit tickets for each reasoning strategy and a four-level rubric for explanations of the past.")
 
 
+# ------------------------------------------------------------------ backyard case
+
+PLACES = [
+    ("Around the school", ["Cracks in pavement or walls", "Worn paths across the grass", "Rust or water stains", "A tree stump with rings", "Dried mud cracks after rain", "Faded or peeling paint"]),
+    ("In the neighborhood", ["Layered rock in a road cut", "A dry wash or stream bank after a flood", "Weathered gravestones with dates", "An old building with bricked-up windows", "A tree that grew around a fence or sign", "A pile of rocks or boulders that seems out of place"]),
+    ("Farther afield", ["A cinder cone or old lava flow", "Ripple marks or cross-bedding in sandstone", "Fossils in a quarry wall or building stone", "A dry lake bed or old shoreline", "A canyon or valley with no river in it", "Old photos or maps of a place that has changed"]),
+]
+
+STEPS = [
+    ("Find a trace", "Look for something that is the way it is because of something that happened before anyone was watching. A good trace is puzzling, safe to visit, and something students can see more of. Photos count."),
+    ("Describe before explaining", "Have students list what they observe (shapes, colors, sizes, where it is, what's nearby) before they say what caused it. Sort observations from inferences."),
+    ("Propose several explanations", "Ask for at least three. Include a silly one if it helps. The goal is to keep more than one possibility alive, the way geologist T. C. Chamberlin urged with &ldquo;multiple working hypotheses.&rdquo;"),
+    ("Predict what else you'd find", "For each explanation ask: if this is what happened, what else should we find, and where? Look for a prediction that one explanation makes and the others don't. That's a possible smoking gun."),
+    ("Go and look", "Return to the site, take measurements and photos, or check other sources: old photos and maps, historical aerial imagery, local newspapers, and people who have lived nearby a long time. Processes happening today are evidence too. Watch the next rainstorm or measure how fast something wears away."),
+    ("Weigh the evidence and tell the story", "Which explanation fits best? Which evidence was most convincing? What is still uncertain, and what would settle it? Students write or present their explanation, using the rubric from the assessment page."),
+]
+
+
+def backyard(page):
+    places = "".join(f"<div><h3>{h}</h3><ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>" for h, items in PLACES)
+    steps = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in STEPS)
+    rows = "".join("<tr><td></td><td></td><td></td></tr>" for _ in range(3))
+    pdf = RESOURCES[5][2]
+    page("resources/backyard.html", "Build a case from your own backyard | Teaching the Historical Sciences", f"""
+{_head("Build a case from your own backyard", "Every place has traces of its past. Here's how to help students find one near school and investigate it the way historical scientists do, plus a planning sheet they can fill in.", pdf)}
+<div class="screen-only prose">
+  <h2>Why a local case?</h2>
+  <p>The cases on this site are big, famous puzzles. A local trace is smaller, but students can go and look at it, measure it, and collect new evidence themselves. That's the moment historical reasoning stops being something scientists did and becomes something students can do.</p>
+  <h2>Where to look</h2>
+  <div class="yard-places">{places}</div>
+  <h2>Six steps</h2>
+  <ol class="yard-steps">{steps}</ol>
+  <h2>A worked example: weathered gravestones</h2>
+  <p>A cemetery is a natural laboratory, because each stone is labeled with a date. Students notice that some stones are crisp and others are worn smooth. Explanations might include age, the type of stone, which way the stone faces, or acid rain. Each predicts something different: if age is the cause, older stones of the same rock should be more worn; if rock type matters, marble should be more worn than granite of the same age. Students record dates, rock types, and how readable each stone is, then look for the pattern. They can then use what they learned to estimate the age of an unlabeled stone. That's reasoning from analogy, the same move geologists make when they use rates measured today to date the past.</p>
+  <h2>Safety and respect</h2>
+  <ul>
+    <li>Visit only places where you have permission, and keep students away from traffic, cliffs, and unstable banks. Photos and virtual field trips work well too.</li>
+    <li>In cemeteries, be respectful: no rubbing, climbing, or leaning on stones.</li>
+    <li>Leave fossils, rocks, and artifacts where you find them in parks and public lands. Archaeological sites and artifacts on public and tribal lands are protected by law.</li>
+    <li>Places often have Indigenous names and histories. Learn them from local tribal nations' own sources, and treat oral histories as knowledge, not as stories to collect. See <a href="{{r}}many-ways.html">Many ways of knowing the past</a>.</li>
+  </ul>
+  <p>For ideas about rates you can measure, see <a href="{{r}}toolkit.html#analogy">reasoning from analogy</a> in the toolkit. To assess students' final explanations, use the <a href="{{r}}resources/assessment.html">rubric</a>.</p>
+</div>
+<section class="template">
+  <h2>Our backyard case: planning sheet</h2>
+  {_name_line()}
+  <p class="fill-in">The trace: <span class="blank"></span></p>
+  <p class="fill-in">Where it is: <span class="blank"></span></p>
+  <p class="tpl-label">What we observe (not what we think caused it)</p>
+  <div class="write-lines short"></div>
+  <p class="tpl-label">Our explanations and what each one predicts</p>
+  <table class="hyp-chart traces-chart"><thead><tr><th scope="col">Possible explanation</th><th scope="col">If this is true, what else should we find? Where?</th><th scope="col">What we found</th></tr></thead><tbody>{rows}</tbody></table>
+  <p class="tpl-label">Other evidence we could check (photos, maps, records, people, processes happening now)</p>
+  <div class="write-lines short"></div>
+  <p class="tpl-label">Our best explanation, and what is still uncertain</p>
+  <div class="write-lines"></div>
+  {_foot()}
+</section>
+""", section="classroom.html", description="A guide for helping students find a trace of the past near school and investigate it like historical scientists, with a printable planning sheet.")
+
+
 def build(page):
     card_sort(page)
     what_traces(page)
     model_revise(page)
     trace_of_the_month(page)
     assessment(page)
+    backyard(page)

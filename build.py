@@ -153,6 +153,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
     <p class="lede">How scientists reconstruct the past from the traces it left behind, and how to teach the reasoning strategies that make it work.</p>
     <p class="offer">A reasoning toolkit, free case studies, student handouts, printable evidence cards, and classroom templates for <span class="nowrap">grades 6–12</span>.</p>
     <p class="actions"><a class="button" href="{{r}}toolkit.html">Open the reasoning toolkit</a><a class="button secondary" href="{{r}}cases/index.html">Browse the cases</a></p>
+    <p class="start-link">New here? <a href="{{r}}start-here.html">Start here</a> for a short path to your first lesson.</p>
     <p>Along the Washington coast stand forests of dead cedar trees, killed all at once when the land suddenly dropped and seawater rushed in. In Japan, records from January 1700 describe a tsunami that arrived with no earthquake felt anywhere nearby. In the cells of every plant and animal are tiny structures with their own DNA, strikingly similar to bacteria.</p>
     <p>No one watched these events unfold. Yet scientists have pieced together what happened, with remarkable confidence. They didn't do it with controlled experiments. They did it by reading the traces the past left behind, testing competing explanations, and looking for independent lines of evidence that point to the same answer. That's the work of the historical sciences.</p>
   </div>
@@ -343,5 +344,7 @@ import method_page  # noqa: E402
 method_page.build(page)
 import classroom_resources  # noqa: E402
 classroom_resources.build(page)
+import extra_pages  # noqa: E402
+extra_pages.build(page)
 
 print("Built.")

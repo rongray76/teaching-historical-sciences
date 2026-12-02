@@ -156,7 +156,7 @@ def _link_strategies(body):
 
 
 def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
-    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
+    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
     body = _link_strategies(body)
     import re as _re
@@ -563,9 +563,10 @@ def classroom(page):
       <li><a href="{{r}}resources/model-revise.html">Model, then revise</a>: a three-round modeling sheet and teacher notes, with a worked example from Cascadia.</li>
       <li><a href="{{r}}resources/trace-of-the-month.html">Trace of the Month</a>: nine photos of traces from the past to project, one per school month, with reveals and a response sheet.</li>
       <li><a href="{{r}}resources/assessment.html">Assessing historical reasoning</a>: exit tickets for each reasoning strategy and a four-level rubric.</li>
+      <li><a href="{{r}}resources/backyard.html">Build a case from your own backyard</a>: a guide and planning sheet for investigating a local trace.</li>
       <li><a href="{{r}}templates.html">Classroom templates</a>: a blank competing hypotheses chart and evidence convergence map.</li>
     </ul>
-    <p>Every case also has <a href="{{r}}cases/index.html">printable evidence cards and a student handout</a>.</p>
+    <p>Every case also has <a href="{{r}}cases/index.html">printable evidence cards and a student handout</a>. The handouts and materials come as PDFs and as editable Word files, which also open in Google Docs. Planning a unit? See <a href="{{r}}units.html">Fit it into your units</a>. New to the site? <a href="{{r}}start-here.html">Start here</a>.</p>
   </div>
 
   <h2>Teaching routines</h2>

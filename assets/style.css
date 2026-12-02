@@ -810,3 +810,18 @@ aside.callout h3 { margin-top: 0; }
 .anc-credit { font-size: 0.75rem !important; color: var(--ink-soft); border-top: 1px dashed var(--rule); padding-top: 0.4rem; }
 @media (max-width: 640px) { .article ol.ancestors { grid-template-columns: 1fr; } .anc:last-child:nth-child(odd) .anc-photo { aspect-ratio: 3 / 2; } }
 @media print { .anc { break-inside: avoid; } }
+
+/* ---------- Start here, units, backyard ---------- */
+.start-link { font-family: var(--font-head); font-size: 0.95rem; margin-top: 0.8rem; }
+ol.start-steps { list-style: none; padding: 0; counter-reset: st; }
+ol.start-steps > li { counter-increment: st; position: relative; padding: 0 0 1.2rem 3.2rem; margin: 0 0 1.2rem; border-bottom: 1px solid var(--rule); }
+ol.start-steps > li::before { content: counter(st); position: absolute; left: 0; top: 0.1rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--ink); color: #fff; font: 700 1.1rem/2.2rem var(--font-head); text-align: center; }
+ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
+.start-steps .time { font: 500 0.85rem var(--font-head); color: var(--ink-soft); margin-left: 0.5rem; }
+.wide-table { max-width: var(--wide); }
+.wide-table table.compare td { vertical-align: top; font-size: 0.95rem; }
+.wide-table .also, .compare .also { font-size: 0.85rem; color: var(--ink-soft); }
+.yard-places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.yard-places h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.yard-places ul { margin: 0; padding-left: 1.1rem; font-size: 0.95rem; }
+@media (max-width: 760px) { .yard-places { grid-template-columns: 1fr; } .wide-table table.compare { display: block; overflow-x: auto; } }
