@@ -158,7 +158,7 @@ def _toolkit_band():
     for s in STRATEGIES:
         anchor, name, question = s[0], s[1], s[2]
         n = sum(1 for _, (spot, cards, _n) in REASONING.items() if any(a == anchor for a, _t in cards))
-        items += (f'\n    <li><a href="{{r}}toolkit.html#{anchor}"><span class="tk-q">{question}</span>'
+        items += (f'\n    <li><a href="{{r}}toolkit/{anchor}.html"><span class="tk-q">{question}</span>'
                   f'<span class="tk-name">{name}</span><span class="tk-n">Used in {n} of {len(REASONING)} cases</span></a></li>')
     return f"""
 <section class="toolkit-band" aria-labelledby="toolkit-h">

@@ -243,7 +243,7 @@ TRACES = [
      "These ripples are in solid rock. What made them, and how could we tell?",
      ["Ripples form today wherever moving water or wind pushes loose sand: on beaches, in streams, and on dunes. Ripples frozen in rock mean the rock was once loose sand that was moved, then buried and hardened.",
       "These are in the Carmel Formation, sandstone about 170 million years old. Geologists tell water ripples from wind ripples by comparing their shape and spacing with ripples forming today, and by looking at the rocks and fossils around them."],
-     ("toolkit.html#analogy", "Reasoning from analogy in the toolkit"), "Reasoning from analogy"),
+     ("toolkit/analogy.html", "Reasoning from analogy in the toolkit"), "Reasoning from analogy"),
     ("October", "{USGS}thumbnails/image/trees.jpg", "Dead gray tree trunks standing in a green coastal marsh",
      "Ghost forest along the Copalis River, Washington. USGS (public domain).",
      "These trees died standing up, all at about the same time, in a marsh by the sea. What could have killed them?",
@@ -274,7 +274,7 @@ TRACES = [
      "What kind of animal was this, and where do you think it lived?",
      ["This is a trilobite, an extinct relative of today&rsquo;s insects, crabs, and spiders. Trilobites lived from about 520 million years ago until about 252 million years ago.",
       "Scientists infer how they lived by comparing them with living animals that have similar body plans, such as horseshoe crabs and pill bugs. Trilobites are found in rocks formed in the sea, alongside other sea creatures, so they lived in the ocean."],
-     ("toolkit.html#analogy", "Reasoning from analogy in the toolkit"), "Reasoning from analogy"),
+     ("toolkit/analogy.html", "Reasoning from analogy in the toolkit"), "Reasoning from analogy"),
     ("March", "{r}assets/img/scablands-lower-grand-coulee.jpg", "A deep, dry canyon with lakes on its floor, in a dry landscape",
      "Lower Grand Coulee, Washington. National Park Service (public domain).",
      "This canyon is in a dry part of Washington with no large river. What could have carved it?",
@@ -292,7 +292,7 @@ TRACES = [
      "Which of these layers formed first? How do you know?",
      ["In layers like these, the ones at the bottom formed first and the ones on top formed later. The Danish scientist Nicolas Steno described this rule of superposition in 1669.",
       "Reading the layers from bottom to top tells a story: seas, beaches, deserts, and rivers that came and went. Some chapters are missing, where layers were worn away before new ones formed on top."],
-     ("toolkit.html#narrative", "Narrative reasoning in the toolkit"), "Narrative reasoning"),
+     ("toolkit/narrative.html", "Narrative reasoning in the toolkit"), "Narrative reasoning"),
 ]
 
 
@@ -419,7 +419,7 @@ def backyard(page):
     <li>Leave fossils, rocks, and artifacts where you find them in parks and public lands. Archaeological sites and artifacts on public and tribal lands are protected by law.</li>
     <li>Places often have Indigenous names and histories. Learn them from local tribal nations' own sources, and treat oral histories as knowledge, not as stories to collect. See <a href="{{r}}many-ways.html">Many ways of knowing the past</a>.</li>
   </ul>
-  <p>For ideas about rates you can measure, see <a href="{{r}}toolkit.html#analogy">reasoning from analogy</a> in the toolkit. To assess students' final explanations, use the <a href="{{r}}resources/assessment.html">rubric</a>.</p>
+  <p>For ideas about rates you can measure, see <a href="{{r}}toolkit/analogy.html">reasoning from analogy</a> in the toolkit. To assess students' final explanations, use the <a href="{{r}}resources/assessment.html">rubric</a>.</p>
 </div>
 <section class="template">
   <h2>Our backyard case: planning sheet</h2>

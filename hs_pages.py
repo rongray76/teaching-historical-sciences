@@ -86,7 +86,7 @@ NAME = {s[0]: s[1] for s in STRATEGIES}
 def _toolkit_list():
     out = '<ul class="strategy-list">'
     for s in STRATEGIES:
-        out += f'<li><a href="{{r}}toolkit.html#{s[0]}"><span class="sname">{s[1]}</span></a><span class="sdef">{s[3]}</span><span class="sq">“{s[2]}”</span></li>'
+        out += f'<li><a href="{{r}}toolkit/{s[0]}.html"><span class="sname">{s[1]}</span></a><span class="sdef">{s[3]}</span><span class="sq">“{s[2]}”</span></li>'
     return out + "</ul>"
 
 
@@ -208,43 +208,19 @@ def what_are(page):
 
 
 def toolkit(page):
-    jump = "".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in STRATEGIES)
-    cards = ""
-    for (anchor, name, q, short, img, alt, cap, what, sci, cls, watch, practice, see) in STRATEGIES:
-        from case_reasoning import REASONING
-        titles = {"meteor-crater": "Meteor Crater", "cascadia": "The 1700 Cascadia earthquake", "scablands": "The Channeled Scablands",
-                  "dinosaurs": "The end of the dinosaurs", "mitochondria": "The origin of mitochondria", "big-bang": "Big Bang or Steady State?", "whales": "How whales got their flippers", "age-of-earth": "How old is the Earth?", "marsupial-lion": "The marsupial lion"}
-        spot_in = [s for s, (sp, _, _) in REASONING.items() if anchor in sp]
-        used_in = [s for s, (sp, it, _) in REASONING.items() if anchor not in sp and any(a == anchor for a, _ in it)]
-        lk = lambda s: f'<a href="{{r}}cases/{s}.html#strategy-{anchor}">{titles[s]}</a>'
-        links = ""
-        if spot_in:
-            links += "Spotlighted in " + ", ".join(lk(s) for s in spot_in)
-        if used_in:
-            links += ("; also used in " if spot_in else "Used in ") + ", ".join(lk(s) for s in used_in)
-        cards += f"""
-  <article class="tool strategy" id="{anchor}">
-    {figure(img, alt, cap, "tool-figure")}
-    <div>
-      <h2>{name}</h2>
-      <p class="squestion">“{q}”</p>
-      <p><strong>What it is.</strong> {what}</p>
-      <p><strong>In science.</strong> {sci}</p>
-      <p><strong>With students.</strong> {cls}</p>
-      <p><strong>Watch out.</strong> {watch}</p>
-      <p class="smeta"><strong>NGSS practices it supports:</strong> {practice}<br><strong>In the cases:</strong> {links}</p>
-    </div>
-  </article>"""
+    import toolkit_pages
+    toolkit_pages.build_pages(page, STRATEGIES)
+    cards = toolkit_pages.hub_cards(STRATEGIES)
 
     dino = table(
         ["Strategy", "How it showed up"],
-        [["Multiple working hypotheses", "Before 1980, explanations ranged from gradual changes in climate and the oceans to a nearby supernova. After 1980, the impact competed especially with massive volcanic eruptions in India, the Deccan Traps."],
-         ["Abduction", "An impact was proposed because it would explain the iridium spike and the sudden disappearance of so many groups at once. Shocked quartz, made only by sudden, extreme pressure, later acted as a smoking gun."],
-         ["Retrodiction", "If an asteroid struck, there should be impact debris, melted glass, tsunami deposits, and a crater. In 1991, scientists identified the buried Chicxulub crater, about 180 km wide."],
-         ["Consilience of evidence", "Through the 1980s, the same iridium-rich layer turned up at sites around the world, on land and at sea, along with shocked minerals and glassy spherules."],
-         ["Reasoning from analogy", "Scientists reasoned from large volcanic eruptions and other present-day events to imagine a sky darkened by dust and soot, while recognizing that nothing in human experience matches an impact this size."],
-         ["Model-based inference", "Models of the impact's effects on sunlight, temperature, and food webs, along with fossil plankton and pollen read as proxies, connected the traces to what happened to life."],
-         ["Narrative reasoning", "Together, these produced a story of the event and its aftermath, from impact to recovery. The story is still being refined, and scientists still debate how much the volcanic eruptions contributed."]])
+        [['<a href="{r}toolkit/hypotheses.html">Multiple working hypotheses</a>', "Before 1980, explanations ranged from gradual changes in climate and the oceans to a nearby supernova. After 1980, the impact competed especially with massive volcanic eruptions in India, the Deccan Traps."],
+         ['<a href="{r}toolkit/abduction.html">Abduction</a>', "An impact was proposed because it would explain the iridium spike and the sudden disappearance of so many groups at once. Shocked quartz, made only by sudden, extreme pressure, later acted as a smoking gun."],
+         ['<a href="{r}toolkit/retrodiction.html">Retrodiction</a>', "If an asteroid struck, there should be impact debris, melted glass, tsunami deposits, and a crater. In 1991, scientists identified the buried Chicxulub crater, about 180 km wide."],
+         ['<a href="{r}toolkit/consilience.html">Consilience of evidence</a>', "Through the 1980s, the same iridium-rich layer turned up at sites around the world, on land and at sea, along with shocked minerals and glassy spherules."],
+         ['<a href="{r}toolkit/analogy.html">Reasoning from analogy</a>', "Scientists reasoned from large volcanic eruptions and other present-day events to imagine a sky darkened by dust and soot, while recognizing that nothing in human experience matches an impact this size."],
+         ['<a href="{r}toolkit/models.html">Model-based inference</a>', "Models of the impact's effects on sunlight, temperature, and food webs, along with fossil plankton and pollen read as proxies, connected the traces to what happened to life."],
+         ['<a href="{r}toolkit/narrative.html">Narrative reasoning</a>', "Together, these produced a story of the event and its aftermath, from impact to recovery. The story is still being refined, and scientists still debate how much the volcanic eruptions contributed."]])
 
     page("toolkit.html", "The reasoning toolkit | Teaching the Historical Sciences", f"""
 <div class="case-head">
@@ -256,12 +232,23 @@ def toolkit(page):
   <p>The names matter. A student who has a word for retrodiction is more likely to notice it in a news story about a new fossil. Students learn words like <em>photosynthesis</em> and <em>precipitation</em> every week. They can learn these too.</p>
   <h2>Strategies, not steps</h2>
   <p>These are not a new version of “the scientific method,” and they aren’t meant to be done in order. They overlap, and historical scientists use them together. A single investigation might weigh several hypotheses, borrow an analogy from the present, and test a retrodiction, all at once. That is why philosopher Adrian Currie calls historical scientists “methodological omnivores.” For more on where the five-step method came from, see <a href="{{r}}scientific-method.html">What about “the scientific method”?</a></p>
-  <nav class="jump" aria-label="Strategies on this page">{jump}</nav>
+  <p>Each strategy has its own page, with examples from science, classroom ideas, sentence starters for students, and how it shows up in every case.</p>
 </div>
-<div class="tools">{cards}
+<div class="tk-wrap">{cards}
 </div>
 <div class="prose">
-  <aside class="callout">
+  <aside class="poster-callout" id="poster">
+    <a href="{{r}}downloads/toolkit-poster.pdf"><img src="{{r}}assets/img/toolkit-poster-thumb.png" alt="Thumbnail of a classroom poster listing the seven questions" width="150"></a>
+    <div>
+      <h2>Put the questions on your wall</h2>
+      <p>A classroom poster of the seven questions, in the same order as this page. Print it on letter paper or as a large 11&times;17 poster.</p>
+      <p class="res-actions"><a class="button" href="{{r}}downloads/toolkit-poster.pdf">Poster (letter)</a><a class="button secondary" href="{{r}}downloads/toolkit-poster-11x17.pdf">Poster (11&times;17)</a></p>
+      <p class="res-es"><span lang="es">En espa&ntilde;ol:</span> <a href="{{r}}downloads/toolkit-poster-es.pdf" hreflang="es">carta</a> &middot; <a href="{{r}}downloads/toolkit-poster-es-11x17.pdf" hreflang="es">11&times;17</a></p>
+    </div>
+  </aside>
+</div>
+<div class="prose">
+  <aside class="callout" id="smoking-guns">
     <h3>Smoking guns: when one trace settles it</h3>
     <p>Abduction usually works by weighing many traces, most of which fit more than one explanation. Sometimes a single trace does the work. Philosopher Carol Cleland calls this a smoking gun: a trace that clearly singles out one hypothesis as the best explanation. Coesite plays this role at Meteor Crater, and iridium and shocked quartz did in the dinosaur debate.</p>
     <p>A smoking gun is only as good as what we know about how the trace forms. Coesite counted because lab work had already shown that it needs extreme pressure.</p>
@@ -288,8 +275,6 @@ def toolkit(page):
   </ul>
   <p>For printable charts that support these strategies, see the <a href="{{r}}templates.html">blank competing hypotheses chart and evidence convergence map</a>.</p>
 
-  <h2>The toolkit at a glance</h2>
-  {table(["Strategy", "The question students ask"], [[f'<a href="#{s[0]}">{s[1]}</a>', s[2]] for s in STRATEGIES])}
 
   <h2>Sources</h2>
   <ul class="sources">

@@ -99,7 +99,7 @@ def chips(slug):
 def glance_value(slug):
     info = _strategy_info()
     spot = REASONING[slug][0]
-    return " and ".join(f'<a href="{{r}}toolkit.html#{a}">{info[a][0]}</a>' for a in spot)
+    return " and ".join(f'<a href="{{r}}toolkit/{a}.html">{info[a][0]}</a>' for a in spot)
 
 
 def section(slug):
@@ -112,7 +112,7 @@ def section(slug):
         cls = "rcard spot" if anchor in spot else "rcard"
         cards += f"""
       <li class="{cls}" id="strategy-{anchor}">
-        <p class="rc-head"><a href="{{r}}toolkit.html#{anchor}">{name}</a>{tag}</p>
+        <p class="rc-head"><a href="{{r}}toolkit/{anchor}.html">{name}</a>{tag}</p>
         <p class="rc-q">“{q}”</p>
         <p>{text}</p>
       </li>"""
