@@ -16,18 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from hs_pages import STRATEGIES  # noqa: E402
 
-ES_Q = {
-    "hypotheses": "¿Qué más podría explicar esto?",
-    "abduction": "¿Qué explicación da cuenta mejor de toda la evidencia?",
-    "analogy": "¿A qué se parece esto hoy, y dónde deja de funcionar la comparación?",
-    "consilience": "¿Distintos tipos de evidencia apuntan a la misma respuesta?",
-    "retrodiction": "Si nuestra explicación es correcta, ¿qué deberíamos encontrar, y dónde?",
-    "narrative": "¿Podemos contar una sola historia que encaje con cada pieza, en el orden correcto?",
-    "models": "¿Qué modelo conecta esta huella con lo que nos dice, y cómo sabemos que el modelo funciona?",
-}
-ES_N = {"hypotheses": "Hipótesis de trabajo múltiples", "abduction": "Abducción", "analogy": "Razonamiento por analogía",
-        "consilience": "Convergencia de evidencias", "retrodiction": "Retrodicción", "narrative": "Razonamiento narrativo",
-        "models": "Inferencia basada en modelos"}
+from classroom_es import ES_Q, ES_N  # noqa: E402
 TEXT = {
     "en": dict(title="Seven ways scientists reason about the past",
                sub="When no one was there to see it happen, historical scientists use these strategies. Each one comes with a question to ask.",
@@ -127,7 +116,9 @@ def main():
         b.close()
     subprocess.run(["pdftoppm", "-png", "-r", "40", "-singlefile", str(ROOT / "downloads/toolkit-poster.pdf"),
                     str(ROOT / "assets/img/toolkit-poster-thumb")], check=True)
-    print("wrote assets/img/toolkit-poster-thumb.png")
+    subprocess.run(["pdftoppm", "-png", "-r", "40", "-singlefile", str(ROOT / "downloads/toolkit-poster-es.pdf"),
+                    str(ROOT / "assets/img/toolkit-poster-es-thumb")], check=True)
+    print("wrote the poster thumbnails")
 
 
 if __name__ == "__main__":

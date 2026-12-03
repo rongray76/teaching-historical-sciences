@@ -606,7 +606,7 @@ def classroom(page):
       <li><a href="{{r}}resources/backyard.html">Build a case from your own backyard</a>: a guide and planning sheet for investigating a local trace.</li>
       <li><a href="{{r}}templates.html">Classroom templates</a>: a blank competing hypotheses chart and evidence convergence map.</li>
     </ul>
-    <p>Every case also has <a href="{{r}}cases/index.html">printable evidence cards and a student handout</a>. The handouts and materials come as PDFs and as editable Word files, which also open in Google Docs. For your wall, there is a <a href="{{r}}toolkit.html#poster">poster of the seven toolkit strategies</a>, in English and Spanish. Student handouts and the student sheets for each routine are also available in Spanish (<span lang="es">en espa&ntilde;ol</span>), linked from each case page and each materials page. Planning a unit? See <a href="{{r}}units.html">Fit it into your units</a>. New to the site? <a href="{{r}}start-here.html">Start here</a>.</p>
+    <p>Every case also has <a href="{{r}}cases/index.html">printable evidence cards and a student handout</a>. The handouts and materials come as PDFs and as editable Word files, which also open in Google Docs. For your wall, there is a <a href="{{r}}toolkit.html#poster">poster of the seven toolkit strategies</a>, in English and Spanish. Student handouts, evidence cards and the student sheets for each routine are also available in Spanish, all gathered on one page: <a href="{{r}}es/index.html" hreflang="es" lang="es">Materiales en espa&ntilde;ol</a>. Planning a unit? See <a href="{{r}}units.html">Fit it into your units</a>. New to the site? <a href="{{r}}start-here.html">Start here</a>.</p>
   </div>
 
   <h2>Teaching routines</h2>

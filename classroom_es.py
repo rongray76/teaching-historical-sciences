@@ -239,6 +239,21 @@ def _head(en_slug, title, dek, pdf):
 </div>"""
 
 
+# The seven strategies in Spanish by toolkit anchor: guiding questions and names (poster and the Spanish page)
+ES_Q = {
+    "hypotheses": "¿Qué más podría explicar esto?",
+    "abduction": "¿Qué explicación da cuenta mejor de toda la evidencia?",
+    "analogy": "¿A qué se parece esto hoy, y dónde deja de funcionar la comparación?",
+    "consilience": "¿Distintos tipos de evidencia apuntan a la misma respuesta?",
+    "retrodiction": "Si nuestra explicación es correcta, ¿qué deberíamos encontrar, y dónde?",
+    "narrative": "¿Podemos contar una sola historia que encaje con cada pieza, en el orden correcto?",
+    "models": "¿Qué modelo conecta esta huella con lo que nos dice, y cómo sabemos que el modelo funciona?",
+}
+ES_N = {"hypotheses": "Hipótesis de trabajo múltiples", "abduction": "Abducción", "analogy": "Razonamiento por analogía",
+        "consilience": "Convergencia de evidencias", "retrodiction": "Retrodicción", "narrative": "Razonamiento narrativo",
+        "models": "Inferencia basada en modelos"}
+
+
 def _name():
     return f'<p class="name-line">{NAME}</p>'
 

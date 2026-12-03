@@ -83,7 +83,7 @@ def page(path, title, body, section=None, description="", lang="en"):
 </main>
 <footer class="site-footer">
   <div class="inner">
-    <p>Teaching the Historical Sciences was created by Ron Gray, a science teacher educator at Northern Arizona University and a former middle school science teacher. All materials are free for teachers to use and adapt. Questions or suggestions? Email <a href="mailto:ron.gray@nau.edu">ron.gray@nau.edu</a>. <a href="{r}about.html">About this site</a>.</p>
+    <p>Teaching the Historical Sciences was created by Ron Gray, a science teacher educator at Northern Arizona University and a former middle school science teacher. All materials are free for teachers to use and adapt. Questions or suggestions? Email <a href="mailto:ron.gray@nau.edu">ron.gray@nau.edu</a>. <a href="{r}about.html">About this site</a>. <a href="{r}es/index.html" hreflang="es" lang="es">Materiales en espa&ntilde;ol</a>.</p>
     <p class="license">Text and classroom materials on this site are licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Creative Commons Attribution-NonCommercial 4.0</a>: you may copy, adapt, and share them for noncommercial purposes with credit to Teaching the Historical Sciences. Images are credited on each page and keep their own licenses.</p>
   </div>
 </footer>
@@ -378,6 +378,8 @@ import classroom_resources  # noqa: E402
 classroom_resources.build(page)
 import extra_pages  # noqa: E402
 extra_pages.build(page)
+import es_page  # noqa: E402
+es_page.build(page, FINDER)
 
 print("Built.")
 
