@@ -58,7 +58,7 @@ def html(lang, w, h):
         src = "../assets/img/" + img
         rows += (f'<li style="--c:{COLORS[i]}"><div class="ph" style="background-image:url({src});background-position:{pos}"></div>'
                  f'<div class="tx"><span class="n">{n}</span><span class="q">{q}</span></div></li>')
-    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8">
+    return f"""<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
 <style>
 @page {{ size: {w}in {h}in; margin: 0; }}

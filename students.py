@@ -388,7 +388,7 @@ def student_html(slug, lang="en"):
     story = "".join(f"<p>{p}</p>" for p in d["story"])
     concl = "".join(f"<p>{p}</p>" for p in d["conclusion"])
     foot = f'<p class="foot">{u["foot"]}</p>'
-    return f"""<!DOCTYPE html><html lang="{u['lang']}"><head><meta charset="utf-8">
+    return f"""<!DOCTYPE html><html lang="{u['lang']}"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>{d['title']}</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>

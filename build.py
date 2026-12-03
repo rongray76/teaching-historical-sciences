@@ -21,6 +21,9 @@ NAV = [
 ]
 
 
+SITEMAP = []  # canonical URLs of every built page, for sitemap.xml
+
+
 def page(path, title, body, section=None, description="", lang="en"):
     depth = path.count("/")
     r = "../" * depth
@@ -35,7 +38,9 @@ def page(path, title, body, section=None, description="", lang="en"):
                  else f'<a class="lang-link" href="{r}es/index.html" hreflang="es" lang="es">Espa&ntilde;ol</a>')
     indexed = not (path.endswith("-cards.html") or path == "404.html" or lang != "en")
     from html import escape as _esc
-    _url = "https://www.teachingthehistoricalsciences.com/" + ("" if path == "index.html" else path)
+    _url = "https://www.teachingthehistoricalsciences.com/" + ("" if path == "index.html" else path.removesuffix("index.html"))
+    if path != "404.html":
+        SITEMAP.append(_url)
     _desc = _esc(description or "Free case studies, a reasoning toolkit, and classroom materials for teaching how scientists reconstruct the past, for grades 6-12.")
     html = f"""<!DOCTYPE html>
 <html lang="{lang}">
@@ -386,6 +391,13 @@ es_page.build(page, FINDER)
 
 print("Built.")
 
+
+# sitemap.xml and robots.txt, so search engines find each page once, at its canonical address
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  + "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(set(SITEMAP)))
+                                  + "</urlset>\n", encoding="utf-8")
+(ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\n\n"
+                                 "Sitemap: https://www.teachingthehistoricalsciences.com/sitemap.xml\n", encoding="utf-8")
 
 # Build the site search index (Pagefind). Install with: pip install "pagefind[extended]"
 import subprocess  # noqa: E402

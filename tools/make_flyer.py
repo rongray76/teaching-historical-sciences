@@ -44,7 +44,7 @@ lay = "".join(
 )
 band = "<span></span>" * 8
 
-html = f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+html = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <title>Teaching the Historical Sciences flyer</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
