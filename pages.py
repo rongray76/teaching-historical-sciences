@@ -160,7 +160,7 @@ def _link_strategies(body):
 
 
 def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_figure=None, hero_caption=""):
-    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><span lang="es">En espa&ntilde;ol: <a href="{{r}}downloads/{slug}-student-es.pdf" hreflang="es">PDF</a> &middot; <a href="{{r}}downloads/word/{slug}-student-es.docx" hreflang="es">Word</a> &middot; <a href="{{r}}cases/{slug}-cards-es.html" hreflang="es">tarjetas de evidencia</a></span><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
+    items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><span lang="es">En espa&ntilde;ol: <a href="{{r}}downloads/{slug}-student-es.pdf" hreflang="es">PDF</a> &middot; <a href="{{r}}downloads/word/{slug}-student-es.docx" hreflang="es">Word</a> &middot; <a href="{{r}}cases/{slug}-cards-es.html" hreflang="es">tarjetas de evidencia</a></span><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="#strong-answer">What a strong answer includes</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
     body = _link_strategies(body)
     import re as _re
@@ -169,12 +169,16 @@ def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_
     if m:
         body = (body[:m.start()] + "<h2>The evidence, converging</h2>\n" + conv_map(slug)
                 + "\n    " + case_reasoning.section(slug) + body[m.end():])
+    import strong_answers
+    res = strong_answers.section(slug)
     import case_resources
-    res = case_resources.section(slug)
+    vids = case_resources.section(slug)
+    res += vids
     if res:
         sm = _re.search(r"\s*<h2>Sources", body)
         body = body[:sm.start()] + res + body[sm.start():] if sm else body + res
-        items = [(k, v + '<br><a href="#watch">Free videos and podcasts</a>') if k == "Classroom materials" else (k, v) for k, v in items]
+        if vids:
+            items = [(k, v + '<br><a href="#watch">Free videos and podcasts</a>') if k == "Classroom materials" else (k, v) for k, v in items]
     items = list(items)
     items.insert(2, ("Strategy spotlight", case_reasoning.glance_value(slug)))
     fig = hero_figure or f'<figure class="case-photo"><img src="{hero}" alt="{hero_alt}">{f"<figcaption>{hero_caption}</figcaption>" if hero_caption else ""}</figure>'

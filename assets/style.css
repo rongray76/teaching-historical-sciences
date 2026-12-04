@@ -967,3 +967,19 @@ html[lang="es"] .model-round .mr-prompt { min-height: 4.2em; }
 .es-sheets li { margin-bottom: .6rem; }
 .es-sheet { font-weight: 600; margin-right: .5rem; }
 @media (max-width: 560px) { .es-poster { flex-direction: column; } }
+/* Strategy pages: "What it looks like" */
+.sp-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 0.6rem 0 0.4rem; }
+.sp-looks > div { background: var(--stone); padding: 0.7rem 1rem; border-top: 4px solid var(--ink-soft); }
+.sp-looks > div.stronger { border-top-color: var(--field-blue); }
+.sp-looks p { margin: 0; }
+.sp-look-label { font-family: var(--font-head); font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem !important; }
+.sp-look-why { font-style: italic; }
+@media (max-width: 640px) { .sp-looks { grid-template-columns: 1fr; } }
+/* Case pages: what a strong answer includes */
+.strong-answer { display: grid; grid-template-columns: 3fr 2fr; gap: 1.2rem; }
+.strong-answer h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.strong-answer ul { margin: 0; padding-left: 1.2rem; }
+.strong-answer .watch { background: var(--stone); padding: 0.8rem 1rem; }
+@media (max-width: 760px) { .strong-answer { grid-template-columns: 1fr; } }
+.rubric.single-point td.sp-blank { width: 30%; }
+.rubric.single-point td { height: 1.15in; vertical-align: top; }

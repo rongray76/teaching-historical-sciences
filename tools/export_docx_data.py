@@ -214,10 +214,7 @@ for i, (mo, img, alt, credit, q, reveal, (href, label), strat) in enumerate(cr.T
 doc("trace-of-the-month.docx", "Trace of the Month", tom)
 
 # ------------------------------------------------------------------ assessment
-rub = [("Evidence", "Names specific evidence and explains how it connects to the explanation.", "Names specific evidence, but the connection to the explanation is unclear or partly missing.", "Refers to evidence in general terms (\"the fossils show it\").", "Gives an explanation with no evidence, or evidence that doesn't relate to it."),
-       ("Alternatives", "Describes another explanation and says what evidence counts against it.", "Names another explanation but doesn't say why it was set aside.", "Mentions that other ideas existed without naming one.", "Treats the explanation as the only possible one."),
-       ("Reasoning strategy", "Uses a strategy (such as retrodiction or consilience) correctly and explains why it makes the conclusion stronger.", "Uses a strategy correctly but doesn't explain why it matters.", "Names a strategy but applies it loosely or incorrectly.", "Doesn't use a recognizable strategy."),
-       ("Uncertainty", "Says what is still uncertain and what new evidence could help.", "Says something is uncertain but not what would help.", "Treats everything as either certain or unknowable.", "Doesn't address uncertainty.")]
+rub = cr.RUBRIC
 tickets = [[P(f"<strong>{s}</strong>"), P(q, style="small"), LINES(3, 0.27), P("Name: ______________   Case: ______________", style="small")] for s, q in cr.TICKETS]
 doc("assessing-historical-reasoning.docx", "Assessing historical reasoning", [
     H1("Exit tickets"),
@@ -226,7 +223,10 @@ doc("assessing-historical-reasoning.docx", "Assessing historical reasoning", [
     H1("Rubric: explaining what happened in the past"),
     P("Use with a written or spoken explanation for any case, such as the \"Your explanation\" section of the student handouts.", style="small"),
     TABLE(["", "4 · Strong", "3 · Developing", "2 · Beginning", "1 · Not yet"], [[f"<strong>{r[0]}</strong>", *r[1:]] for r in rub], [14, 22, 22, 21, 21], small=True),
-    P("Strong answers name specific evidence, explain how it connects to the explanation, take alternatives seriously, and acknowledge what remains uncertain.", style="small"),
+    P("Strong answers name specific evidence, explain how it connects to the explanation, take alternatives seriously, and acknowledge what remains uncertain. Each case page also lists what a strong answer includes for that case.", style="small"),
+    BREAK, H1("Single-point rubric"), NAMELINE,
+    P("The middle column describes a strong explanation. Write what's missing on the left and what goes beyond on the right.", style="small"),
+    TABLE(["Not there yet: what's missing", "The goal", "Going further: what goes beyond"], [["", f"<strong>{r[0]}</strong>: {r[1]}", ""] for r in rub], [30, 40, 30], minh=1.5, small=True),
 ])
 
 # ------------------------------------------------------------------ backyard case
@@ -241,14 +241,17 @@ by += [H2("Six steps"), NUMBERS([f"<strong>{h}.</strong> {t}" for h, t in cr.STE
                 "In cemeteries, be respectful: no rubbing, climbing, or leaning on stones.",
                 "Leave fossils, rocks, and artifacts where you find them in parks and public lands. Archaeological sites and artifacts on public and tribal lands are protected by law.",
                 "Places often have Indigenous names and histories. Learn them from local tribal nations' own sources, and treat oral histories as knowledge, not as stories to collect."]),
-       BREAK, NAMELINE, H1("Our backyard case: planning sheet"),
+       BREAK, H1("Our backyard case: planning sheet"), NAMELINE,
        P("<strong>The trace:</strong> ______________________________________________________________"),
        P("<strong>Where it is:</strong> ____________________________________________________________"),
        P("<strong>What we observe</strong> (not what we think caused it)"), LINES(3),
        P("<strong>Our explanations and what each one predicts</strong>"),
        TABLE(["Possible explanation", "If this is true, what else should we find? Where?", "What we found"], [["", "", ""]] * 3, [30, 40, 30], minh=0.9),
        P("<strong>Other evidence we could check</strong> (photos, maps, records, people, processes happening now)"), LINES(2),
-       P("<strong>Our best explanation, and what is still uncertain</strong>"), LINES(4)]
+       P("<strong>Our best explanation, and what is still uncertain</strong>"), LINES(4),
+       BREAK, H1("Backyard case rubric"), NAMELINE,
+       P("One row for each step of the investigation. Share it with students at the start so they know what a strong case looks like.", style="small"),
+       TABLE(["", "4 · Strong", "3 · Developing", "2 · Beginning", "1 · Not yet"], [[f"<strong>{r[0]}</strong>", *r[1:]] for r in cr.BY_RUBRIC], [14, 22, 22, 21, 21], small=True)]
 doc("build-a-backyard-case.docx", "Build a case from your own backyard", by)
 
 # ------------------------------------------------------------------ Spanish student sheets (classroom_es.py)
@@ -306,7 +309,9 @@ es_doc(4, [H1(A["tickets"]), P(A["tickets_p"], style="small"),
            GRID(tk[:4], cols=2, minh=4.0), BREAK, GRID(tk[4:], cols=2, minh=4.0), BREAK,
            H1(A["rubric"]), P(A["rubric_p"], style="small"),
            TABLE(list(es.RUBRIC_HEAD), [[f"<strong>{r[0]}</strong>", *r[1:]] for r in es.RUBRIC], [14, 22, 22, 21, 21], small=True),
-           P(A["rubric_end"], style="small")])
+           P(A["rubric_end"], style="small"),
+           BREAK, H1(A["sp"]), NAMELINE, P(A["sp_p"], style="small"),
+           TABLE(list(A["sp_head"]), [["", f"<strong>{r[0]}</strong>: {r[1]}", ""] for r in es.RUBRIC], [30, 40, 30], minh=1.5, small=True)])
 
 B = es.BY
 es_doc(5, [ES_NAME, H1(B["title"]),

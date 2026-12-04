@@ -22,9 +22,9 @@ RESOURCES = [
     ("trace-of-the-month", "Trace of the Month", "trace-of-the-month-response-sheet.pdf",
      "Nine photos of traces from the past to project, one per school month, with reveals and a response sheet."),
     ("assessment", "Assessing historical reasoning", "assessing-historical-reasoning.pdf",
-     "Exit tickets for each reasoning strategy and a four-level rubric."),
+     "Exit tickets for each reasoning strategy, a four-level rubric and a single-point rubric."),
     ("backyard", "Build a case from your own backyard", "build-a-backyard-case.pdf",
-     "A guide and planning sheet for turning a local trace into a student investigation."),
+     "A guide, planning sheet and rubric for turning a local trace into a student investigation."),
 ]
 
 
@@ -352,30 +352,46 @@ TICKETS = [
 ]
 
 
+# Four-level rubric: (criterion, strong, developing, beginning, not yet)
+RUBRIC = [("Evidence", "Names specific evidence and explains how it connects to the explanation.", "Names specific evidence, but the connection to the explanation is unclear or partly missing.", "Refers to evidence in general terms (&ldquo;the fossils show it&rdquo;).", "Gives an explanation with no evidence, or evidence that doesn&rsquo;t relate to it."),
+          ("Alternatives", "Describes another explanation and says what evidence counts against it.", "Names another explanation but doesn&rsquo;t say why it was set aside.", "Mentions that other ideas existed without naming one.", "Treats the explanation as the only possible one."),
+          ("Reasoning strategy", "Uses a strategy (such as retrodiction or consilience) correctly and explains why it makes the conclusion stronger.", "Uses a strategy correctly but doesn&rsquo;t explain why it matters.", "Names a strategy but applies it loosely or incorrectly.", "Doesn&rsquo;t use a recognizable strategy."),
+          ("Uncertainty", "Says what is still uncertain and what new evidence could help.", "Says something is uncertain but not what would help.", "Treats everything as either certain or unknowable.", "Doesn&rsquo;t address uncertainty.")]
+
+# Single-point rubric: each criterion with its "strong" description (RUBRIC column 1)
+
+
+def single_point_rows(rubric):
+    return "".join(f'<tr><td class="sp-blank"></td><td><strong>{r[0]}</strong><br>{r[1]}</td><td class="sp-blank"></td></tr>' for r in rubric)
+
+
 def assessment(page):
     tickets = "".join(f'<li class="ticket"><p class="tpl-label">{s}</p><p>{q}</p><div class="write-lines short"></div><p class="t-name">Name: ______________ &nbsp; Case: ______________</p></li>' for s, q in TICKETS)
-    rub = [("Evidence", "Names specific evidence and explains how it connects to the explanation.", "Names specific evidence, but the connection to the explanation is unclear or partly missing.", "Refers to evidence in general terms (&ldquo;the fossils show it&rdquo;).", "Gives an explanation with no evidence, or evidence that doesn&rsquo;t relate to it."),
-           ("Alternatives", "Describes another explanation and says what evidence counts against it.", "Names another explanation but doesn&rsquo;t say why it was set aside.", "Mentions that other ideas existed without naming one.", "Treats the explanation as the only possible one."),
-           ("Reasoning strategy", "Uses a strategy (such as retrodiction or consilience) correctly and explains why it makes the conclusion stronger.", "Uses a strategy correctly but doesn&rsquo;t explain why it matters.", "Names a strategy but applies it loosely or incorrectly.", "Doesn&rsquo;t use a recognizable strategy."),
-           ("Uncertainty", "Says what is still uncertain and what new evidence could help.", "Says something is uncertain but not what would help.", "Treats everything as either certain or unknowable.", "Doesn&rsquo;t address uncertainty.")]
-    rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rub)
+    rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in RUBRIC)
     pdf = RESOURCES[4][2]
     page("resources/assessment.html", "Assessing historical reasoning | Teaching the Historical Sciences", f"""
-{_head("Assessing historical reasoning", "Exit tickets for each reasoning strategy, and a four-level rubric for any written explanation. Both work with every case.", pdf)}
+{_head("Assessing historical reasoning", "Exit tickets for each reasoning strategy, plus a four-level rubric and a quicker single-point rubric for any written explanation. All of them work with every case.", pdf)}
 <section class="template">
   <h2>Exit tickets</h2>
   <p class="template-key">Four tickets per page. Cut them apart and use one or two at the end of a lesson. Students don&rsquo;t need to use the formal names of the strategies to reason well.</p>
   <ul class="tickets">{tickets}</ul>
   {_foot()}
 </section>
-<section class="template">
+<section class="template" id="rubric">
   <h2>Rubric: explaining what happened in the past</h2>
   <p class="template-key">Use with a written or spoken explanation for any case, such as the &ldquo;Your explanation&rdquo; section of the student handouts.</p>
   <table class="key-table rubric"><thead><tr><th scope="col"></th><th scope="col">4 &middot; Strong</th><th scope="col">3 &middot; Developing</th><th scope="col">2 &middot; Beginning</th><th scope="col">1 &middot; Not yet</th></tr></thead><tbody>{rows}</tbody></table>
-  <p class="template-key">Strong answers name specific evidence, explain how it connects to the explanation, take alternatives seriously, and acknowledge what remains uncertain.</p>
+  <p class="template-key">Strong answers name specific evidence, explain how it connects to the explanation, take alternatives seriously, and acknowledge what remains uncertain. Each case page also lists <a href="{{r}}cases/index.html">what a strong answer includes</a> for that case.</p>
   {_foot()}
 </section>
-""", section="classroom.html", description="Exit tickets for each reasoning strategy and a four-level rubric for explanations of the past.")
+<section class="template" id="single-point">
+  <h2>Single-point rubric</h2>
+  <p class="template-key">The same four criteria, quicker to use. The middle column describes a strong explanation. Write what&rsquo;s missing on the left and what goes beyond on the right. It leaves room for feedback students can act on.</p>
+  {_name_line()}
+  <table class="key-table rubric single-point"><thead><tr><th scope="col">Not there yet: what&rsquo;s missing</th><th scope="col">The goal</th><th scope="col">Going further: what goes beyond</th></tr></thead><tbody>{single_point_rows(RUBRIC)}</tbody></table>
+  {_foot()}
+</section>
+""", section="classroom.html", description="Exit tickets for each reasoning strategy, a four-level rubric and a single-point rubric for explanations of the past.")
 
 
 # ------------------------------------------------------------------ backyard case
@@ -392,7 +408,18 @@ STEPS = [
     ("Propose several explanations", "Ask for at least three. Include a silly one if it helps. The goal is to keep more than one possibility alive, the way geologist T. C. Chamberlin urged with &ldquo;multiple working hypotheses.&rdquo;"),
     ("Predict what else you'd find", "For each explanation ask: if this is what happened, what else should we find, and where? Look for a prediction that one explanation makes and the others don't. That's a possible smoking gun."),
     ("Go and look", "Return to the site, take measurements and photos, or check other sources: old photos and maps, historical aerial imagery, local newspapers, and people who have lived nearby a long time. Processes happening today are evidence too. Watch the next rainstorm or measure how fast something wears away."),
-    ("Weigh the evidence and tell the story", "Which explanation fits best? Which evidence was most convincing? What is still uncertain, and what would settle it? Students write or present their explanation, using the rubric from the assessment page."),
+    ("Weigh the evidence and tell the story", "Which explanation fits best? Which evidence was most convincing? What is still uncertain, and what would settle it? Students write or present their explanation. The rubric below follows these six steps."),
+]
+
+
+# Backyard case rubric, one row per step: (criterion, strong, developing, beginning, not yet)
+BY_RUBRIC = [
+    ("Observations", "Describes the trace in detail (size, shape, location, surroundings) and keeps observations separate from explanations.", "Describes the trace, but mixes some explanations in with the observations.", "Gives a brief or general description.", "Jumps straight to a cause without describing the trace."),
+    ("Explanations", "Proposes at least three possible explanations and takes each one seriously.", "Proposes two or three, but treats one as the answer from the start.", "Proposes one explanation and mentions others only in passing.", "Proposes a single explanation."),
+    ("Predictions", "For each explanation, says what else should be found and where, including at least one prediction that tells the explanations apart.", "Makes predictions for most explanations, but none that clearly tell them apart.", "Makes a vague prediction (&ldquo;there would be more evidence&rdquo;).", "Makes no predictions."),
+    ("New evidence", "Gathers new evidence from more than one kind of source (measurements, photos, records, people, processes happening now) and records it carefully.", "Gathers new evidence from one kind of source.", "Relies mostly on what was noticed on the first visit.", "Gathers no new evidence."),
+    ("Weighing the evidence", "Chooses the explanation that best fits all the evidence, says which evidence was most convincing, and explains why the others were set aside.", "Chooses an explanation that fits the evidence, but doesn&rsquo;t say why the others were set aside.", "Chooses an explanation that fits some evidence and ignores evidence against it.", "Chooses an explanation without connecting it to the evidence."),
+    ("Uncertainty", "Says what is still uncertain and what evidence would settle it.", "Says something is uncertain but not what would help.", "Treats the conclusion as certain, or as impossible to know.", "Doesn&rsquo;t address uncertainty."),
 ]
 
 
@@ -400,9 +427,10 @@ def backyard(page):
     places = "".join(f"<div><h3>{h}</h3><ul>" + "".join(f"<li>{i}</li>" for i in items) + "</ul></div>" for h, items in PLACES)
     steps = "".join(f"<li><strong>{h}.</strong> {t}</li>" for h, t in STEPS)
     rows = "".join("<tr><td></td><td></td><td></td></tr>" for _ in range(3))
+    by_rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in BY_RUBRIC)
     pdf = RESOURCES[5][2]
     page("resources/backyard.html", "Build a case from your own backyard | Teaching the Historical Sciences", f"""
-{_head("Build a case from your own backyard", "Every place has traces of its past. Here's how to help students find one near school and investigate it the way historical scientists do, plus a planning sheet they can fill in.", pdf)}
+{_head("Build a case from your own backyard", "Every place has traces of its past. Here's how to help students find one near school and investigate it the way historical scientists do, plus a planning sheet they can fill in and a rubric for the finished case.", pdf)}
 <div class="screen-only prose">
   <h2>Why a local case?</h2>
   <p>The cases on this site are big, famous puzzles. A local trace is smaller, but students can go and look at it, measure it, and collect new evidence themselves. That's the moment historical reasoning stops being something scientists did and becomes something students can do.</p>
@@ -419,7 +447,7 @@ def backyard(page):
     <li>Leave fossils, rocks, and artifacts where you find them in parks and public lands. Archaeological sites and artifacts on public and tribal lands are protected by law.</li>
     <li>Places often have Indigenous names and histories. Learn them from local tribal nations' own sources, and treat oral histories as knowledge, not as stories to collect. See <a href="{{r}}many-ways.html">Many ways of knowing the past</a>.</li>
   </ul>
-  <p>For ideas about rates you can measure, see <a href="{{r}}toolkit/analogy.html">reasoning from analogy</a> in the toolkit. To assess students' final explanations, use the <a href="{{r}}resources/assessment.html">rubric</a>.</p>
+  <p>For ideas about rates you can measure, see <a href="{{r}}toolkit/analogy.html">reasoning from analogy</a> in the toolkit. To assess the finished case, use the <a href="#backyard-rubric">backyard case rubric</a> below.</p>
 </div>
 <section class="template">
   <h2>Our backyard case: planning sheet</h2>
@@ -436,7 +464,14 @@ def backyard(page):
   <div class="write-lines"></div>
   {_foot()}
 </section>
-""", section="classroom.html", description="A guide for helping students find a trace of the past near school and investigate it like historical scientists, with a printable planning sheet.")
+<section class="template" id="backyard-rubric">
+  <h2>Backyard case rubric</h2>
+  <p class="template-key">One row for each step of the investigation. Share it with students at the start so they know what a strong case looks like.</p>
+  {_name_line()}
+  <table class="key-table rubric"><thead><tr><th scope="col"></th><th scope="col">4 &middot; Strong</th><th scope="col">3 &middot; Developing</th><th scope="col">2 &middot; Beginning</th><th scope="col">1 &middot; Not yet</th></tr></thead><tbody>{by_rows}</tbody></table>
+  {_foot()}
+</section>
+""", section="classroom.html", description="A guide for helping students find a trace of the past near school and investigate it like historical scientists, with a printable planning sheet and rubric.")
 
 
 def build(page):

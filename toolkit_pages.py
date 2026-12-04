@@ -103,6 +103,10 @@ def _cases(anchor):
     return out, len(spot), len(spot) + len(used)
 
 
+# "What it looks like": (a beginning use, a stronger use, what changed), by anchor
+LOOKS = {'hypotheses': ('It was a volcano.', 'It could have been a volcano, a steam explosion or a meteorite. A volcano would leave lava rock, and there isn&rsquo;t any, so I&rsquo;m setting that one aside for now.', 'The stronger answer keeps several explanations alive and uses evidence to rule one out.'), 'abduction': ('There&rsquo;s iridium, so an asteroid did it.', 'Iridium is rare in Earth&rsquo;s crust but common in asteroids, so an impact would explain the spike. Volcanoes can bring up some iridium too, so I&rsquo;d want another clue, like shocked quartz.', 'The stronger answer says what the explanation accounts for, and what else might account for it.'), 'analogy': ('It looks like a lion, so it hunted like a lion.', 'Its forearm could twist like a koala&rsquo;s, so it may have climbed. But it was far heavier than a koala, so the comparison only goes so far.', 'The stronger answer compares a specific feature and says where the comparison breaks down.'), 'consilience': ('The sand layers prove there was a tsunami.', 'The sand layers, the tree rings and the Japanese records come from geology, biology and history, and all three point to January 1700. It would be a big coincidence for them to agree by chance.', 'The stronger answer draws on evidence of different kinds and explains why their agreement matters.'), 'retrodiction': ('Whales came from land animals, so they used to have legs.', 'If whales came from even-toed hoofed mammals, early whales should have ankles with a double-pulley shape. Fossils found in 2001 had exactly that.', 'The stronger answer makes a prediction that could have failed, then checks it.'), 'narrative': ('A cell ate a bacterium and it turned into a mitochondrion.', 'First a larger cell took in a bacterium without digesting it. Over many generations the bacterium handed genes to its host and could no longer live alone. The two membranes and the leftover bacterial DNA are traces of those steps.', 'The stronger answer puts events in order and ties each step to a trace.'), 'models': ('Radioactive dating shows the Earth is 4.5 billion years old.', 'The model assumes uranium decays at a steady rate and that meteorites formed at the same time as Earth. If those hold, the lead gives about 4.5 billion years, and two separate uranium clocks agreeing is a check on the model.', 'The stronger answer names the model&rsquo;s assumptions and how the result was checked.')}
+
+
 def strategy_page(page, i, s, strategies):
     anchor, name, q, short, img, alt, cap, what, sci, cls, watch, practice, _see = s
     x = EXTRA[anchor]
@@ -151,6 +155,14 @@ def strategy_page(page, i, s, strategies):
   <h2>What it sounds like</h2>
   <p>Sentence starters students can use when they reason this way. Post them, or put them on table cards.</p>
   <ul class="sp-stems">{stems}</ul>
+
+  <h2>What it looks like</h2>
+  <p>Two student answers using this strategy, one just starting out and one stronger.</p>
+  <div class="sp-looks">
+    <div><p class="sp-look-label">Beginning</p><p>&ldquo;{LOOKS[anchor][0]}&rdquo;</p></div>
+    <div class="stronger"><p class="sp-look-label">Stronger</p><p>&ldquo;{LOOKS[anchor][1]}&rdquo;</p></div>
+  </div>
+  <p class="sp-look-why">{LOOKS[anchor][2]}</p>
 
   <h2>A classroom moment</h2>
   <p class="sp-moment-case">From <a href="{{r}}cases/{mslug}.html">{mtitle}</a></p>

@@ -212,6 +212,9 @@ AS = dict(
     tickets_p="Recorta los boletos. No hace falta usar los nombres formales de las estrategias para razonar bien.",
     rubric="R&uacute;brica: explicar lo que pas&oacute; en el pasado",
     rubric_p="Sirve para cualquier explicaci&oacute;n escrita u oral de cualquier caso.",
+    sp="R&uacute;brica de un solo punto",
+    sp_p="Los mismos cuatro criterios, m&aacute;s r&aacute;pida de usar. La columna del centro describe una explicaci&oacute;n s&oacute;lida. A la izquierda se anota lo que falta y a la derecha lo que va m&aacute;s all&aacute;.",
+    sp_head=("Todav&iacute;a no: lo que falta", "La meta", "M&aacute;s all&aacute;: lo que va m&aacute;s lejos"),
     rubric_end="Las respuestas s&oacute;lidas nombran evidencia espec&iacute;fica, explican c&oacute;mo se conecta con la explicaci&oacute;n, toman en serio otras explicaciones y reconocen lo que sigue siendo incierto.",
 )
 
@@ -369,7 +372,7 @@ def assessment(page):
     head = "".join(f'<th scope="col">{h}</th>' for h in RUBRIC_HEAD)
     rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in RUBRIC)
     page("resources/assessment-es.html", "Boletos de salida y rúbrica | Teaching the Historical Sciences", f"""
-{_head("assessment", SHEETS[4][2], "Boletos de salida para cada estrategia de razonamiento y una r&uacute;brica de cuatro niveles.", SHEETS[4][3])}
+{_head("assessment", SHEETS[4][2], "Boletos de salida para cada estrategia de razonamiento, una r&uacute;brica de cuatro niveles y una r&uacute;brica de un solo punto.", SHEETS[4][3])}
 <section class="template">
   <h2>{AS["tickets"]}</h2>
   <p class="template-key">{AS["tickets_p"]}</p>
@@ -383,7 +386,14 @@ def assessment(page):
   <p class="template-key">{AS["rubric_end"]}</p>
   {_foot()}
 </section>
-""", section="classroom.html", description="Spanish version of the exit tickets and rubric.", lang="es")
+<section class="template" id="single-point">
+  <h2>{AS["sp"]}</h2>
+  <p class="template-key">{AS["sp_p"]}</p>
+  {_name()}
+  <table class="key-table rubric single-point"><thead><tr>{"".join(f'<th scope="col">{h}</th>' for h in AS["sp_head"])}</tr></thead><tbody>{cr.single_point_rows(RUBRIC)}</tbody></table>
+  {_foot()}
+</section>
+""", section="classroom.html", description="Spanish version of the exit tickets and rubrics.", lang="es")
 
 
 def backyard(page):
