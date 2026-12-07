@@ -150,7 +150,7 @@ def build(page):
 
     body = f"""
     <h2>The puzzle</h2>
-    <p>Whales and dolphins live their whole lives in water, and they look a lot like fish. But they breathe air, nurse their young, and have the bones of a four-legged mammal hidden inside their flippers. Even in Darwin's time, naturalists agreed that whales must have descended from land mammals.</p>
+    <p>Whales and dolphins live their whole lives in water, and they look a lot like fish. But they breathe air, nurse their young, and have the bones of a four-legged mammal hidden inside their flippers. By the late 1800s, naturalists who accepted evolution agreed that whales must have descended from land mammals.</p>
     <p>That raises two questions. Which land mammals were whales' ancestors? And how did a land animal become a creature of the open ocean? For more than a century, the fossils needed to answer those questions were missing. Every fossil whale anyone found already looked a lot like a modern whale.</p>
 
     <h2>The traces</h2>
@@ -158,7 +158,7 @@ def build(page):
       <li><strong>A whale's ear bone.</strong> Whales have a thick, dense wall of bone around the middle ear called the involucrum. No other living mammal has one. In 1981, Philip Gingerich and Donald Russell recognized a skull from Pakistan, about 50 million years old, as an early whale because of that ear bone. They named it <em>Pakicetus</em>.</li>
       <li><strong>A “king lizard” with tiny legs.</strong> In 1834, Richard Harlan named a giant fossil from Louisiana <em>Basilosaurus</em>, “king lizard,” thinking it was a sea reptile. A few years later, Richard Owen saw that its teeth were a mammal's: it was an early whale. In 1990, skeletons from Egypt showed that <em>Basilosaurus</em> had tiny hind legs, complete with knees and toes.</li>
       <li><strong>A walking whale.</strong> In 1994, Hans Thewissen and colleagues described <em>Ambulocetus</em>, the “walking whale that swims,” from rocks in Pakistan about 48 million years old. It had a whale-like skull, strong legs, and large feet.</li>
-      <li><strong>Legs in embryos.</strong> Dolphin embryos start to grow hind limb buds, the beginnings of legs, around the fifth week of development. The buds then stop growing and disappear.</li>
+      <li><strong>Legs in embryos.</strong> Early in development, dolphin embryos grow hind limb buds, the beginnings of legs. Around the fifth week, the buds stop growing and disappear.</li>
       <li><strong>Clues in DNA.</strong> In the 1990s, several teams compared the DNA of whales with other mammals. Again and again, whales grouped with the even-toed hoofed mammals, and especially with hippos.</li>
       <li><strong>A double-pulley ankle.</strong> Even-toed hoofed mammals have a distinctive ankle bone, the astragalus, shaped like a double pulley. No other mammals have one. For years, no early whale had been found with its ankle bones preserved.</li>
       <li><strong>A small, wading cousin.</strong> In 2007, Thewissen's team described <em>Indohyus</em>, a raccoon-sized hoofed mammal from India about 48 million years old. It had the whale's thick ear bone and heavy leg bones like those of animals that wade.</li>

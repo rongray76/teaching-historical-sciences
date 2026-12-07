@@ -280,14 +280,14 @@ ES["dinosaurs"] = dict(
         ("El impacto de un asteroide", "Un asteroide enorme chocó contra la Tierra y causó destrucción en todo el mundo."),
     ],
     conclusion=[
-        "En 1980, un equipo dirigido por el geólogo Walter Alvarez y su padre, el físico Luis Alvarez, encontró muchísimo iridio en la capa delgada de arcilla. El iridio es raro en la Tierra pero común en los asteroides. Propusieron que un asteroide gigante había chocado contra la Tierra.",
+        "En 1980, un equipo dirigido por el geólogo Walter Alvarez y su padre, el físico Luis Alvarez, encontró muchísimo iridio en la capa delgada de arcilla. El iridio es raro en la corteza terrestre, pero muchos asteroides tienen mucho más. Propusieron que un asteroide gigante había chocado contra la Tierra.",
         "Muchos científicos dudaban. Pero la idea del impacto hacía una predicción: un asteroide tan grande debió dejar un cráter gigante. En 1991, los científicos identificaron un cráter enterrado de unos 180 kilómetros de ancho bajo la península de Yucatán, en México, de la misma edad que la capa de arcilla. Se llama Chicxulub.",
         "En 2010, un equipo de 41 científicos revisó toda la evidencia y concluyó que el impacto de Chicxulub es la mejor explicación de la extinción.",
     ],
     debated="¿Qué tanto importaron los volcanes de la India? Algunos científicos piensan que las erupciones ya habían debilitado la vida en la Tierra antes de que cayera el asteroide, y que ambos tuvieron un papel.",
     words=[("extinción", "cuando un tipo de ser vivo desaparece por completo"),
            ("asteroide", "un objeto rocoso que gira alrededor del Sol"),
-           ("iridio", "un metal raro en la Tierra pero común en los asteroides"),
+           ("iridio", "un metal raro en la corteza terrestre pero mucho más abundante en muchos asteroides"),
            ("límite", "la línea entre dos capas de roca de épocas diferentes"),
            ("predecir", "decir lo que esperas encontrar si una idea es correcta")],
     clues=[
@@ -295,7 +295,7 @@ ES["dinosaurs"] = dict(
          "¿Qué tipo de sucesos podrían afectar la vida en todo el mundo al mismo tiempo?"),
         ("Una capa delgada de arcilla", "En ese mismo nivel, en rocas de todo el mundo, hay una capa delgada de arcilla, en algunos lugares del grosor de un dedo.",
          "¿Qué sugiere una capa delgada que aparece en todas partes sobre lo rápido que se formó?"),
-        ("Iridio", "La arcilla contiene mucho más del elemento iridio que las rocas de arriba y de abajo. El iridio es raro en la corteza terrestre pero común en los asteroides.",
+        ("Iridio", "La arcilla contiene mucho más del elemento iridio que las rocas de arriba y de abajo. El iridio es raro en la corteza terrestre, pero muchos asteroides tienen mucho más.",
          "¿De dónde pudo venir todo ese iridio?"),
         ("Cuarzo de impacto", "Los granos de cuarzo de la capa límite tienen grupos de líneas microscópicas que solo se forman bajo presiones extremas.",
          "¿Qué tipo de suceso crea presiones tan altas?"),
@@ -375,7 +375,7 @@ ES["age-of-earth"] = dict(
            ("meteorito", "una roca del espacio que cae en la Tierra"),
            ("contaminación", "algo no deseado que se mezcla con una muestra")],
     clues=[
-        ("Un meteorito del Cráter del Meteoro", "Los meteoritos de hierro casi no tienen uranio, así que el plomo que contienen no ha cambiado desde que se formó el sistema solar.",
+        ("Un meteorito del Cráter del Meteoro", "Unos pequeños nódulos de sulfuro de hierro dentro de los meteoritos de hierro casi no tienen uranio, así que su plomo no ha cambiado desde que se formó el sistema solar.",
          "¿Por qué una roca del espacio nos diría algo sobre la Tierra? ¿Qué tenemos que suponer?"),
         ("Dos relojes de uranio", "El uranio 238 se desintegra en plomo 206 (vida media de unos 4,500 millones de años). El uranio 235 se desintegra en plomo 207 (unos 700 millones de años).",
          "¿Cómo podrían dos relojes que marchan a ritmos distintos medir el tiempo juntos?"),
@@ -430,7 +430,7 @@ ES["big-bang"] = dict(
          "¿De dónde pudo venir todo ese helio?"),
         ("Un siseo desde todas las direcciones (1965)", "Una antena captó una señal débil de microondas, a unos 3 grados por encima del cero absoluto, que llegaba igual desde todas las direcciones y en todas las estaciones del año.",
          "¿Qué podría producir una señal que viene de todas partes al mismo tiempo?"),
-        ("Una curva perfecta (1990)", "Un satélite midió el espectro del brillo. Coincidía casi exactamente con la luz de un objeto que brilla a una sola temperatura: 2.725 kelvin.",
+        ("Una curva perfecta (1990)", "Un satélite midió el espectro del brillo. Coincidía casi exactamente con la luz de un objeto que brilla a una sola temperatura: unos 2.73 kelvin.",
          "¿Qué tipo de fuente emite luz con exactamente este patrón?"),
     ],
 )

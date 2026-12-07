@@ -60,7 +60,7 @@ def deeptime(current):
 # ---------------------------------------------------------------- specimen cards and convergence maps
 
 CONV = {
-    "age-of-earth": (["The Earth is about", "4.5 billion years old"],
+    "age-of-earth": (["The Earth is about", "4.55 billion years old"],
                      [("Iron meteorite lead", "Geochemistry"), ("Stony meteorite lead", "Geochemistry"), ("Earth's ocean lead", "Geochemistry"),
                       ("Three dating methods agree", "Nuclear chemistry"), ("Uranium decay rates", "Physics"), ("Oldest Earth crystals", "Geology")]),
     "marsupial-lion": (["A flesh-eating hunter", "that could climb"],
@@ -90,6 +90,13 @@ CONV = {
 }
 
 
+CONV_NOTES = {
+    "age-of-earth": "Not as independent as the map makes them look. The iron meteorite, the stony meteorites, and Earth&rsquo;s ocean lead are points on one line on one graph, so together they make one argument, not three. And every arrow here leans on the same assumption: that uranium decays at a steady, known rate. That assumption has been tested over and over in physics labs, which is why the conclusion is strong. But if it were wrong, every arrow would fail together. Ask students: if one assumption turned out to be wrong, which arrows would still stand?",
+    "big-bang": "Not all of these arrows did the same work. Both the Big Bang and the Steady State accepted that galaxies are moving apart, so that arrow is where the debate started, not what settled it. The arrows that decided it are the ones the Steady State couldn&rsquo;t explain: the radio counts, the quasars, the helium, and the microwave glow. Ask students: which arrows would a Steady State supporter have been happy to draw too?",
+    "cascadia": "Some arrows tell us that great earthquakes happened; others tell us when. The offshore turbidites record many great earthquakes over 10,000 years, but on their own they can&rsquo;t pin a date to 1700, and whether layers at different sites record the same earthquake is still debated. The date rests most on the tree rings and the Japanese records. Ask students: which arrows tell us <em>when</em>, and which only tell us <em>that</em>?",
+}
+
+
 def conv_map(slug):
     import math
     center, ev = CONV[slug]
@@ -114,7 +121,8 @@ def conv_map(slug):
         <text class="cm-center-text" x="380" y="279" text-anchor="middle">{center[1]}</text>
       </svg>
       <figcaption>Independent lines of evidence, from different fields, all pointing to the same conclusion. Students can build a map like this with the <a href="{{r}}templates.html">blank template</a>.</figcaption>
-    </figure>"""
+    </figure>""" + (f"""
+    <p class="conv-note"><strong>How independent are these?</strong> {CONV_NOTES[slug]}</p>""" if slug in CONV_NOTES else "")
 
 
 def specimen_grid(slug, body):
@@ -163,6 +171,8 @@ def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_
     items = items + [("Classroom materials", f'<a href="{{r}}downloads/{slug}-student.pdf">Student handout (PDF)</a> &middot; <a href="{{r}}downloads/word/{slug}-student.docx">Word, editable</a><br><span lang="es">En espa&ntilde;ol: <a href="{{r}}downloads/{slug}-student-es.pdf" hreflang="es">PDF</a> &middot; <a href="{{r}}downloads/word/{slug}-student-es.docx" hreflang="es">Word</a> &middot; <a href="{{r}}cases/{slug}-cards-es.html" hreflang="es">tarjetas de evidencia</a></span><br><a href="{{r}}cases/{slug}-cards.html">Printable evidence cards</a><br><a href="#strong-answer">What a strong answer includes</a><br><a href="{{r}}templates.html">Blank charts and maps</a>')]
     body = specimen_grid(slug, body)
     body = _link_strategies(body)
+    import case_summaries
+    body = body.replace("<h2>The puzzle</h2>", case_summaries.section(slug) + "<h2>The puzzle</h2>", 1)
     import re as _re
     import case_reasoning
     m = _re.search(r"<h2>Reasoning at work</h2>\s*(?:<p>.*?</p>\s*)?<ul>.*?</ul>", body, _re.S)
@@ -420,7 +430,7 @@ def mitochondria(page):
     <h2>What's still debated</h2>
     <ul>
       <li><strong>When did it happen?</strong> Scientists disagree about whether mitochondria arrived early or late in the origin of complex cells. In "mito-late" views, much of the cell's complexity came first. In "mito-early" views, the partnership itself drove that complexity.</li>
-      <li><strong>Who was the host?</strong> The host's identity is still debated. The 2015 discovery of the Asgard archaea, close relatives of complex cells, has strengthened the idea that the host was an archaeon and raised new questions about how complex it was.</li>
+      <li><strong>Who was the host?</strong> The host's identity is still debated. The 2015 discovery of the first Asgard archaea, close relatives of complex cells, has strengthened the idea that the host was an archaeon and raised new questions about how complex it was.</li>
       <li><strong>Was it friendly?</strong> Some researchers argue the relationship began as exploitation, with the bacterium as a parasite or as prey, rather than as cooperation.</li>
     </ul>
 
@@ -438,7 +448,7 @@ def mitochondria(page):
     <ul class="sources">
       <li>Archibald, J. (2014). <em>One plus one equals one: Symbiosis and the evolution of complex life.</em> Oxford University Press.</li>
       <li>Gray, M. W., Burger, G., &amp; Lang, B. F. (1999). Mitochondrial evolution. <em>Science, 283</em>(5407), 1476&ndash;1481.</li>
-      <li>Gray, R. E. (2025). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education.</em></li>
+      <li>Gray, R. E. (2026). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education, 35</em>(4), 997&ndash;1016.</li>
       <li>Pittis, A. A., &amp; Gabald&oacute;n, T. (2016). Late acquisition of mitochondria by a host with chimaeric prokaryotic ancestry. <em>Nature, 531</em>, 101&ndash;104.</li>
       <li>Sagan, L. (1967). On the origin of mitosing cells. <em>Journal of Theoretical Biology, 14</em>(3), 225&ndash;274.</li>
     </ul>
@@ -482,7 +492,7 @@ def dinosaurs(page):
 
     <h2>How the evidence came together</h2>
     <ol class="timeline">
-      <li><span class="when">1980: Iridium</span>In the late 1970s, geologist Walter Alvarez was studying a thin clay layer at the Cretaceous&ndash;Paleogene boundary near Gubbio, Italy. He wanted to know how long the layer took to form. His father, the Nobel Prize&ndash;winning physicist Luis Alvarez, suggested measuring iridium, which falls to Earth in meteorite dust at a fairly steady rate. The clay held far more iridium than expected. Iridium is rare in Earth's crust but common in asteroids, so the team, with chemists Frank Asaro and Helen Michel, proposed in 1980 that a large asteroid had struck the Earth.</li>
+      <li><span class="when">1980: Iridium</span>In the late 1970s, geologist Walter Alvarez was studying a thin clay layer at the Cretaceous&ndash;Paleogene boundary near Gubbio, Italy. He wanted to know how long the layer took to form. His father, the Nobel Prize&ndash;winning physicist Luis Alvarez, suggested measuring iridium, which falls to Earth in meteorite dust at a fairly steady rate. The clay held far more iridium than expected. Iridium is rare in Earth's crust but far more concentrated in many asteroids, so the team, with chemists Frank Asaro and Helen Michel, proposed in 1980 that a large asteroid had struck the Earth.</li>
       <li><span class="when">1980s: More traces</span>The proposal set off a long, sometimes bitter controversy. But other traces kept turning up in the boundary layer, including shocked quartz, which forms under the extreme pressures of an impact, and tiny glass spherules made of melted and splashed rock.</li>
       <li><span class="when">1991: The crater</span>An impact large enough to cause a global extinction should have left a crater. In 1991, Alan Hildebrand, William Boynton, and colleagues identified the buried Chicxulub structure on Mexico's Yucat&aacute;n Peninsula as the likely impact site. Earlier geophysical surveys by an oil company had picked up hints of it.</li>
       <li><span class="when">2010: A consensus</span>An international team of 41 scientists reviewed the evidence and concluded that the Chicxulub impact best explains the extinction.</li>
@@ -502,7 +512,7 @@ def dinosaurs(page):
     <h2>What's still debated</h2>
     <ul>
       <li><strong>How much did volcanism matter?</strong> Not everyone accepted the 2010 consensus. Some scientists, led by paleontologist Gerta Keller, argue that the Deccan Traps eruptions in India played the main role in a more gradual extinction.</li>
-      <li><strong>A one-two punch?</strong> A growing number of scientists favor a combined explanation: Deccan volcanism stressed ecosystems, and the Chicxulub impact delivered the final blow. Pinning down the exact timing of the eruptions is key to testing this idea.</li>
+      <li><strong>A one-two punch?</strong> Some scientists favor a combined explanation: Deccan volcanism stressed ecosystems, and the Chicxulub impact delivered the final blow. Others disagree. A 2020 study of ocean sediment cores concluded that most of the Deccan gases were released well before the extinction and that the impact did the killing. Researchers still disagree about how much the volcanoes contributed. Pinning down the exact timing of the eruptions is key to testing this idea.</li>
     </ul>
     <p>This case shows students that a strong scientific consensus can still leave open questions about the details, and that those questions are where much of the current research happens.</p>
 
@@ -521,6 +531,7 @@ def dinosaurs(page):
       <li>Alvarez, L. W., Alvarez, W., Asaro, F., &amp; Michel, H. V. (1980). Extraterrestrial cause for the Cretaceous-Tertiary extinction. <em>Science, 208</em>(4448), 1095&ndash;1108.</li>
       <li>Alvarez, W. (1997). <em>T. rex and the crater of doom.</em> Princeton University Press.</li>
       <li>Hildebrand, A. R., et al. (1991). Chicxulub crater: A possible Cretaceous/Tertiary boundary impact crater on the Yucat&aacute;n Peninsula, Mexico. <em>Geology, 19</em>(9), 867&ndash;871.</li>
+      <li>Hull, P. M., et al. (2020). On impact and volcanism across the Cretaceous-Paleogene boundary. <em>Science, 367</em>(6475), 266&ndash;272.</li>
       <li>Schulte, P., et al. (2010). The Chicxulub asteroid impact and mass extinction at the Cretaceous-Paleogene boundary. <em>Science, 327</em>(5970), 1214&ndash;1218.</li>
     </ul>
     <p class="credit">Image credits: Shaded relief of the Yucat&aacute;n Peninsula showing the Chicxulub crater rim (banner), NASA/JPL. K-Pg boundary, Federal Highway Administration. Both public domain.</p>
@@ -802,14 +813,14 @@ def scablands(page):
     <ol class="timeline">
       <li><span class="when">1923: An outrageous hypothesis</span>After two summers of fieldwork, Bretz published his conclusion that a catastrophic flood had carved the coulees, dry waterfalls, and scoured basalt. He argued that no other explanation fit the evidence. But he had a serious problem: he couldn't say where the water came from.</li>
       <li><span class="when">1927: A hostile reception</span>Bretz presented his evidence to geologists at a meeting in Washington, D.C. Many of the field's leaders rejected it, proposing other explanations instead. Bretz didn't back down.</li>
-      <li><span class="when">1925 to the 1940s: Finding the water</span>USGS geologist Joseph Pardee had suggested to Bretz in 1925 that a draining glacial lake could supply that much water. Pardee kept working, and in the early 1940s he reported giant current ripples of gravel, 30 to 50 feet high, in western Montana. They showed that water had once rushed out of glacial Lake Missoula, a lake held back by an ice dam, at enormous speed. At its largest, the lake held more than 500 cubic miles of water.</li>
+      <li><span class="when">1927 to the 1940s: Finding the water</span>Around the time of the 1927 meeting, USGS geologist Joseph Pardee, who had mapped the old shorelines of an ice-age lake in Montana, quietly suggested to Bretz that a draining glacial lake could supply that much water. Pardee kept working, and in the early 1940s he reported giant current ripples of gravel, 30 to 50 feet high, in western Montana. They showed that water had once rushed out of glacial Lake Missoula, a lake held back by an ice dam, at enormous speed. At its largest, the lake held more than 500 cubic miles of water.</li>
       <li><span class="when">1950s to 1979: Vindication</span>As more geologists saw the evidence for themselves, including giant ripples in the scablands, the consensus shifted to Bretz's side. In 1979, in his 90s, he received the Penrose Medal, the Geological Society of America's highest award.</li>
       <li><span class="when">1980: Not one flood, but many</span>USGS geologist Richard Waitt argued that each of the roughly 40 stacked flood layers in southern Washington records a separate flood. Thin layers of wind-blown dust and volcanic ash between them show that time passed between floods. His explanation: the ice dam failed whenever the lake grew deep enough to float it, the lake drained, the ice advanced again, and the lake refilled within decades. Lake Missoula emptied dozens of times.</li>
     </ol>
 
     <div class="callout">
       <h3>Catastrophe, explained</h3>
-      <p>Geologists resisted Bretz partly because his flood seemed to break a basic rule of geology: explain the past with processes we can see working today. Waitt's work resolved the tension in a surprising way. Glacial outburst floods still happen today, in places like Iceland, where meltwater builds up under or behind ice until the ice gives way. The Missoula floods were the same kind of event, only far bigger, repeated again and again. The catastrophe turned out to follow ordinary physical rules after all.</p>
+      <p>Geologists resisted Bretz partly because his flood seemed to break a basic rule of geology: explain the past with processes we can see working today. It helps to separate two ideas packed into that rule. One says the same physical laws worked in the past as today. The other says change has always happened at today's gradual rates. Bretz's flood broke only the second. Waitt's work resolved the tension in a surprising way. Glacial outburst floods still happen today, in places like Iceland, where meltwater builds up under or behind ice until the ice gives way. The Missoula floods were the same kind of event, only far bigger, repeated again and again. The catastrophe turned out to follow ordinary physical laws after all. It was the rate that was extraordinary.</p>
       <p>This makes the Scablands a great case for asking students: when should scientists stick with a well-established principle, and when should strong evidence make them question it?</p>
     </div>
 
@@ -845,7 +856,9 @@ def scablands(page):
     <h2>Sources</h2>
     <ul class="sources">
       <li>Baker, V. R. (2022). J Harlen Bretz (1882&ndash;1981): Outrageous geological hypothesizer. <em>GSA Today, 32</em>(5).</li>
+      <li>Baker, V. R. (1995). Joseph Thomas Pardee and the Spokane Flood controversy. <em>GSA Today, 5</em>(9), 169&ndash;173.</li>
       <li>Bretz, J H. (1923). The Channeled Scablands of the Columbia Plateau. <em>Journal of Geology, 31</em>(8), 617&ndash;649.</li>
+      <li>Gould, S. J. (1965). Is uniformitarianism necessary? <em>American Journal of Science, 263</em>(3), 223&ndash;228.</li>
       <li>National Park Service. <em>Ice Age Floods National Geologic Trail.</em> nps.gov/iafl</li>
       <li>Pardee, J. T. (1942). Unusual currents in glacial Lake Missoula, Montana. <em>Geological Society of America Bulletin, 53</em>(11), 1569&ndash;1600.</li>
       <li>Soennichsen, J. (2008). <em>Bretz's flood: The remarkable story of a rebel geologist and the world's greatest flood.</em> Sasquatch Books.</li>

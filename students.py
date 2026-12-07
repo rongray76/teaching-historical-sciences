@@ -223,13 +223,13 @@ STUDENT = {
             ("An asteroid impact", "A huge asteroid hit the Earth and caused worldwide destruction."),
         ],
         conclusion=[
-            "In 1980, a team led by geologist Walter Alvarez and his father, physicist Luis Alvarez, found far too much iridium in the thin clay layer. Iridium is rare on Earth but common in asteroids. They proposed that a giant asteroid had hit the Earth.",
+            "In 1980, a team led by geologist Walter Alvarez and his father, physicist Luis Alvarez, found far too much iridium in the thin clay layer. Iridium is rare in Earth's crust, but many asteroids hold far more of it. They proposed that a giant asteroid had hit the Earth.",
             "Many scientists were doubtful. But the impact idea made a prediction: an asteroid that big should have left a giant crater. In 1991, scientists identified a buried crater about 180 kilometers across under Mexico's Yucatán Peninsula, the same age as the clay layer. It is called Chicxulub (CHEEK-shoo-loob).",
             "In 2010, a team of 41 scientists reviewed all the evidence and concluded that the Chicxulub impact best explains the extinction.",
         ],
         debated="How much did the volcanoes in India matter? Some scientists think the eruptions had already weakened life on Earth before the asteroid struck, and that both played a part.",
         words=[("extinction", "when a kind of living thing dies out completely"), ("asteroid", "a rocky object that orbits the Sun"),
-               ("iridium", "a metal that is rare on Earth but common in asteroids"), ("boundary", "the line between two rock layers from different times"),
+               ("iridium", "a metal that is rare in Earth's crust but far more plentiful in many asteroids"), ("boundary", "the line between two rock layers from different times"),
                ("predict", "to say what you expect to find if an idea is true")],
     ),
     "mitochondria": dict(

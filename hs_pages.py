@@ -19,8 +19,8 @@ STRATEGIES = [
      "Reasoning from puzzling evidence to the explanation that best accounts for it.",
      KPG, "A thin dark layer of rock between lighter layers, with a hand for scale",
      "The Cretaceous&ndash;Paleogene boundary. Photo: Federal Highway Administration (public domain).",
-     "Reasoning backward from effects to the explanation that best accounts for them. Abduction is how historical scientists come up with explanations, and how they decide which one is most plausible when the evidence is incomplete. It is often called inference to the best explanation.",
-     "In 1980, the Alvarez team found far too much iridium in a thin clay layer at the level where dinosaur fossils disappear. Iridium is rare in Earth's crust but common in many meteorites. An asteroid impact was proposed because it would make that puzzling evidence make sense, and then it was tested further. Alfred Wegener reasoned the same way when he proposed that continents had drifted, to explain matching fossils and rocks on opposite sides of the ocean.",
+     "Reasoning backward from effects to the explanation that best accounts for them. Abduction is how historical scientists come up with explanations, and how they decide which one is most plausible when the evidence is incomplete. It is often called inference to the best explanation. Philosophers sometimes separate these two jobs: abduction in the narrow sense, as the philosopher Charles Peirce described it, means coming up with a hypothesis, and inference to the best explanation means choosing among hypotheses. Historical scientists do both, often in the same breath.",
+     "In 1980, the Alvarez team found far too much iridium in a thin clay layer at the level where dinosaur fossils disappear. Iridium is rare in Earth's crust but far more concentrated in many meteorites. An asteroid impact was proposed because it would make that puzzling evidence make sense, and then it was tested further. Alfred Wegener reasoned the same way when he proposed that continents had drifted, to explain matching fossils and rocks on opposite sides of the ocean.",
      "Students weigh the hypotheses on the board against all of the evidence and argue for the one that explains the most with the fewest loose ends.",
      "\"Best\" always means best of the explanations considered, given the evidence so far. New traces can change which explanation is best.",
      "Engaging in argument from evidence; constructing explanations",
@@ -30,7 +30,7 @@ STRATEGIES = [
      "{USGS}thumbnails/image/Sidebar2_DrownedForestAlaska-1.jpg",
      "Dead trees standing in a tidal marsh in Alaska",
      "Forest drowned by the 1964 earthquake, Girdwood, Alaska. USGS (public domain).",
-     "Using present-day causes and systems to explain similar events in the past. Geologists have long worked from the principle that \"the present is the key to the past\": today's rivers, deserts, and shorelines help explain ancient rocks, and living animals help paleontologists understand extinct ones.",
+     "Using present-day causes and systems to explain similar events in the past. Geologists have long worked from the principle that \"the present is the key to the past\": today's rivers, deserts, and shorelines help explain ancient rocks, and living animals help paleontologists understand extinct ones. That principle packs together two ideas worth keeping apart. One says the same laws of nature worked in the past as today; the NGSS build it into MS-LS4-1, which asks students to read the fossil record \"under the assumption that natural laws operate today as in the past.\" The other says change has always happened at today's slow rates. Geologists rely on the first. The Channeled Scablands showed that the second isn't always true.",
      "To understand Cascadia, geologists studied the 1964 Alaska earthquake, where they had watched coastal land drop and saltwater kill forests. That told them what traces to look for along the Washington coast. In the Channeled Scablands, ripples in ordinary streams helped geologists recognize giant ripples of gravel, and modern glacial outburst floods in Iceland showed how an ice-dammed lake could empty again and again.",
      "Students use a familiar example from today, then ask where the comparison breaks down.",
      "Every analogy has limits. The past is often strange, with conditions that have no match today, and philosopher Adrian Currie has written a whole book about this problem. The places where an analogy fails are often where the most interesting science is.",
@@ -41,21 +41,21 @@ STRATEGIES = [
      "{USGS}media/images/Sediment%20core%20with%20tsunami%20deposit%20detail%20annotated.png",
      "A sediment core with a labeled sand layer left by a tsunami",
      "Sediment core with a tsunami deposit, Salmon River estuary, Oregon. USGS (public domain).",
-     "Bringing together independent lines of evidence that converge on the same explanation. The term comes from the philosopher William Whewell, who in 1840 described the moment when separate lines of evidence \"jump together.\" It is one of the strongest kinds of support in all of science, because unrelated evidence is very unlikely to agree by coincidence.",
+     "Bringing together independent lines of evidence that converge on the same explanation. The term comes from the philosopher William Whewell, who in 1840 used it for the moment when an explanation built to account for one kind of fact turns out, unexpectedly, to explain a quite different kind: the inferences \"jump together.\" Today the word is often used more broadly, as it is here, for independent lines of evidence converging on one answer. Philosophers also call this convergence or triangulation. It is one of the strongest kinds of support in all of science, because unrelated evidence is very unlikely to agree by coincidence.",
      "The date of the last great Cascadia earthquake rests on drowned forests whose tree rings stop in 1699, buried marsh soils and tsunami sand, written records of a mysterious tsunami in Japan, and oral histories from Indigenous nations of the Pacific Northwest. Plate tectonics won acceptance the same way: matching fossils, rock formations, magnetism recorded in rocks, and seafloor spreading all pointed in one direction.",
      "Students gather separate lines of evidence and map how they converge. An evidence convergence map on the wall, with the explanation in the center and an arrow for each line of evidence, makes the idea visible.",
      "Agreement only counts if the lines of evidence are truly independent. Several traces that all depend on the same assumption are not as strong as they look.",
      "Constructing explanations; analyzing and interpreting data",
      [("cascadia", "The 1700 Cascadia earthquake"), ("dinosaurs", "The end of the dinosaurs")]),
     ("retrodiction", "Retrodiction", "If our explanation is right, what should we find, and where?",
-     "Reasoning from present evidence to past events, and testing that by predicting traces not yet found.",
+     "Testing an explanation of the past by working out what traces it implies, then looking for them.",
      "{WIKI}2/2b/Tiktaalik_roseae_life_restor.jpg",
      "Illustration of Tiktaalik, a fish with sturdy fins, resting in shallow water",
      "Tiktaalik roseae. Illustration: Zina Deretsky, National Science Foundation (public domain).",
-     "Inferring past events from present evidence. A retrodiction is, in effect, a prediction about the past: if a hypothesis about what happened is right, then certain traces should exist, and scientists can go and look for them.",
+     "Testing an explanation of the past by asking what else it implies. A retrodiction is, in effect, a prediction about the past: if a hypothesis about what happened is right, then certain traces should exist, and scientists can go and look for them. (Some writers use the word more broadly, for any inference from present evidence to past events. On this site it means this testing step.)",
      "If an asteroid killed the dinosaurs, there should be a crater of the right age. In 1991, scientists identified the buried Chicxulub crater on Mexico's Yucat&aacute;n Peninsula. In the early 2000s, paleontologists reasoned that the move from fish to four-legged animals happened in shallow fresh water within a certain window of time. They searched rocks of the right age and type in the Canadian Arctic and found <em>Tiktaalik</em>, a fish with wrist bones.",
      "Before showing more evidence, ask students what else they would expect to find if an explanation were true, and where they would look.",
-     "Retrodiction is not the same as the prediction students know from experiments. Experimental science is judged largely by how well it predicts what will happen; historical science is judged by how well it explains what did happen. A successful retrodiction strengthens an explanation but doesn't prove it, and a failed search may only mean the traces were erased or haven't been found yet.",
+     "Retrodiction is not the same as the prediction students know from experiments, which is about what will happen when the conditions are set up again. Here the event is already over; what gets predicted is what its traces will show. A successful retrodiction strengthens an explanation but doesn't prove it, and a failed search may only mean the traces were erased or haven't been found yet.",
      "Asking questions; analyzing and interpreting data",
      [("dinosaurs", "The end of the dinosaurs"), ("scablands", "The Channeled Scablands"), ("mitochondria", "The origin of mitochondria")]),
     ("narrative", "Narrative reasoning", "Can we tell one story that fits every piece, in the right order?",
@@ -65,7 +65,7 @@ STRATEGIES = [
      "Constructing a coherent, causally sensible story of past events that brings many pieces of evidence together. Narrative reasoning combines the other strategies into an account of what happened, in what order, and why.",
      "The origin of mitochondria is a story: a large cell took in a bacterium, the bacterium survived inside it, and over many generations the two came to depend on each other. Each step has to be possible on its own, and the whole sequence has to account for every trace. In the Cascadia case, Japanese tsunami records, ghost forests, tree rings, tsunami sand, and Indigenous oral histories came together into one account of a great earthquake on a single winter night.",
      "Students place evidence from very different sources on a shared timeline and build one story that accounts for all of it. \"Because...\" is the key word: each link needs a trace behind it.",
-     "A good story can feel more convincing than its evidence warrants. This strategy also raises the question of whose records count as evidence. Indigenous oral histories of the Cascadia earthquake were dismissed as myth for generations, until the geologic evidence caught up with them.",
+     "A good story can feel more convincing than its evidence warrants. This strategy also raises the question of whose records count as evidence. Indigenous oral histories of the Cascadia earthquake were dismissed as myth for generations, and were taken seriously only once they matched the geology. That pattern is itself worth discussing with students.",
      "Obtaining, evaluating, and communicating information",
      [("mitochondria", "The origin of mitochondria"), ("cascadia", "The 1700 Cascadia earthquake")]),
     ("models", "Model-based inference", "What model connects this trace to what it tells us, and how do we know the model works?",
@@ -168,11 +168,11 @@ def what_are(page):
 
   <h2>“But you can’t test the past!”</h2>
   <p>This is one of the most common objections to the historical sciences, and one of the most misunderstood. Historical scientists can’t rerun the past, but they test their ideas all the time.</p>
-  <p><strong>They predict evidence no one has found yet.</strong> If an explanation is right, there should be traces we haven’t seen. After the asteroid impact hypothesis was proposed in 1980, scientists reasoned that a huge crater of the right age must exist somewhere. In 1991, they identified it: the Chicxulub crater, buried beneath Mexico’s Yucat&aacute;n Peninsula.</p>
+  <p><strong>They predict evidence no one has found yet.</strong> If an explanation is right, there should be traces we haven’t seen. After the asteroid impact hypothesis was proposed in 1980, scientists reasoned that a huge crater of the right age must exist somewhere. In 1991, they identified it: the Chicxulub crater, buried beneath Mexico’s Yucat&aacute;n Peninsula. Oil-company geophysicists had detected the buried structure years earlier, but it became evidence about the dinosaurs only once the impact hypothesis gave it a meaning.</p>
   {figure(CHICXULUB, "Shaded relief map of the Yucatan Peninsula with a faint curved trough marking the buried crater rim", "The rim of the buried Chicxulub crater shows up as a faint curved trough on the Yucat&aacute;n Peninsula. NASA/JPL (public domain).")}
   <p><strong>They look for a smoking gun.</strong> Some traces can only be explained by one hypothesis. Finding one can settle a debate.</p>
   <p><strong>They demand consilience.</strong> A single piece of evidence might mislead. But when fossils, rock layers, DNA, and radiometric dating all tell the same story, the explanation becomes extremely hard to doubt.</p>
-  <p><strong>They keep finding new ways to read old traces.</strong> In 1950, no one could read DNA or search for coesite, a mineral that hadn&rsquo;t yet been made in a lab. Both later became key evidence in cases on this site. Some scientists have argued that certain questions about the past can never be answered. Philosopher Adrian Currie calls that a bad bet: historical scientists keep inventing tools that pull new evidence out of old remains, and some clues only become meaningful once an earlier hypothesis points to them.</p>
+  <p><strong>They keep finding new ways to read old traces.</strong> In 1950, no one could read DNA or search for coesite, a mineral that hadn&rsquo;t yet been made in a lab. Both later became key evidence in cases on this site. Some philosophers of science, notably Derek Turner, have argued that certain questions about the past can never be answered. Philosopher Adrian Currie calls that a bad bet: historical scientists keep inventing tools that pull new evidence out of old remains, and some clues only become meaningful once an earlier hypothesis points to them.</p>
   <p>Historical science doesn’t produce weaker knowledge than experimental science. It produces knowledge in a different way, and some of its conclusions, like the age of Earth or the shared ancestry of living things, are among the best-supported ideas in science. For ways to respond when students push back, see <a href="{{r}}pushback.html">When students push back</a>.</p>
 
   <h2>It’s already in your standards</h2>
@@ -198,9 +198,10 @@ def what_are(page):
     <li>Currie, A. (2018). <em>Rock, bone, and ruin: An optimist's guide to the historical sciences.</em> MIT Press.</li>
     <li>England, P., Molnar, P., &amp; Richter, F. (2007). John Perry's neglected critique of Kelvin's age for the Earth: A missed opportunity in geodynamics. <em>GSA Today, 17</em>(1), 4&ndash;9.</li>
     <li>Gray, R. (2014). The distinction between experimental and historical sciences as a framework for improving classroom inquiry. <em>Science Education, 98</em>(2), 327&ndash;341.</li>
-    <li>Gray, R. E. (2025). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education.</em></li>
+    <li>Gray, R. E. (2026). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education, 35</em>(4), 997&ndash;1016.</li>
     <li>Gray, R. E. (2026). Beyond representation: Epistemic justice in science education through the historical sciences and Indigenous knowledge. <em>Science &amp; Education.</em></li>
     <li>NGSS Lead States. (2013). <em>Next Generation Science Standards: For states, by states.</em> National Academies Press.</li>
+    <li>Turner, D. (2007). <em>Making prehistory: Historical science and the scientific realism debate.</em> Cambridge University Press.</li>
   </ul>
   <p>More on the <a href="{{r}}reading.html">Books and articles</a> page.</p>
 </div>
@@ -229,7 +230,7 @@ def toolkit(page):
 </div>
 <div class="prose">
   <p>Most science classrooms use the language of experiments: hypotheses, variables, controls. Those ideas matter in historical science too, but they aren’t enough to describe how historical scientists actually build knowledge. These seven strategies fill the gap. Each has a proper name, a plain description, and a question students can learn to ask themselves.</p>
-  <p>The names matter. A student who has a word for retrodiction is more likely to notice it in a news story about a new fossil. Students learn words like <em>photosynthesis</em> and <em>precipitation</em> every week. They can learn these too.</p>
+  <p>The names matter. A student who has a word for retrodiction is more likely to notice it in a news story about a new fossil. Students learn words like <em>photosynthesis</em> and <em>precipitation</em> every week. They can learn these too. Short definitions are in the <a href="{{r}}glossary.html">glossary</a>.</p>
   <h2>Strategies, not steps</h2>
   <p>These are not a new version of “the scientific method,” and they aren’t meant to be done in order. They overlap, and historical scientists use them together. A single investigation might weigh several hypotheses, borrow an analogy from the present, and test a retrodiction, all at once. That is why philosopher Adrian Currie calls historical scientists “methodological omnivores.” For more on where the five-step method came from, see <a href="{{r}}scientific-method.html">What about “the scientific method”?</a></p>
   <p>Each strategy has its own page, with examples from science, classroom ideas, sentence starters for students, and how it shows up in every case.</p>
@@ -251,12 +252,12 @@ def toolkit(page):
   <aside class="callout" id="smoking-guns">
     <h3>Smoking guns: when one trace settles it</h3>
     <p>Abduction usually works by weighing many traces, most of which fit more than one explanation. Sometimes a single trace does the work. Philosopher Carol Cleland calls this a smoking gun: a trace that clearly singles out one hypothesis as the best explanation. Coesite plays this role at Meteor Crater, and iridium and shocked quartz did in the dinosaur debate.</p>
-    <p>A smoking gun is only as good as what we know about how the trace forms. Coesite counted because lab work had already shown that it needs extreme pressure.</p>
+    <p>A smoking gun is only as good as what we know about how the trace forms. Coesite counted because lab work had already shown that it needs extreme pressure. Even then, context matters: coesite also forms deep inside the Earth, where one plate dives beneath another. At Meteor Crater it pointed to an impact because it turned up in sandstone at the surface.</p>
   </aside>
   <aside class="callout" id="scaffolding">
     <h3>Scaffolding: clues that only matter later</h3>
     <p>Some evidence means nothing until an earlier idea is in place. Philosopher Adrian Currie calls this <strong>investigative scaffolding</strong>. His example is Australia&rsquo;s extinct &ldquo;marsupial lion.&rdquo; Comparing its limb bones with living mammals left two possibilities: a runner like the Tasmanian devil or a climber like the koala. Only then did its size become evidence, because an animal that heavy can&rsquo;t climb the way a koala does.</p>
-    <p>The cases on this site are full of scaffolds. Japanese records of a 1700 tsunami became evidence about Cascadia only after geologists found signs of a sudden great earthquake there. A whale ankle bone mattered once the question was which of two family trees was right. Searching for coesite made sense only once an impact was a serious idea. This is one reason to release evidence in rounds: students feel a clue snap into place once they have a hypothesis that needs it.</p>
+    <p>The cases on this site are full of scaffolds. Japanese records of a 1700 tsunami became evidence about Cascadia only after geologists found signs of a sudden great earthquake there. A whale ankle bone mattered once the question was which of two family trees was right. Searching for coesite made sense only once an impact was a serious idea. And the Chicxulub crater had been spotted by oil-company geophysicists Glen Penfield and Antonio Camargo around 1980, but no one tied it to the end of the dinosaurs until 1991. This is one reason to release evidence in rounds: students feel a clue snap into place once they have a hypothesis that needs it.</p>
   </aside>
 
   <h2>One case, seven strategies</h2>
@@ -286,7 +287,7 @@ def toolkit(page):
     <li>Currie, A. M. (2026). <em>The science of lost worlds.</em> University of Calgary Press.</li>
     <li>Daeschler, E. B., Shubin, N. H., &amp; Jenkins, F. A., Jr. (2006). A Devonian tetrapod-like fish and the evolution of the tetrapod body plan. <em>Nature, 440</em>, 757&ndash;763.</li>
     <li>Gray, R. (2014). The distinction between experimental and historical sciences as a framework for improving classroom inquiry. <em>Science Education, 98</em>(2), 327&ndash;341.</li>
-    <li>Gray, R. E. (2025). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education.</em></li>
+    <li>Gray, R. E. (2026). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education, 35</em>(4), 997&ndash;1016.</li>
     <li>Hildebrand, A. R., et al. (1991). Chicxulub crater: A possible Cretaceous/Tertiary boundary impact crater on the Yucat&aacute;n Peninsula, Mexico. <em>Geology, 19</em>(9), 867&ndash;871.</li>
     <li>Whewell, W. (1840). <em>The philosophy of the inductive sciences, founded upon their history.</em> John W. Parker.</li>
   </ul>

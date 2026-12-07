@@ -133,7 +133,7 @@ TRACES = [  # alt, credit, question, reveal paragraphs, link label
     ("Una mano junto a una capa delgada y clara de roca entre capas m&aacute;s oscuras",
      "Una capa l&iacute;mite delgada en un corte de carretera, con una mano como escala. Federal Highway Administration (dominio p&uacute;blico).",
      "&iquest;Por qu&eacute; hay una capa delgada de roca diferente entre las capas m&aacute;s gruesas? &iquest;Qu&eacute; podr&iacute;a formar una sola capa delgada como esta?",
-     ["Este es el l&iacute;mite entre los per&iacute;odos Cret&aacute;cico y Pale&oacute;geno, hace 66 millones de a&ntilde;os, cuando desaparecieron los dinosaurios (excepto las aves). La arcilla delgada contiene cantidades poco comunes de iridio, un elemento escaso en la superficie de la Tierra pero com&uacute;n en los asteroides.",
+     ["Este es el l&iacute;mite entre los per&iacute;odos Cret&aacute;cico y Pale&oacute;geno, hace 66 millones de a&ntilde;os, cuando desaparecieron los dinosaurios (excepto las aves). La arcilla delgada contiene cantidades poco comunes de iridio, un elemento escaso en la corteza terrestre pero mucho m&aacute;s abundante en muchos asteroides.",
       "La misma capa se encuentra en todo el mundo. Junto con el cuarzo de impacto, las cuentas vidriosas de roca fundida y el cr&aacute;ter enterrado de Chicxulub en M&eacute;xico, apunta al impacto de un asteroide."],
      "El caso del fin de los dinosaurios"),
     ("Una secci&oacute;n de un n&uacute;cleo de hielo iluminada, con bandas claras y oscuras",

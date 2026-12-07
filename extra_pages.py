@@ -39,7 +39,7 @@ def start_here(page):
     <li>
       <h2>Get the big idea <span class="time">10 minutes</span></h2>
       <p>Some sciences answer questions with experiments. Others, like geology, paleontology, evolutionary biology, and astronomy, also reconstruct events no one saw, from the traces those events left behind. That reasoning is just as rigorous, but students rarely see it named.</p>
-      <p>Read <a href="{r}historical-sciences.html">What are the historical sciences?</a> Then skim the <a href="{r}toolkit.html">reasoning toolkit</a>: seven strategies, each with a question students can learn to ask, such as &ldquo;What else could explain this?&rdquo;</p>
+      <p>Read <a href="{r}historical-sciences.html">What are the historical sciences?</a> Then skim the <a href="{r}toolkit.html">reasoning toolkit</a>: seven strategies, each with a question students can learn to ask, such as &ldquo;What else could explain this?&rdquo; New words are in the <a href="{r}glossary.html">glossary</a>.</p>
     </li>
     <li>
       <h2>Pick your first case <span class="time">10 minutes</span></h2>
@@ -152,7 +152,7 @@ def research(page):
   <h3>How teachers argue in each kind of science (2014)</h3>
   <p>Gray and Kang (2014) observed four experienced high school teachers through units on experimental topics and units on historical topics, and analyzed the arguments they presented to students. The arguments were fairly simple in structure, but they reflected the two different modes of inquiry in recognizable ways. That suggests teachers already have a starting point, and that making the difference explicit could help students reason more like scientists in each mode.</p>
   <h3>The reasoning strategies (2025)</h3>
-  <p>Using the history of endosymbiotic theory, the idea that mitochondria were once free-living bacteria, Gray (2025) describes the reasoning strategies historical scientists use, such as retrodiction, consilience of evidence, and multiple working hypotheses. These are the strategies in the toolkit and in every case's &ldquo;Reasoning strategies&rdquo; section. The <a href="{r}cases/mitochondria.html">mitochondria case</a> comes from this paper.</p>
+  <p>Using the history of endosymbiotic theory, the idea that mitochondria were once free-living bacteria, Gray (2026) describes the reasoning strategies historical scientists use, such as retrodiction, consilience of evidence, and multiple working hypotheses. These are the strategies in the toolkit and in every case's &ldquo;Reasoning strategies&rdquo; section. The <a href="{r}cases/mitochondria.html">mitochondria case</a> comes from this paper.</p>
   <h3>Historical sciences and Indigenous knowledge (2026)</h3>
   <p>Gray (2026) connects the historical sciences with Indigenous knowledge and epistemic justice, the question of whose ways of knowing count as knowledge. Oral histories, like those about the Cascadia earthquake and the eruption that formed Crater Lake, are records of the past in their own right. See <a href="{r}many-ways.html">Many ways of knowing the past</a>.</p>
 
@@ -176,7 +176,7 @@ def research(page):
     <li>Currie, A. (2018). <em>Rock, bone, and ruin: An optimist's guide to the historical sciences.</em> MIT Press.</li>
     <li>Gray, R. (2014). The distinction between experimental and historical sciences as a framework for improving classroom inquiry. <em>Science Education, 98</em>(2), 327&ndash;341. <a href="https://doi.org/10.1002/sce.21098">doi.org/10.1002/sce.21098</a></li>
     <li>Gray, R., &amp; Kang, N.-H. (2014). The structure of scientific arguments by secondary science teachers: Comparison of experimental and historical science topics. <em>International Journal of Science Education, 36</em>(1), 46&ndash;65. <a href="https://doi.org/10.1080/09500693.2012.715779">doi.org/10.1080/09500693.2012.715779</a></li>
-    <li>Gray, R. E. (2025). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education, 35</em>(4), 997&ndash;1016. <a href="https://doi.org/10.1007/s11191-025-00664-x">doi.org/10.1007/s11191-025-00664-x</a></li>
+    <li>Gray, R. E. (2026). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education, 35</em>(4), 997&ndash;1016. <a href="https://doi.org/10.1007/s11191-025-00664-x">doi.org/10.1007/s11191-025-00664-x</a></li>
     <li>Gray, R. E. (2026). Beyond representation: Epistemic justice in science education through the historical sciences and Indigenous knowledge. <em>Science &amp; Education.</em> <a href="https://doi.org/10.1007/s11191-026-00728-6">doi.org/10.1007/s11191-026-00728-6</a></li>
     <li>National Research Council. (2012). <em>A framework for K&ndash;12 science education: Practices, crosscutting concepts, and core ideas.</em> National Academies Press.</li>
   </ul>
@@ -241,7 +241,56 @@ def professional_learning(page):
 """, section="about.html", description="Workshops and professional learning on teaching the historical sciences for K-12 science teachers, coaches, and districts, plus a free four-meeting plan for teacher groups.")
 
 
+
+# ------------------------------------------------------------------ glossary
+
+GLOSSARY = [
+    ("Abduction", "Reasoning from puzzling evidence to the explanation that best accounts for it. Philosophers sometimes reserve the word for coming up with a hypothesis, and call choosing among hypotheses <em>inference to the best explanation</em>.", "toolkit/abduction.html"),
+    ("Assumption", "Something taken as true in order to reason from a trace to a conclusion, such as how fast a clock ticks or how a mineral forms. Many wrong turns in the cases on this site came from an assumption, not from bad evidence.", None),
+    ("Consilience of evidence", "Independent lines of evidence, from different methods or fields, pointing to the same answer. The word comes from William Whewell (1840). Agreement counts only if the lines are truly independent.", "toolkit/consilience.html"),
+    ("Convergence map", "A diagram with an explanation in the center and an arrow for each line of evidence that supports it. A good way to ask which arrows are strongest and which depend on each other.", "templates.html"),
+    ("Experimental science", "Science that tests ideas by setting up conditions and making something happen, again and again, while controlling other variables.", "historical-sciences.html"),
+    ("Half-life", "The time it takes for half of the atoms of a radioactive element to decay into another element. Uranium-238&rsquo;s half-life is about 4.5 billion years; carbon-14&rsquo;s is about 5,730 years.", "cases/age-of-earth.html"),
+    ("Historical science", "Science that explains what we observe today by working out the particular past events that caused it, from the traces those events left. Geology, paleontology, evolutionary biology, cosmology, and archaeology all do this.", "historical-sciences.html"),
+    ("Hypothesis", "A proposed explanation that can be checked against evidence. In the historical sciences, a hypothesis is usually about what happened and why.", None),
+    ("Inference", "A conclusion reached by reasoning from evidence, rather than seen directly. &ldquo;The land dropped suddenly&rdquo; is an inference; &ldquo;the soil is buried under tidal mud&rdquo; is an observation.", None),
+    ("Investigative scaffolding", "Philosopher Adrian Currie&rsquo;s term for earlier findings that make later clues meaningful. A clue can mean nothing until a hypothesis gives it a job to do.", "toolkit.html#scaffolding"),
+    ("Methodological omnivore", "Currie&rsquo;s description of historical scientists: they use whatever tools help, from fieldwork and lab experiments to computer models and comparisons with living things.", "toolkit.html"),
+    ("Model", "A simplified account of how something works or how a trace formed, used to reason, calculate, and test. A drawing, a physical model, an equation, and a computer simulation can all be models.", "toolkit/models.html"),
+    ("Model-based inference", "Using models to connect traces to the past events that made them, and checking that the models work.", "toolkit/models.html"),
+    ("Multiple working hypotheses", "Keeping several explanations in play and testing them against each other, instead of committing early to a favorite. Described by geologist T. C. Chamberlin in 1890.", "toolkit/hypotheses.html"),
+    ("Narrative reasoning", "Building one coherent, causally sensible story that fits every piece of evidence in the right order.", "toolkit/narrative.html"),
+    ("Observation", "What can be seen or measured directly, such as a layer of sand or a tree ring. Students often offer a conclusion as if it were an observation.", None),
+    ("Oral history", "Knowledge about the past passed down by speaking, story, and song. Many Indigenous oral histories record real events, such as the 1700 Cascadia earthquake.", "many-ways.html"),
+    ("Proxy", "A trace that stands in for something no one measured at the time, such as air bubbles in ice standing in for ancient air, or tree-ring width standing in for past rainfall.", "toolkit/models.html"),
+    ("Reasoning from analogy", "Using processes we can observe today to understand similar events in the past, while asking where the comparison breaks down.", "toolkit/analogy.html"),
+    ("Retrodiction", "Testing an explanation of the past by working out what traces it implies, then looking for them. Some writers use the word for any inference from the present to the past.", "toolkit/retrodiction.html"),
+    ("Smoking gun", "Philosopher Carol Cleland&rsquo;s term for a trace that clearly singles out one hypothesis, such as coesite at Meteor Crater. A smoking gun is only as good as what we know about how the trace forms.", "toolkit.html#smoking-guns"),
+    ("Theory", "In science, a well-tested explanation that ties many observations together, such as plate tectonics or evolution. Not a hunch.", "pushback.html"),
+    ("Trace", "Anything a past event left behind that we can study today: a fossil, a rock layer, a crater, a chemical signature, a written record.", "historical-sciences.html"),
+    ("Uniformitarianism", "The principle that &ldquo;the present is the key to the past.&rdquo; It packs together two ideas: that the same laws of nature worked in the past (which geologists rely on), and that change always happened at today&rsquo;s slow rates (which the Channeled Scablands showed isn&rsquo;t always true).", "cases/scablands.html"),
+]
+
+
+def glossary(page):
+    items = ""
+    for term, text, link in GLOSSARY:
+        more = f' <a href="{{r}}{link}">More</a>' if link else ""
+        items += f'\n    <dt id="{term.lower().replace(" ", "-")}">{term}</dt>\n    <dd>{text}{more}</dd>'
+    page("glossary.html", "Glossary | Teaching the Historical Sciences", f"""
+<div class="case-head">
+  <h1>Glossary</h1>
+  <p class="dek">The words this site uses for reasoning about the past, in plain language.</p>
+</div>
+<div class="prose">
+  <dl class="glossary">{items}
+  </dl>
+</div>
+""", description="Plain-language definitions of the terms used on this site: retrodiction, consilience, abduction, smoking gun, trace, proxy, and more.")
+
+
 def build(page):
+    glossary(page)
     professional_learning(page)
     start_here(page)
     units(page)

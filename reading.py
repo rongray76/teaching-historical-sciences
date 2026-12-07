@@ -81,7 +81,7 @@ ARTICLES = [
         ("Gray, R., &amp; Kang, N. H. (2014). The structure of scientific arguments by secondary science teachers: Comparison of experimental and historical science topics. <em>International Journal of Science Education, 36</em>(1), 46&ndash;65.",
          "A study of four high school teachers showing how classroom arguments differed between experimental and historical topics.",
          "https://doi.org/10.1080/09500693.2012.715779", "Journal page", False),
-        ("Gray, R. E. (2025). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education, 35</em>(4), 997&ndash;1016.",
+        ("Gray, R. E. (2026). Reconstructing the past: Scientific reasoning in the historical sciences through the lens of endosymbiotic theory. <em>Science &amp; Education, 35</em>(4), 997&ndash;1016.",
          "The reasoning strategies used throughout this site, from retrodiction to multiple working hypotheses, traced through the history of the idea that mitochondria were once bacteria. Pairs with the <a href=\"{r}cases/mitochondria.html\">mitochondria case</a>.",
          "https://doi.org/10.1007/s11191-025-00664-x", "Journal page", False),
         ("Gray, R. E. (2026). Beyond representation: Epistemic justice in science education through the historical sciences and Indigenous knowledge. <em>Science &amp; Education.</em>",

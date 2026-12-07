@@ -32,10 +32,10 @@ CARDS = {
         ("Quasars (1960s)", "Quasars are extremely bright objects found only very far away, which means only in the distant past. None are nearby.", "What does it mean if something was common long ago but is missing today?"),
         ("Helium everywhere", "About a quarter of ordinary matter, by mass, is helium, even in very old stars. Stars make helium, but not nearly that much.", "Where could all that helium have come from?"),
         ("A hiss from every direction (1965)", "An antenna picked up a faint microwave signal, about 3 degrees above absolute zero, coming equally from every direction in every season.", "What could produce a signal that comes from everywhere at once?"),
-        ("A perfect curve (1990)", "A satellite measured the glow's spectrum. It almost exactly matched the light from a glowing object at one temperature: 2.725 kelvins.", "What kind of source gives off light with exactly this pattern?"),
+        ("A perfect curve (1990)", "A satellite measured the glow's spectrum. It almost exactly matched the light from a glowing object at one temperature: about 2.73 kelvins.", "What kind of source gives off light with exactly this pattern?"),
     ]),
     "age-of-earth": ("How old is the Earth?", [
-        ("A meteorite from Meteor Crater", "Iron meteorites hold almost no uranium, so the lead inside them hasn't changed since the solar system formed.", "Why would a space rock tell us about the Earth? What must we assume?"),
+        ("A meteorite from Meteor Crater", "Small nodules of iron sulfide inside iron meteorites hold almost no uranium, so their lead hasn't changed since the solar system formed.", "Why would a space rock tell us about the Earth? What must we assume?"),
         ("Two uranium clocks", "Uranium-238 decays to lead-206 (half-life about 4.5 billion years). Uranium-235 decays to lead-207 (about 700 million years).", "How could two clocks ticking at different rates tell time together?"),
         ("Lead everywhere", "Patterson's samples showed far too much lead. It was in the air, the dust, the glassware, and even his hair.", "What would extra lead do to an age measurement? How could you keep it out?"),
         ("Meteorites on one line", "Lead from iron and stony meteorites fell on one straight line, giving an age of about 4.55 billion years.", "What does it mean that very different meteorites give the same age?"),
@@ -64,7 +64,7 @@ CARDS = {
     "dinosaurs": ("The end of the dinosaurs", [
         ("Disappearing fossils", "In rock layers around the world, fossils of non-bird dinosaurs, ammonites, and many other groups stop at the same level, 66 million years ago.", "What kinds of events could affect life all over the world at once?"),
         ("A thin clay layer", "At that same level, in rocks around the world, there is a thin layer of clay, in places about as thick as a finger.", "What does a thin layer found everywhere suggest about how fast it formed?"),
-        ("Iridium", "The clay contains far more of the element iridium than the rocks above and below it. Iridium is rare in Earth's crust but common in asteroids.", "Where could all that iridium have come from?"),
+        ("Iridium", "The clay contains far more of the element iridium than the rocks above and below it. Iridium is rare in Earth's crust but far more concentrated in many asteroids.", "Where could all that iridium have come from?"),
         ("Shocked quartz", "Grains of quartz in the boundary layer have sets of microscopic lines that form only under extreme pressure.", "What kind of event creates pressures that high?"),
         ("Glass spherules", "The boundary layer contains tiny beads of glass, made of rock that melted, splashed, and cooled.", "What could melt rock and throw it into the air?"),
         ("A buried crater", "Beneath Mexico's Yucat&aacute;n Peninsula lies a buried crater about 180 km across, the same age as the boundary layer.", "How does this fit with the other evidence?"),

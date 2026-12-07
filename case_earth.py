@@ -103,7 +103,7 @@ def build(page):
 
     <h2>The traces</h2>
     <ul>
-      <li><strong>A meteorite from Meteor Crater.</strong> Iron fragments of the Canyon Diablo meteorite, which made Meteor Crater about 50,000 years ago. Iron meteorites hold almost no uranium, so the lead in them has not changed since the solar system formed. It is a sample of starting lead.</li>
+      <li><strong>A meteorite from Meteor Crater.</strong> Iron fragments of the Canyon Diablo meteorite, which made Meteor Crater about 50,000 years ago. Patterson used small nodules of iron sulfide, called troilite, from inside the iron. Troilite holds almost no uranium, so the lead in it has not changed since the solar system formed. It is a sample of starting lead.</li>
       <li><strong>Two uranium clocks.</strong> Uranium-238 slowly decays into lead-206, with a half-life of about 4.5 billion years. Uranium-235 decays into lead-207 much faster, with a half-life of about 700 million years. The two clocks tick at different rates, so the mix of lead they leave behind records how much time has passed.</li>
       <li><strong>Lead everywhere.</strong> Patterson&rsquo;s samples kept showing far more lead than they should. Lead was in the air, the dust, the glassware, the chemicals, and even his own hair.</li>
       <li><strong>Lead from stony meteorites.</strong> Stony meteorites contain uranium, so their lead had picked up extra lead-206 and lead-207 over time. Plotted together with the iron meteorite, the samples fell on a single straight line, and the slope of that line gave their age.</li>

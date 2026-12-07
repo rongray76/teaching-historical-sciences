@@ -9,7 +9,7 @@ STRONG = {
         ["Chooses one giant earthquake, followed by a tsunami.",
          "Uses the sharp change from soil to tidal mud, and plants buried still rooted, as signs that the land dropped suddenly, not slowly.",
          "Uses the sand sheets on top of the buried soils as signs of a tsunami.",
-         "Uses timing to show it was one event: tree rings in the ghost forests, the Japanese records of a tsunami in January 1700 with no earthquake felt in Japan, and turbidites along the whole coast.",
+         "Uses timing to show it was one event: tree rings in the ghost forests, the Japanese records of a tsunami in January 1700 with no earthquake felt in Japan, and buried soils of the same age at estuaries along hundreds of miles of coast.",
          "Explains why the others fit less well: slow sinking can&rsquo;t kill a forest all at once, and several smaller earthquakes don&rsquo;t fit one date along hundreds of miles of coast.",
          "Treats Indigenous oral histories as evidence that agrees with the rest."],
         ["Listing clues without saying what each one shows (&ldquo;the trees died&rdquo;).",
@@ -68,7 +68,7 @@ STRONG = {
          "Leaning on one clue, such as limb buds in embryos, which show whales had legged ancestors but not which ones."]),
     "dinosaurs": (
         ["Chooses an asteroid impact.",
-         "Uses the iridium in the thin clay layer found worldwide: iridium is rare in Earth&rsquo;s crust but common in asteroids.",
+         "Uses the iridium in the thin clay layer found worldwide: iridium is rare in Earth&rsquo;s crust but far more concentrated in many asteroids.",
          "Uses shocked quartz and glass spherules as signs of an impact.",
          "Uses the buried crater of the right size and age as the deciding clue.",
          "Uses the fossils stopping at the same level worldwide as a sign of a sudden event.",
