@@ -40,3 +40,7 @@ https://upload.wikimedia.org/wikipedia/commons/b/b4/Thylacoleo_carnifex_skull.jp
 https://upload.wikimedia.org/wikipedia/commons/0/06/Thylacoleo_skeleton_diagram.tiff	wiki-thylacoleo-skeleton-wells-camens.jpg
 https://upload.wikimedia.org/wikipedia/commons/3/33/Thylacoleo_BW.jpg	wiki-thylacoleo-tamura.jpg
 https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fsrep21372/MediaObjects/41598_2016_Article_BFsrep21372_Fig2_HTML.jpg	srep21372-fig2-claw-marks.jpg
+https://upload.wikimedia.org/wikipedia/commons/b/bb/Dinosaur_Tracks_Tuba_City_AZ.jpg	wiki-dinosaur-tracks-tuba-city-az.jpg
+https://upload.wikimedia.org/wikipedia/commons/5/56/Lark_Quarry_Dinosaur_Trackways_footprints.jpg	wiki-lark-quarry-dinosaur-trackways-footprints.jpg
+https://upload.wikimedia.org/wikipedia/commons/4/42/Tree_rings.jpg	wiki-tree-rings.jpg
+https://upload.wikimedia.org/wikipedia/commons/5/54/Procyon_lotor_tracks_in_mud.jpg	wiki-procyon-lotor-tracks-in-mud.jpg
