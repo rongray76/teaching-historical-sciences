@@ -1089,3 +1089,12 @@ html[lang="es"] .model-round .mr-prompt { min-height: 4.2em; }
 }
 .sheet-table.wide-first th:first-child { width: 36%; }
 @media print { .cut-card img { height: 1.15in; } .cut-cards { gap: 0.22in; } }
+
+/* ---------- About page photo ---------- */
+.about-photo { float: right; width: 240px; margin: 0.3rem 0 1rem 1.5rem; }
+.about-photo img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.about-who { display: flow-root; }
+@media (max-width: 600px) {
+  .about-photo { float: none; width: 100%; max-width: 320px; margin: 0 auto 1rem; }
+}
+@media print { .about-photo { width: 160px; } }
