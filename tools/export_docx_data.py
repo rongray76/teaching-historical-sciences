@@ -323,4 +323,58 @@ es_doc(5, [ES_NAME, H1(B["title"]),
            P(f"<strong>{B['other']}</strong>"), LINES(2),
            P(f"<strong>{B['best']}</strong>"), LINES(4)])
 
+# ------------------------------------------------------------------ Grades K-5 student sheets (elementary_content.py)
+import elementary_content as ec  # noqa: E402
+
+FOOT_EN_K5 = "Teaching the Historical Sciences · teachingthehistoricalsciences.com · Free to copy and adapt for noncommercial use (CC BY-NC 4.0)"
+FOOT_ES_K5 = _html.unescape(re.sub("<[^>]+>", "", es.FOOT))
+
+
+def _k5(x, lang):
+    return (x[1] if lang == "es" else x[0]) if isinstance(x, tuple) else x
+
+
+def _k5_blocks(blocks, lang, width=6.9):
+    out = []
+    for b in blocks:
+        k = b[0]
+        if k == "p":
+            out.append(P(_k5(b[1], lang)))
+        elif k == "q":
+            out.append(P(f"<strong>{_k5(b[1], lang)}</strong>"))
+        elif k == "lines":
+            out.append(LINES(b[1], 0.36))
+        elif k == "box":
+            out.append({"t": "box", "h": b[1], "label": runs(_k5(b[2], lang))})
+        elif k == "img":
+            url, alt, alt_es, cr_en, cr_es = ec.IMG[b[1]]
+            out.append(IMG(url, width, maxh=b[2], caption=cr_es if lang == "es" else cr_en))
+        elif k == "row":
+            out.append(GRID([_k5_blocks(b[1], lang, 3.2), _k5_blocks(b[2], lang, 3.2)], cols=2, dashed=False))
+        elif k == "table":
+            n = len(b[1])
+            widths = [36] + [round(64 / (n - 1))] * (n - 1) if n > 2 else [50, 50]
+            out.append(TABLE([_k5(h, lang) for h in b[1]], [[_k5(c, lang) for c in r] for r in b[2]], widths, minh=b[3]))
+    return out
+
+
+for a in ec.ACTIVITIES:
+    for lang in ("en", "es"):
+        name = {"t": "nameline", "name": "Nombre", "date": "Fecha"} if lang == "es" else NAMELINE
+        title = a["title_es"] if lang == "es" else a["title"]
+        b = [name, H1(title)] + _k5_blocks([x for x in a["sheet"] if x[0] != "cards"], lang)
+        cards = next((x[1] for x in a["sheet"] if x[0] == "cards"), None)
+        if cards:
+            cells = []
+            for key, head, text in cards:
+                cell = [IMG(ec.IMG[key][0], 3.0, maxh=1.3)] if key else []
+                cell += [P(f"<strong>{_k5(head, lang)}</strong>"), P(_k5(text, lang), style="card")]
+                cells.append(cell)
+            b += [BREAK, H2(("Tarjetas: " if lang == "es" else "Cards: ") + title),
+                  P("Recorta por las l&iacute;neas punteadas." if lang == "es" else "Cut along the dashed lines.", style="small"),
+                  GRID(cells, cols=2, dashed=True),
+                  P(" ".join(ec.IMG[k][4 if lang == "es" else 3] for k, _h, _t in cards if k), style="small")]
+        doc(f"elementary-{a['slug']}{'-es' if lang == 'es' else ''}.docx", title, b, lang=lang,
+            foot=FOOT_ES_K5 if lang == "es" else FOOT_EN_K5)
+
 json.dump(DOCS, sys.stdout)

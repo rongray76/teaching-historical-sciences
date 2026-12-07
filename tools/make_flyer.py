@@ -95,7 +95,7 @@ ul.tk .n {{ font-family: var(--font-head); font-weight: 700; font-size: 8.5pt; c
 <div class="top">
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true">{mark}</svg><span class="t"><small>Teaching the</small><b>Historical Sciences</b></span></div>
   <h1>How can we know what happened when no one was there?</h1>
-  <p>Free case studies and classroom materials that teach how geologists, paleontologists, biologists, chemists, and cosmologists reason about the deep past. For grades 6&ndash;12, built on NGSS science practices.</p>
+  <p>Free case studies and classroom materials that teach how geologists, paleontologists, biologists, chemists, and cosmologists reason about the deep past. Case studies for grades 6&ndash;12 and hands-on activities for grades K&ndash;5, built on NGSS science practices.</p>
 </div>
 <div class="rb">{band}</div>
 <div class="mid">

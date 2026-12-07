@@ -35,7 +35,7 @@ li:first-child {{ border-top: 0; }}
 <div class="left">
   <div class="brand">{mark}<div><small>Teaching the</small><b>Historical Sciences</b></div></div>
   <h1>How can we know what happened when no one was there?</h1>
-  <p>Free case studies and classroom materials for grades 6&ndash;12 science.</p>
+  <p>Free case studies, activities, and classroom materials for K&ndash;12 science.</p>
   <div class="url">teachingthehistoricalsciences.com</div>
 </div>
 <div class="right"><ol>{rows}</ol></div>

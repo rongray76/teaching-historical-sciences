@@ -91,7 +91,7 @@ def build(page):
 </div>
 <div class="prose">
   <h2>Why this site exists</h2>
-  <p>Most school science presents one way of knowing: form a hypothesis, run a controlled experiment, repeat. Geology, paleontology, evolutionary biology, and cosmology often work differently. They reconstruct events that happened once, long ago, from the traces those events left behind. When students never see this kind of reasoning, they can come away thinking these sciences are less rigorous. This site is meant to change that, with real cases, printable classroom materials, and practical routines for grades 6&ndash;12.</p>
+  <p>Most school science presents one way of knowing: form a hypothesis, run a controlled experiment, repeat. Geology, paleontology, evolutionary biology, and cosmology often work differently. They reconstruct events that happened once, long ago, from the traces those events left behind. When students never see this kind of reasoning, they can come away thinking these sciences are less rigorous. This site is meant to change that, with real cases, printable classroom materials, and practical routines for grades 6&ndash;12, plus hands-on activities for grades K&ndash;5.</p>
 
   <h2>Who made it</h2>
   <p>Teaching the Historical Sciences was created by Ron Gray, J. Lawrence Walkup Distinguished Professor and Chair of the Department of STEM Education at Northern Arizona University and co-editor of the journal <em>Science Education</em>. Before working in teacher education, Ron taught middle school science. He earned his doctorate at Oregon State University, where he also studied the history and philosophy of science.</p>

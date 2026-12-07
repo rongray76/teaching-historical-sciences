@@ -30,7 +30,7 @@ RESOURCES = [
 
 def _head(title, dek, pdf):
     return f"""<div class="screen-only case-head">
-  <p><a href="{{r}}classroom.html">In the classroom</a></p>
+  <p><a href="{{r}}classroom-6-12.html">In the classroom: grades 6&ndash;12</a></p>
   <h1>{title}</h1>
   <p class="dek">{dek}</p>
   <p class="res-actions"><a class="button" href="{{r}}downloads/{pdf}">Download the PDF</a><a class="button secondary" href="{{r}}downloads/word/{WORD[pdf]}">Word (editable)</a><button type="button" class="print-button" onclick="window.print()">Print this page</button></p>

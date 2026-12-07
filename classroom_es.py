@@ -234,7 +234,7 @@ BY = dict(
 def _head(en_slug, title, dek, pdf):
     en_title = next(t for s, t, *_ in cr.RESOURCES if s == en_slug)
     return f"""<div class="screen-only case-head">
-  <p><a href="{{r}}classroom.html" lang="en">In the classroom</a> &middot; <a href="{{r}}resources/{en_slug}.html" lang="en" hreflang="en">English: {en_title}</a></p>
+  <p><a href="{{r}}classroom-6-12.html" lang="en">In the classroom: grades 6&ndash;12</a> &middot; <a href="{{r}}resources/{en_slug}.html" lang="en" hreflang="en">English: {en_title}</a></p>
   <h1>{title}</h1>
   <p class="dek">{dek}</p>
   <p class="res-actions"><a class="button" href="{{r}}downloads/{pdf}">Descargar el PDF</a><a class="button secondary" href="{{r}}downloads/word/{word_name(pdf)}">Word (editable)</a><button type="button" class="print-button" onclick="window.print()">Imprimir esta p&aacute;gina</button></p>

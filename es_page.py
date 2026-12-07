@@ -1,10 +1,11 @@
 """The Spanish landing page, es/index.html: one door to every Spanish material on the site.
 
-Lists the nine cases (handout PDF and Word, evidence cards), the six classroom sheets,
+Lists the K-5 activity sheets and poster (elementary.es_section), the nine cases (handout PDF and Word, evidence cards), the six classroom sheets,
 the blank templates, and the toolkit poster with the seven strategies.
 Teacher notes, keys and case pages stay in English; each item links to its English page.
 """
 import classroom_es
+import elementary
 import hs_pages
 from students_es import ES
 
@@ -49,18 +50,21 @@ def build(page, finder):
 <div class="case-head">
   <p class="crumb"><a href="{{r}}index.html" hreflang="en">Inicio <span class="es-en">(en ingl&eacute;s)</span></a></p>
   <h1>Materiales en espa&ntilde;ol</h1>
-  <p class="dek">&iquest;C&oacute;mo podemos saber qu&eacute; pas&oacute; cuando nadie estuvo all&iacute; para verlo? Aqu&iacute; est&aacute;n todos los materiales en espa&ntilde;ol del sitio: hojas para estudiantes, tarjetas de evidencia, plantillas y un p&oacute;ster. Son gratuitos para usar y adaptar en clase.</p>
+  <p class="dek">&iquest;C&oacute;mo podemos saber qu&eacute; pas&oacute; cuando nadie estuvo all&iacute; para verlo? Aqu&iacute; est&aacute;n todos los materiales en espa&ntilde;ol del sitio, de kinder a 12.&ordm; grado: hojas para estudiantes, tarjetas de evidencia, plantillas y p&oacute;steres. Son gratuitos para usar y adaptar en clase.</p>
+  <p class="es-jump">Ir a: <a href="#primaria">Primaria (kinder a 5.&ordm; grado)</a> &middot; <a href="#casos">6.&ordm; a 12.&ordm; grado</a></p>
 </div>
 <div class="es-wrap">
 <aside class="callout es-note">
   <p><strong>Para docentes:</strong> aqu&iacute; est&aacute;n los materiales para estudiantes en espa&ntilde;ol. Las notas para el docente, las claves de respuestas, las p&aacute;ginas de los casos y las p&aacute;ginas de las estrategias est&aacute;n en ingl&eacute;s; cada material enlaza a su versi&oacute;n en ingl&eacute;s. La traducci&oacute;n la hizo Claude y todav&iacute;a falta que la revise un docente de ciencias hispanohablante. Las correcciones son bienvenidas en <a href="mailto:ron.gray@nau.edu">ron.gray@nau.edu</a>.</p>
 </aside>
 
-<h2 id="casos">Nueve casos</h2>
+{elementary.es_section()}
+
+<h2 id="casos">6.&ordm; a 12.&ordm; grado: nueve casos</h2>
 <p>Cada caso es un misterio cient&iacute;fico real. La hoja del estudiante (cuatro p&aacute;ginas) presenta la pregunta, las pistas y las explicaciones en competencia; las tarjetas de evidencia se imprimen y se recortan para trabajar en grupos. Los casos van del m&aacute;s reciente al m&aacute;s antiguo.</p>
 <ul class="es-cases">{_cases(finder)}</ul>
 
-<h2 id="estrategias">Siete maneras de razonar sobre el pasado</h2>
+<h2 id="estrategias">6.&ordm; a 12.&ordm; grado: siete maneras de razonar sobre el pasado</h2>
 <div class="es-poster">
   <a href="{{r}}downloads/toolkit-poster-es.pdf"><img src="{{r}}assets/img/toolkit-poster-es-thumb.png" alt="Miniatura del p&oacute;ster con las siete estrategias, cada una con una foto y su pregunta" width="150"></a>
   <div>
@@ -71,12 +75,12 @@ def build(page, finder):
 <ul class="es-strategies">{_strategies()}</ul>
 <p class="es-small">Cada estrategia tiene su propia p&aacute;gina, en ingl&eacute;s.</p>
 
-<h2 id="aula">Hojas para el aula</h2>
+<h2 id="aula">6.&ordm; a 12.&ordm; grado: hojas para el aula</h2>
 <p>Rutinas que funcionan con cualquier caso. Cada hoja tiene versi&oacute;n web, PDF y Word (se abre tambi&eacute;n en Google Docs).</p>
 <ul class="es-sheets">{_sheets()}</ul>
 
-<h2 id="plantillas">Plantillas</h2>
+<h2 id="plantillas">6.&ordm; a 12.&ordm; grado: plantillas</h2>
 <p><a href="{{r}}templates-es.html">Tabla de hip&oacute;tesis en competencia y mapa de convergencia de evidencias</a>, listas para imprimir.</p>
 </div>
 </div>
-""", description="Spanish student materials: case handouts, evidence cards, classroom sheets, templates and the toolkit poster.", lang="es")
+""", description="Spanish student materials for grades K-12: elementary activity sheets, case handouts, evidence cards, classroom sheets, templates and posters.", lang="es")

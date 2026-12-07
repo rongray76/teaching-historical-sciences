@@ -14,7 +14,8 @@ NAV = [
     ("historical-sciences.html", "What are the historical sciences?"),
     ("toolkit.html", "Reasoning toolkit"),
     ("cases/index.html", "Case studies"),
-    ("classroom.html", "In the classroom"),
+    ("classroom.html", "In the classroom", [("classroom.html", "Overview"), ("elementary/index.html", "Grades K&ndash;5"),
+                                            ("classroom-6-12.html", "Grades 6&ndash;12")]),
     ("many-ways.html", "Indigenous knowledge"),
     ("reading.html", "Readings"),
     ("about.html", "About"),
@@ -28,20 +29,25 @@ def page(path, title, body, section=None, description="", lang="en"):
     depth = path.count("/")
     r = "../" * depth
     nav_items = []
-    for href, label in NAV:
+    for href, label, *sub in NAV:
         current = ' aria-current="page"' if href == (section or path) else ""
-        nav_items.append(f'<li><a href="{r}{href}"{current}>{label}</a></li>')
+        if sub:
+            here = ' aria-current="page"'
+            subs = "".join(f'<li><a href="{r}{h}"{here if h == path else ""}>{t}</a></li>' for h, t in sub[0])
+            nav_items.append(f'<li class="has-sub"><a href="{r}{href}"{current}>{label}</a><ul class="sub">{subs}</ul></li>')
+        else:
+            nav_items.append(f'<li><a href="{r}{href}"{current}>{label}</a></li>')
     nav_items.append('<li class="nav-search"><button type="button" class="search-toggle" aria-haspopup="dialog" aria-controls="search-dialog">'
                      '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/>'
                      '<path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Search</button></li>')
     lang_link = (f'<a class="lang-link" href="{r}index.html" hreflang="en" lang="en">English</a>' if path.startswith("es/")
                  else f'<a class="lang-link" href="{r}es/index.html" hreflang="es" lang="es">Espa&ntilde;ol</a>')
-    indexed = not (path.endswith("-cards.html") or path == "404.html" or lang != "en")
+    indexed = not (path.endswith("-cards.html") or path == "404.html" or lang != "en" or "/sheets/" in path)
     from html import escape as _esc
     _url = "https://www.teachingthehistoricalsciences.com/" + ("" if path == "index.html" else path.removesuffix("index.html"))
     if path != "404.html":
         SITEMAP.append(_url)
-    _desc = _esc(description or "Free case studies, a reasoning toolkit, and classroom materials for teaching how scientists reconstruct the past, for grades 6-12.")
+    _desc = _esc(description or "Free case studies, a reasoning toolkit, and classroom materials for teaching how scientists reconstruct the past, for grades K-12.")
     html = f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -189,7 +195,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
   <div class="intro">
     <h1>How can we know what happened when no one was there?</h1>
     <p class="lede">How scientists reconstruct the past from the traces it left behind, and how to teach the reasoning strategies that make it work.</p>
-    <p class="offer">A reasoning toolkit, free case studies, student handouts, printable evidence cards, and classroom templates for <span class="nowrap">grades 6–12</span>.</p>
+    <p class="offer">A reasoning toolkit, free case studies with student handouts and evidence cards for <span class="nowrap">grades 6–12</span>, and hands-on activities for <span class="nowrap">grades K–5</span>.</p>
     <p class="actions"><a class="button" href="{{r}}toolkit.html">Open the reasoning toolkit</a><a class="button secondary" href="{{r}}cases/index.html">Browse the cases</a></p>
     <p class="start-link">New here? <a href="{{r}}start-here.html">Start here</a> for a short path to your first lesson.</p>
     <p>Along the Washington coast stand forests of dead cedar trees, killed all at once when the land suddenly dropped and seawater rushed in. In Japan, records from January 1700 describe a tsunami that arrived with no earthquake felt anywhere nearby. In the cells of every plant and animal are tiny structures with their own DNA, strikingly similar to bacteria.</p>
@@ -227,7 +233,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
     <div class="path">
       <img src="{USGS}thumbnails/image/wardlaw_nmnh.jpg" alt="A scientist showing a drawer of fossil specimens to two students">
       <h2><a href="{{r}}classroom.html">Teach it</a></h2>
-      <p>Classroom routines, NGSS connections, and assessment ideas to help your students reason about the past the way scientists do.</p>
+      <p>Activities for <a href="{{r}}elementary/index.html">grades K&ndash;5</a>, and routines, NGSS connections, and assessment ideas for <a href="{{r}}classroom-6-12.html">grades 6&ndash;12</a>, to help your students reason about the past the way scientists do.</p>
     </div>
   </div>
 </section>
@@ -322,7 +328,7 @@ def _finder():
   <ol class="fgrid">{cards}
   </ol>
   <p class="f-empty" hidden>No case matches all of those. <button type="button" class="f-reset">Clear the filters</button></p>
-  <p class="f-note">Every case includes a student handout, printable evidence cards, and a competing hypotheses chart. Each has one or two spotlight strategies, but most use several more; the case page lists them all.</p>
+  <p class="f-note">Teaching grades K&ndash;5? Several cases have <a href="{{r}}elementary/index.html#activities">hands-on elementary activities</a> built from them. Every case includes a student handout, printable evidence cards, and a competing hypotheses chart. Each has one or two spotlight strategies, but most use several more; the case page lists them all.</p>
   <p class="credit" style="margin-top:0.8rem">Strip images: Grand Canyon walls, USGS; tsunami sand in a Cascadia marsh core, USGS; basalt cliffs of Lower Grand Coulee, NPS/Dunbar; Meteor Crater, D. Roddy, USGS; hip bone of an early whale (USNM 310633), Smithsonian (CC0); K-Pg boundary layer, FHWA; mitochondria, Louisa Howard, Dartmouth Electron Microscope Facility; GISP2 ice core, Anthony Gow, USACE/NOAA; microwave sky, NASA/WMAP Science Team. All public domain except where noted.</p>
 </section>
 <script>

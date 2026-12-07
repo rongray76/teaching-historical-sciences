@@ -181,6 +181,10 @@ def case(page, slug, title, dek, hero, hero_alt, items, body, description, hero_
             items = [(k, v + '<br><a href="#watch">Free videos and podcasts</a>') if k == "Classroom materials" else (k, v) for k, v in items]
     items = list(items)
     items.insert(2, ("Strategy spotlight", case_reasoning.glance_value(slug)))
+    import elementary_content as _ec
+    if slug in _ec.FOR_CASE:
+        items.append(("Teaching K&ndash;5?", "<br>".join(f'<a href="{{r}}elementary/{a}.html">{_ec.ACT[a]["title"]}</a>' for a in _ec.FOR_CASE[slug])
+                      + '<br><span class="also">Hands-on activities built from this case</span>'))
     fig = hero_figure or f'<figure class="case-photo"><img src="{hero}" alt="{hero_alt}">{f"<figcaption>{hero_caption}</figcaption>" if hero_caption else ""}</figure>'
     page(f"cases/{slug}.html", f"{title} | Teaching the Historical Sciences", f"""
 <div class="theme-{slug}">
@@ -243,6 +247,8 @@ def build(page):
     case_bigbang.build(page)
     classroom(page)
     many_ways(page)
+    import elementary
+    elementary.build(page)
 
 
 # ===================================================================== What are
@@ -590,8 +596,9 @@ def classroom(page):
 
     body = f"""
 <div class="case-head">
-  <h1>In the classroom</h1>
-  <p class="dek">Routines, standards, and assessment ideas for bringing historical reasoning into your science classroom.</p>
+  <p class="crumb"><a href="{{r}}classroom.html">In the classroom</a></p>
+  <h1>In the classroom: grades 6&ndash;12</h1>
+  <p class="dek">Routines, standards, and assessment ideas for bringing historical reasoning into your middle and high school science classroom. Teaching younger students? See <a href="{{r}}elementary/index.html">grades K&ndash;5</a>.</p>
 </div>
 <div class="hero-image">
   <img src="{{USGS}}thumbnails/image/Grand%20Canyon%20Rocks_0.jpg" alt="Black-and-white photograph of layered rock in the Grand Canyon">
@@ -675,8 +682,9 @@ def classroom(page):
   <p class="credit">Image credits: Grand Canyon rock layers (banner) and Glen Canyon ripple marks, USGS Geology and Ecology of National Parks. Both public domain.</p>
 </div>
 """
-    page("classroom.html", "In the classroom | Teaching the Historical Sciences", _classroom_menu(body),
-         description="Classroom routines, NGSS connections, and assessment ideas for teaching historical reasoning.")
+    page("classroom-6-12.html", "In the classroom: grades 6–12 | Teaching the Historical Sciences", _classroom_menu(body),
+         section="classroom.html",
+         description="Classroom routines, NGSS connections, and assessment ideas for teaching historical reasoning in grades 6-12.")
 
 
 # ===================================================================== Many ways

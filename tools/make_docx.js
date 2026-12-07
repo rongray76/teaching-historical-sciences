@@ -105,7 +105,8 @@ function render(b, inCell = false) {
     case "image": return image(b, inCell);
     case "table": return table(b);
     case "grid": return grid(b);
-    case "box": return [new Table({ width: { size: TEXTW, type: WidthType.DXA }, columnWidths: [TEXTW], rows: [new TableRow({ height: { value: Math.round(b.h * IN), rule: HeightRule.EXACT }, children: [new TableCell({ width: { size: TEXTW, type: WidthType.DXA }, borders: { top: line(), bottom: line(), left: line(), right: line() }, children: [new Paragraph("")] })] })] }), new Paragraph({ spacing: { after: 60 }, children: [] })];
+    case "box": { const bw = inCell ? render.cellW - 240 : TEXTW; const label = b.label ? [new Paragraph({ children: R(b.label, { size: 17, color: SOFT, font: HEAD }) })] : [new Paragraph("")];
+      return [new Table({ width: { size: bw, type: WidthType.DXA }, columnWidths: [bw], rows: [new TableRow({ height: { value: Math.round(b.h * IN), rule: HeightRule.EXACT }, children: [new TableCell({ width: { size: bw, type: WidthType.DXA }, borders: { top: line(), bottom: line(), left: line(), right: line() }, margins: { top: 60, left: 100 }, children: label })] })] }), new Paragraph({ spacing: { after: 60 }, children: [] })]; }
     case "cut": return [new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 200, after: 200 }, border: { bottom: dashed() }, children: [new TextRun({ text: "cut here", size: 14, color: SOFT, font: HEAD })] })];
     default: throw new Error("unknown block " + b.t);
   }

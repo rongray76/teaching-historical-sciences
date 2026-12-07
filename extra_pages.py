@@ -34,6 +34,7 @@ def start_here(page):
   <p class="dek">New to the site? Here's a short path from your first visit to your first lesson.</p>
 </div>
 <div class="prose">
+  <p class="callout">Teaching grades K&ndash;5? Start with the <a href="{r}elementary/index.html">elementary section</a> instead: short hands-on activities, each with a student sheet in English and Spanish. The steps below are for grades 6&ndash;12.</p>
   <ol class="start-steps">
     <li>
       <h2>Get the big idea <span class="time">10 minutes</span></h2>
@@ -123,6 +124,7 @@ def units(page):
   <ul>
     <li><strong>Short on time?</strong> Use one case's evidence cards for a single class period, or post a Trace of the Month and spend five minutes on it each week.</li>
     <li><strong>Have more time?</strong> Teach a full case over two or three periods with the student handout, then assess with the rubric.</li>
+    <li><strong>Teaching grades K&ndash;5?</strong> See the <a href="{{r}}elementary/index.html">elementary activities</a>, each built from one of these cases, and the <a href="{{r}}elementary/ngss.html">K&ndash;5 NGSS connections</a>.</li>
     <li><strong>Teaching middle school?</strong> Every case except the age of the Earth works in grades 6&ndash;8. The dinosaurs and Big Bang cases are best for grade 8 and up.</li>
     <li><strong>Want students to find the traces themselves?</strong> Finish a unit by having students <a href="{{r}}resources/backyard.html">build a case from their own backyard</a>.</li>
   </ul>
@@ -190,7 +192,7 @@ def professional_learning(page):
 <div class="case-head">
   <p><a href="{r}about.html">About</a></p>
   <h1>Professional learning</h1>
-  <p class="dek">Workshops for science teachers, coaches, and districts on teaching the historical sciences: how scientists reason about the past, and how to bring that reasoning into grades 6&ndash;12 classrooms.</p>
+  <p class="dek">Workshops for science teachers, coaches, and districts on teaching the historical sciences: how scientists reason about the past, and how to bring that reasoning into K&ndash;12 classrooms.</p>
 </div>
 <div class="prose">
   <h2>What a workshop looks like</h2>
@@ -216,10 +218,10 @@ def professional_learning(page):
     <div><h3>Two- or three-day institute</h3><p>Deeper work on the toolkit, assessment, and designing your own local case, with time to plan a unit.</p></div>
     <div><h3>Virtual sessions</h3><p>Shorter online sessions, alone or as follow-up during the school year.</p></div>
   </div>
-  <p>Workshops can be held at your school or district, and adapted for middle school, high school, or mixed groups. They also work well for teacher educators and methods courses preparing new science teachers.</p>
+  <p>Workshops can be held at your school or district, and adapted for elementary, middle school, high school, or mixed groups. They also work well for teacher educators and methods courses preparing new science teachers.</p>
 
   <h2>Who it's for</h2>
-  <p>Science teachers in grades 6&ndash;12, instructional coaches, curriculum specialists, district science leaders, and teacher educators.</p>
+  <p>Science teachers in grades 6&ndash;12, elementary teachers who teach science, instructional coaches, curriculum specialists, district science leaders, and teacher educators.</p>
 
   <h2>Who leads it</h2>
   <p>Workshops are led by Ron Gray, J. Lawrence Walkup Distinguished Professor and Chair of the Department of STEM Education at Northern Arizona University and a former middle school science teacher. His research on the historical sciences in science education is the basis for this site. See <a href="{r}research.html">The research behind this site</a>.</p>
@@ -236,7 +238,7 @@ def professional_learning(page):
     <li><strong>Make it local.</strong> Plan a <a href="{r}resources/backyard.html">backyard case</a> for your community, and decide where historical reasoning fits in your units using <a href="{r}units.html">Fit it into your units</a>.</li>
   </ol>
 </div>
-""", section="about.html", description="Workshops and professional learning on teaching the historical sciences for grades 6-12 science teachers, coaches, and districts, plus a free four-meeting plan for teacher groups.")
+""", section="about.html", description="Workshops and professional learning on teaching the historical sciences for K-12 science teachers, coaches, and districts, plus a free four-meeting plan for teacher groups.")
 
 
 def build(page):
