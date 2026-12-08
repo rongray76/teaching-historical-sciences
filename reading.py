@@ -17,8 +17,8 @@ BOOKS = [
          "A short, readable introduction to Currie's ideas, built around Cretaceous paleontology. A good first Currie book if <em>Rock, Bone, and Ruin</em> feels like a big commitment. The author's preprint is free online.",
          "https://philsci-archive.pitt.edu/16081/", "Free preprint", True),
         ("Currie, A. M. (2026). <em>The science of lost worlds.</em> With illustrations by J. Robins. University of Calgary Press.",
-         "Currie's newest book asks how scientists understand a past that is not just distant but strange, with different creatures, environments, and rules. Told with the help of an illustrated guide, Prof. Ichthy.",
-         "https://press.ucalgary.ca/books/9781773857107/", "Publisher's page", False),
+         "Currie's newest book asks how scientists understand a past that is not just distant but strange, with different creatures, environments, and rules. Told with the help of an illustrated guide, Prof. Ichthy. The publisher offers it free to read, as the full book or chapter by chapter.",
+         "https://ucp.manifoldapp.org/projects/9781773857138/resource-collection/download-by-chapter-b4cd2736-99bf-4757-be7d-c7fd66cf8465", "Free from the publisher", True),
     ]),
     ("More philosophy and history", "", [
         ("Turner, D. (2007). <em>Making prehistory: Historical science and the scientific realism debate.</em> Cambridge University Press.",
