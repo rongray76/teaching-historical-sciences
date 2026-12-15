@@ -41,7 +41,9 @@ def _sheets():
 def _strategies():
     return "".join(
         f'<li><a href="{{r}}toolkit/{s[0]}.html" hreflang="en"><strong>{classroom_es.ES_N[s[0]]}</strong></a>'
-        f'<span>{classroom_es.ES_Q[s[0]]}</span></li>' for s in hs_pages.STRATEGIES)
+        f'<span>{classroom_es.ES_Q[s[0]]}</span>'
+        f'<span class="es-links">P&oacute;ster: <a href="{{r}}downloads/{s[0]}-poster-es.pdf">carta</a> &middot; '
+        f'<a href="{{r}}downloads/{s[0]}-poster-es-11x17.pdf">11&times;17</a></span></li>' for s in hs_pages.STRATEGIES)
 
 
 def build(page, finder):
@@ -73,7 +75,7 @@ def build(page, finder):
   </div>
 </div>
 <ul class="es-strategies">{_strategies()}</ul>
-<p class="es-small">Cada estrategia tiene su propia p&aacute;gina, en ingl&eacute;s.</p>
+<p class="es-small">Cada estrategia tiene su propio p&oacute;ster en espa&ntilde;ol y su propia p&aacute;gina, en ingl&eacute;s.</p>
 
 <h2 id="aula">6.&ordm; a 12.&ordm; grado: hojas para el aula</h2>
 <p>Rutinas que funcionan con cualquier caso. Cada hoja tiene versi&oacute;n web, PDF y Word (se abre tambi&eacute;n en Google Docs).</p>

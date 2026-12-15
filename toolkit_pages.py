@@ -160,8 +160,9 @@ def strategy_page(page, i, s, strategies):
     <a href="{{r}}downloads/{anchor}-poster.pdf"><img src="{{r}}assets/img/posters/{anchor}-poster-thumb.png" alt="Thumbnail of the {name} poster" width="150"></a>
     <div>
       <h2>Put it on your wall</h2>
-      <p>A one-page poster for this strategy: its question, how it works, three cases, sentence starters, and what to watch out for. Print it on letter paper.</p>
-      <p class="res-actions"><a class="button" href="{{r}}downloads/{anchor}-poster.pdf">Poster (letter)</a></p>
+      <p>A one-page poster for this strategy: its question, how it works, three cases, sentence starters, and what to watch out for. Print it on letter paper or as a large 11&times;17 poster.</p>
+      <p class="res-actions"><a class="button" href="{{r}}downloads/{anchor}-poster.pdf">Poster (letter)</a><a class="button secondary" href="{{r}}downloads/{anchor}-poster-11x17.pdf">Poster (11&times;17)</a></p>
+      <p class="res-es"><span lang="es">En espa&ntilde;ol:</span> <a href="{{r}}downloads/{anchor}-poster-es.pdf" hreflang="es">carta</a> &middot; <a href="{{r}}downloads/{anchor}-poster-es-11x17.pdf" hreflang="es">11&times;17</a></p>
     </div>
   </aside>
 
