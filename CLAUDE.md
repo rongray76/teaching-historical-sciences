@@ -17,6 +17,7 @@ Static site for K–12 science teachers (case studies for grades 6–12, activit
 - `python3 make_pdfs.py`: student handouts (`students/*.html` → `downloads/<slug>-student[-es].pdf`). Each must stay 4 pages.
 - `python3 tools/make_resource_pdfs.py`: classroom materials PDFs from `resources/*.html`.
 - `python3 tools/make_word_files.py`: all Word files (`tools/export_docx_data.py` → `tools/make_docx.js`). Some teacher-note text is duplicated in export_docx_data.py.
+- `python3 tools/make_strategy_posters.py`: one-page letter poster per strategy (`downloads/<anchor>-poster.pdf`, thumbs in `assets/img/posters/`), linked from each strategy page and the toolkit hub. Text is shortened from the strategy pages; keep them in step.
 - `python3 tools/make_poster.py`, `make_flyer.py`, `make_share_image.py`, `make_strata.py`: poster PDFs, flyer, social share image, rock-column photo crops.
 - `python3 tools/make_video.py`: the narrated explainer video (not yet on the site; narration audio in `tools/video-narration.m4a`, untracked).
 - Check pages with Playwright screenshots; render Word files with LibreOffice to count pages.

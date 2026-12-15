@@ -156,6 +156,15 @@ def strategy_page(page, i, s, strategies):
   <p>Sentence starters students can use when they reason this way. Post them, or put them on table cards.</p>
   <ul class="sp-stems">{stems}</ul>
 
+  <aside class="poster-callout" id="poster">
+    <a href="{{r}}downloads/{anchor}-poster.pdf"><img src="{{r}}assets/img/posters/{anchor}-poster-thumb.png" alt="Thumbnail of the {name} poster" width="150"></a>
+    <div>
+      <h2>Put it on your wall</h2>
+      <p>A one-page poster for this strategy: its question, how it works, three cases, sentence starters, and what to watch out for. Print it on letter paper.</p>
+      <p class="res-actions"><a class="button" href="{{r}}downloads/{anchor}-poster.pdf">Poster (letter)</a></p>
+    </div>
+  </aside>
+
   <h2>What it looks like</h2>
   <p>Two student answers using this strategy, one just starting out and one stronger.</p>
   <div class="sp-looks">

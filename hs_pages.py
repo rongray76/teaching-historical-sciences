@@ -212,6 +212,7 @@ def toolkit(page):
     import toolkit_pages
     toolkit_pages.build_pages(page, STRATEGIES)
     cards = toolkit_pages.hub_cards(STRATEGIES)
+    singles = " &middot; ".join(f'<a href="{{r}}downloads/{t[0]}-poster.pdf">{t[1]}</a>' for t in STRATEGIES)
 
     dino = table(
         ["Strategy", "How it showed up"],
@@ -245,6 +246,7 @@ def toolkit(page):
       <p>A classroom poster of the seven strategies, each with a photo and its guiding question, in the same order as this page. Print it on letter paper or as a large 11&times;17 poster.</p>
       <p class="res-actions"><a class="button" href="{{r}}downloads/toolkit-poster.pdf">Poster (letter)</a><a class="button secondary" href="{{r}}downloads/toolkit-poster-11x17.pdf">Poster (11&times;17)</a></p>
       <p class="res-es"><span lang="es">En espa&ntilde;ol:</span> <a href="{{r}}downloads/toolkit-poster-es.pdf" hreflang="es">carta</a> &middot; <a href="{{r}}downloads/toolkit-poster-es-11x17.pdf" hreflang="es">11&times;17</a></p>
+      <p class="res-es">One-page posters for each strategy (letter): {singles}</p>
     </div>
   </aside>
 </div>
