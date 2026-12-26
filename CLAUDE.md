@@ -29,6 +29,7 @@ Static site for K–12 science teachers (case studies for grades 6–12, activit
 - `hs_pages.py` (`STRATEGIES`, toolkit hub), `toolkit_pages.py` (strategy pages; `EXTRA`, `LOOKS`, `TITLES`).
 - `cards.py` (evidence cards, templates, EN/ES), `students.py` / `students_es.py` (handouts), `classroom_resources.py` (materials, `RUBRIC`, `BY_RUBRIC`, `TICKETS`), `classroom_es.py` (Spanish sheets, `HYP`, `ES_Q`, `ES_N`), `es_page.py` (/es/ landing page).
 - Grades K–5: `elementary.py` (classroom.html hub, elementary/ pages, sheet and poster pages, `es_section()` for /es/) and `elementary_content.py` (all text: `ACTIVITIES` with EN/ES sheet blocks, `KIDS` kid-language toolkit, `NGSS`, `IMG`). The 6–12 classroom page is `classroom-6-12.html` (pages.py `classroom`). Sheet PDFs come from tools/make_resource_pdfs.py, Word from export_docx_data.py; each main sheet must stay one page (cards on page 2). `tools/make_tracks.py` draws the footprint panels.
+- `phenomena.py` (phenomena.html): `FIELDS` (subject headings), `PHENOMENA` (short entries shown in pop-ups), `CASES` (cards linking to case pages). Its drawings are generated into `assets/img/phenomena/`; swap in a photo by changing an entry's `img`, `alt` and `credit`. When adding a case, add it to `CASES` too.
 - `about.py`, `reading.py`, `method_page.py`, `extra_pages.py` (PD, Start here, units, research).
 - `assets/style.css` (all styles incl. print). Images: `assets/img/`, remote copies in `assets/img/remote/` via `sources.txt` + `manifest.json`; `local_images.py` rewrites URLs at build.
 

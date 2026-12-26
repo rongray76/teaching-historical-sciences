@@ -15,7 +15,7 @@ NAV = [
     ("toolkit.html", "Reasoning toolkit"),
     ("cases/index.html", "Case studies"),
     ("classroom.html", "In the classroom", [("classroom.html", "Overview"), ("elementary/index.html", "Grades K&ndash;5"),
-                                            ("classroom-6-12.html", "Grades 6&ndash;12")]),
+                                            ("classroom-6-12.html", "Grades 6&ndash;12"), ("phenomena.html", "Phenomena")]),
     ("many-ways.html", "Indigenous knowledge"),
     ("reading.html", "Readings"),
     ("about.html", "About"),
@@ -392,6 +392,8 @@ import classroom_resources  # noqa: E402
 classroom_resources.build(page)
 import extra_pages  # noqa: E402
 extra_pages.build(page)
+import phenomena  # noqa: E402
+phenomena.build(page)
 import es_page  # noqa: E402
 es_page.build(page, FINDER)
 

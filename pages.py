@@ -579,7 +579,7 @@ def _classroom_menu(body):
     menu = f"""<nav class="page-menu" aria-label="On this page">
   <p class="pm-label">On this page</p>
   <ul class="pm-main">{items}</ul>
-  <p class="pm-more">Also: <a href="{{r}}start-here.html">Start here</a> &middot; <a href="{{r}}units.html">Fit it into your units</a> &middot; <a href="{{r}}resources/backyard.html">Backyard case</a> &middot; <a href="{{r}}pushback.html">When students push back</a> &middot; <a href="{{r}}scientific-method.html">&ldquo;The scientific method&rdquo;</a></p>
+  <p class="pm-more">Also: <a href="{{r}}start-here.html">Start here</a> &middot; <a href="{{r}}units.html">Fit it into your units</a> &middot; <a href="{{r}}phenomena.html">Phenomena</a> &middot; <a href="{{r}}resources/backyard.html">Backyard case</a> &middot; <a href="{{r}}pushback.html">When students push back</a> &middot; <a href="{{r}}scientific-method.html">&ldquo;The scientific method&rdquo;</a></p>
 </nav>"""
     return body.replace("</div>\n<div class=\"hero-image\">", "</div>\n" + menu + "\n<div class=\"hero-image\">", 1)
 
