@@ -994,7 +994,12 @@ html[lang="es"] .model-round .mr-prompt { min-height: 4.2em; }
 .site-nav .sub a { display: block; padding: 0.35rem 0.9rem; white-space: nowrap; }
 .site-nav .sub a[aria-current="page"] { border-bottom: 0; color: #fff; box-shadow: inset 3px 0 0 #d9c49c; }
 .site-nav li.has-sub:hover > .sub, .site-nav li.has-sub:focus-within > .sub { display: flex; }
-@media (hover: none) { .site-nav li.has-sub:hover > .sub { display: none; } .site-nav li.has-sub > a::after { content: none; } }
+/* Touch screens: a tap adds .open (script in build.py's page template) */
+@media (hover: none) {
+  .site-nav li.has-sub:hover > .sub, .site-nav li.has-sub:focus-within > .sub { display: none; }
+  .site-nav .sub a { padding-top: 0.65rem; padding-bottom: 0.65rem; }
+}
+.site-nav li.has-sub.open > .sub { display: flex; }
 
 /* ---------- In the classroom hub ---------- */
 .level-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem; padding-top: 1rem; padding-bottom: 1.5rem; }
