@@ -18,6 +18,7 @@ NAV = [
                                             ("classroom-6-12.html", "Grades 6&ndash;12"), ("phenomena.html", "Phenomena")]),
     ("many-ways.html", "Indigenous knowledge"),
     ("reading.html", "Readings"),
+    ("books.html", "Books"),
     ("about.html", "About"),
 ]
 
@@ -208,6 +209,7 @@ def _toolkit_band():
 
 TOOLKIT_BAND = _toolkit_band()
 
+import books  # noqa: E402
 page("index.html", "Teaching the Historical Sciences", f"""
 <section class="hero">
   <div class="intro">
@@ -257,6 +259,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
 </section>
 
 
+{books.home_band()}
 <section class="wrap feature">
   <figure>
     <img src="{USGS}thumbnails/image/rdj00001_cp.jpg" alt="Aerial view of Meteor Crater, a large bowl-shaped crater in the Arizona desert">
@@ -279,6 +282,7 @@ page("index.html", "Teaching the Historical Sciences", f"""
 
 <section class="wrap" aria-label="Image credits">
   <p class="credit">Image credits: Trilobite, NPS/Megan Norr (public domain). Mitochondria, Louisa Howard, Dartmouth Electron Microscope Facility (public domain). Fossil collections, USGS (public domain). Meteor Crater, D. Roddy, USGS (public domain).</p>
+  <p class="credit">Book photos: {books.CREDIT}</p>
   <p class="credit">Rock column: Grand Canyon walls, USGS; tsunami sand in a Cascadia marsh core, USGS; basalt cliffs of Lower Grand Coulee, NPS/Dunbar; Meteor Crater, D. Roddy, USGS; hip bone of an early whale (USNM 310633), Smithsonian (CC0); K-Pg boundary layer, FHWA; mitochondria, Louisa Howard, Dartmouth Electron Microscope Facility; GISP2 ice core, Anthony Gow, USACE/NOAA; microwave sky, NASA/WMAP Science Team. All public domain except where noted.</p>
 </section>
 """, description="How scientists reconstruct the past from the traces it left behind, and how to bring that reasoning into science classrooms.")
@@ -400,6 +404,7 @@ import cards  # noqa: E402
 cards.build(page)
 import reading  # noqa: E402
 reading.build(page)
+books.build(page)
 import about  # noqa: E402
 about.build(page)
 import hs_pages  # noqa: E402
