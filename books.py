@@ -23,6 +23,16 @@ MODULES = [
      "A thin, clear slice of ice filled with tiny air bubbles, held between gloved fingers"),
 ]
 
+# NGSS performance expectations, from each chapter's "Module at a Glance" table (same order as MODULES).
+PES = [
+    [("MS-ESS2-2", "geoscience processes at varying time and spatial scales")],
+    [("MS-ESS1-4", "rock strata and Earth&rsquo;s history"), ("MS-ESS2-2", "geoscience processes at varying time and spatial scales")],
+    [("MS-ESS2-3", "fossils, rocks, continental shapes, and sea-floor structures as evidence of past plate motions")],
+    [("MS-LS4-1", "patterns in the fossil record"), ("MS-LS4-2", "anatomical similarities and differences between fossil and living organisms")],
+    [("MS-ESS3-2", "natural hazard data and forecasting future catastrophic events")],
+    [("MS-ESS3-5", "factors that have caused the rise in global temperatures over the past century")],
+]
+
 _L = "https://creativecommons.org/licenses/by/"
 CREDIT = ("Desert crater, NASA Johnson Space Center, ISS074-E-208832 (public domain). Mediterranean, NASA Earth Observatory, Blue Marble Next Generation (public domain). "
           "<i>Mesosaurus</i>, Daderot, Naturhistorisches Museum N&uuml;rnberg (CC0). <i>Tiktaalik</i> cast, James St. John, "
@@ -52,10 +62,11 @@ def home_band():
 
 
 def build(page):
-    def card(m):
+    def card(m, pes):
         spot = ", ".join(f'<a href="{{r}}toolkit/{k}.html">{n}</a>' for k, n in m[2])
-        return f"<li>{_img(m, '{r}')}<h3>{m[0]}</h3><p>{m[1]}</p><p class=\"book-spot\">Spotlight: {spot}</p></li>"
-    cards = "".join(card(m) for m in MODULES)
+        ngss = "; ".join(f"<b>{c}</b> ({d})" for c, d in pes)
+        return f"<li>{_img(m, '{r}')}<h3>{m[0]}</h3><p>{m[1]}</p><p class=\"book-spot\">Spotlight: {spot}</p><p class=\"book-pe\">NGSS: {ngss}</p></li>"
+    cards = "".join(card(m, p) for m, p in zip(MODULES, PES))
     page("books.html", "Books | Teaching the Historical Sciences", f"""
 <div class="book-head">
   <div class="wrap">
