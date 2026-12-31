@@ -47,30 +47,30 @@ STRATEGY = {
 
 # ------------------------------------------------------------------ card sort (cards only; the key stays in English)
 CARDS = [
-    "&iquest;El fertilizante hace que las plantas de frijol crezcan m&aacute;s altas?",
-    "&iquest;La temperatura del agua cambia la rapidez con que se disuelve el az&uacute;car?",
-    "&iquest;Qu&eacute; marca de toallas de papel absorbe m&aacute;s agua?",
-    "&iquest;C&oacute;mo cambia la inclinaci&oacute;n de una rampa la rapidez con que rueda una pelota?",
-    "&iquest;Las cochinillas prefieren lugares h&uacute;medos o lugares secos?",
-    "&iquest;Un medicamento nuevo baja la presi&oacute;n arterial?",
     "&iquest;Qu&eacute; caus&oacute; la desaparici&oacute;n de los dinosaurios?",
-    "&iquest;Cu&aacute;ndo ocurri&oacute; el &uacute;ltimo terremoto gigante en el noroeste del Pac&iacute;fico?",
-    "&iquest;De d&oacute;nde vino la Luna?",
-    "&iquest;Cu&aacute;ndo llegaron las primeras personas a Am&eacute;rica?",
+    "&iquest;La temperatura del agua cambia la rapidez con que se disuelve el az&uacute;car?",
+    "&iquest;C&oacute;mo influye el gas atrapado en lo explosiva que es una erupci&oacute;n de magma?",
     "&iquest;Qu&eacute; edad tiene la Tierra?",
-    "&iquest;De qu&eacute; animales terrestres provienen las ballenas?",
+    "&iquest;Cu&aacute;ndo llegaron las primeras personas a Am&eacute;rica?",
+    "&iquest;Las cochinillas prefieren lugares h&uacute;medos o lugares secos?",
     "&iquest;C&oacute;mo se form&oacute; el Gran Ca&ntilde;&oacute;n?",
-    "&iquest;Se est&aacute; calentando el clima de la Tierra? &iquest;Por qu&eacute;?",
-    "&iquest;Por qu&eacute; algunos volcanes hacen erupci&oacute;n de forma explosiva?",
-    "&iquest;C&oacute;mo viajan los tsunamis a trav&eacute;s de un oc&eacute;ano?",
-    "&iquest;Qu&eacute; form&oacute; el Cr&aacute;ter del Meteoro?",
+    "&iquest;El fertilizante hace que las plantas de frijol crezcan m&aacute;s altas?",
     "&iquest;Pueden las bacterias evolucionar para resistir un antibi&oacute;tico?",
+    "&iquest;Qu&eacute; form&oacute; el Cr&aacute;ter del Meteoro?",
+    "&iquest;C&oacute;mo cambia la inclinaci&oacute;n de una rampa la rapidez con que rueda una pelota?",
+    "&iquest;De d&oacute;nde vino la Luna?",
+    "&iquest;Cu&aacute;ndo ocurri&oacute; el &uacute;ltimo terremoto gigante en el noroeste del Pac&iacute;fico?",
+    "&iquest;C&oacute;mo viajan los tsunamis a trav&eacute;s de un oc&eacute;ano?",
+    "&iquest;Qu&eacute; tan fr&iacute;a era la Tierra durante la &uacute;ltima edad de hielo?",
+    "&iquest;Qu&eacute; marca de toallas de papel absorbe m&aacute;s agua?",
+    "&iquest;Un medicamento nuevo baja la presi&oacute;n arterial?",
+    "&iquest;De qu&eacute; animales terrestres provienen las ballenas?",
 ]
 assert len(CARDS) == len(cr.CARDS)
-PILES = ("Principalmente experimental", "Principalmente hist&oacute;rica", "Ambas")
-CARD_NOTE = ("Recorta por las l&iacute;neas punteadas. Clasifica las preguntas en dos grupos: las que se responden "
-             "<strong>principalmente con experimentos</strong> y las que se responden <strong>principalmente razonando "
-             "a partir de las huellas del pasado</strong>.")
+PILES = ("Experimental", "Hist&oacute;rica")
+CARD_NOTE = ("Recorta por las l&iacute;neas punteadas. Clasifica cada pregunta en uno de dos grupos. "
+             "<strong>Experimental:</strong> pregunta c&oacute;mo funciona algo en general, y podemos ponerlo a prueba con experimentos. "
+             "<strong>Hist&oacute;rica:</strong> pregunta por algo que ocurri&oacute; en el pasado, y la respondemos razonando a partir de las huellas que dej&oacute;.")
 
 # ------------------------------------------------------------------ what traces
 HYP = {  # case slug: (case title, hypothesis)

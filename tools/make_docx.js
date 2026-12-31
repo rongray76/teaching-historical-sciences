@@ -63,7 +63,7 @@ function table(b) {
   const cell = (runs, w, head) => new TableCell({
     width: { size: w, type: WidthType.DXA }, borders,
     shading: head ? { type: ShadingType.CLEAR, fill: "EEF1F0", color: "auto" } : undefined,
-    margins: { top: 60, bottom: 60, left: 90, right: 90 },
+    margins: { top: b.tight ? 30 : 60, bottom: b.tight ? 30 : 60, left: 90, right: 90 },
     children: [new Paragraph({ children: R(runs, { size: sz, font: head ? HEAD : undefined, bold: head }) })],
   });
   const rows = [new TableRow({ tableHeader: true, children: b.head.map((h, i) => cell(h, widths[i], true)) })];

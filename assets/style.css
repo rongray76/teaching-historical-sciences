@@ -748,6 +748,8 @@ aside.callout h3 { margin-top: 0; }
   .template h2 { font-size: 1.35rem; }
   .key-table { font-size: 0.74rem; line-height: 1.22; }
   .key-table td { padding: 0.18rem 0.35rem; }
+  .sort-key td { padding: 0.12rem 0.35rem; }
+  .sort-key td:nth-child(2) { width: 31%; }
   .tom-half { min-height: 4.4in; }
   .ticket { height: 3.85in; box-sizing: border-box; display: flex; flex-direction: column; }
   .ticket .write-lines { flex: 1; height: auto; }
@@ -889,7 +891,7 @@ ol.start-steps h2 { margin-top: 0; font-size: 1.3rem; border: 0; padding: 0; }
 /* Spanish student sheets (classroom_es.py) */
 .res-es { margin: 0.6rem 0 0; font-size: 0.95rem; }
 .es-note { font-size: 0.9rem; color: var(--ink-soft); margin: 0.5rem 0 0; }
-.pile-cards { list-style: none; padding: 0; margin: 0.6rem 0 0.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.pile-cards { list-style: none; padding: 0; margin: 0.6rem 0 0.4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
 .pile-card { border: 1.5px dashed var(--ink-soft); margin: -0.75px; padding: 0.5rem 0.8rem; font-family: var(--font-head); font-weight: 800; font-size: 1rem; text-align: center; background: #f1ece2; }
 @media print {
   html[lang="es"] .q-card { font-size: 0.95rem; min-height: 6.1rem; padding: 0.75rem 0.8rem 0.8rem; }

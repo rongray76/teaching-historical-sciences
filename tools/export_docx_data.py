@@ -136,25 +136,26 @@ for slug in students.STUDENT:
 
 # ------------------------------------------------------------------ card sort
 L = "ABCDEFGHIJKLMNOPQR"
-names = {"E": "Mainly experimental", "H": "Mainly historical", "B": "Both"}
+names = {"E": "Experimental", "H": "Historical"}
 doc("card-sort-historical-or-experimental.docx", "Historical or experimental? A card sort", [
     H1("Historical or experimental? A card sort"),
     H2("How to run it"),
     NUMBERS(["Print the cards (one set per group of three or four) and cut them apart.",
-             "Ask groups to sort the cards into two piles: questions answered <strong>mainly by experiments</strong> and questions answered <strong>mainly by reasoning from traces of the past</strong>. Don't mention a third pile yet.",
-             "Circulate and listen for cards groups argue about. When a group says \"this one is both,\" let them make a third pile.",
-             "Discuss as a class using the questions below, then share the teacher key. The key is a starting point, not the last word. Accept well-argued disagreements."]),
+             "Ask groups to sort every card into one of two piles. <strong>Experimental:</strong> the question asks how something works in general, and we can test it by running trials. <strong>Historical:</strong> the question asks about something that happened in the past, and we answer it by reasoning from the traces it left.",
+             "Circulate and listen for cards groups argue about. If a group says \"this one is both,\" ask: \"Is the question about something that happened, or about how something works?\" Have them choose a pile and give their reason.",
+             "Discuss as a class using the questions below, then share the teacher key. Accept well-argued disagreements."]),
     H3("Discussion questions"),
     BULLETS(["Which card was hardest to place? Why?",
              "What can an experiment do that reasoning from traces can't? What can reasoning from traces do that an experiment can't?",
              "For one historical question, how could scientists test their answer without an experiment? (What traces would they look for?)",
+             "Pick a historical card. How could an experiment help answer it, even though it can't replay the event?",
              "Is a historical question less scientific than an experimental one? What would make an answer to either kind trustworthy?"]),
     P("Good for opening a unit, and for surfacing the common idea that experiments are the only real science.", style="small"),
     BREAK, H2("Question cards"), P("Cut along the dashed lines. One set per group.", style="small"),
     GRID([[P(f"<strong>{L[i]}</strong>", style="small"), P(t, style="card")] for i, (t, _, _) in enumerate(cr.CARDS)], cols=3, minh=1.05),
     BREAK, H2("Teacher key"),
-    P("Many real questions use both kinds of reasoning, and that's the point of the activity. The notes explain the usual placement.", style="small"),
-    TABLE(["", "Question", "Usually", "Why"], [[L[i], t, names[k], n] for i, (t, k, n) in enumerate(cr.CARDS)], [5, 33, 17, 45], small=True),
+    P("Sort by the question, not the tools. Scientists often use experiments to help answer historical questions, but the question is still about the past.", style="small"),
+    dict(TABLE(["", "Question", "Pile", "Why"], [[L[i], t, names[k], n] for i, (t, k, n) in enumerate(cr.CARDS)], [4, 30, 14, 52], small=True), tight=True),
 ])
 
 # ------------------------------------------------------------------ what traces
@@ -265,7 +266,7 @@ def es_doc(i, blocks):
 
 
 es_doc(0, [H1("Preguntas para clasificar"), P(es.CARD_NOTE, style="small"),
-           GRID([[P(f"<strong>{p}</strong>", style="card")] for p in es.PILES], cols=3, minh=0.45),
+           GRID([[P(f"<strong>{p}</strong>", style="card")] for p in es.PILES], cols=2, minh=0.45),
            GRID([[P(f"<strong>{L[i]}</strong>", style="small"), P(t, style="card")] for i, t in enumerate(es.CARDS)], cols=3, minh=1.05)])
 
 W = es.WT

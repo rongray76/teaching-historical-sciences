@@ -55,49 +55,50 @@ def _foot():
 # ------------------------------------------------------------------ card sort
 
 CARDS = [
-    # text, key (E, H, B), teacher note
-    ("Does fertilizer make bean plants grow taller?", "E", "A classic controlled experiment: change one variable, hold the others constant, repeat."),
-    ("Does water temperature change how fast sugar dissolves?", "E", "Easy to test directly, as many times as you like."),
-    ("Which brand of paper towel soaks up the most water?", "E", "A fair test with controlled conditions."),
-    ("How does the steepness of a ramp change how fast a ball rolls?", "E", "Repeatable, with a variable students can change."),
-    ("Do pill bugs prefer damp places or dry places?", "E", "A choice experiment students can run in class."),
-    ("Does a new medicine lower blood pressure?", "E", "Answered with controlled trials that compare patients who get the medicine with patients who don&rsquo;t."),
+    # text, key (E, H), teacher note; order is shuffled on purpose, and classroom_es.CARDS must match it
     ("What caused the dinosaurs to die out?", "H", "A one-time event 66 million years ago. Scientists test explanations with traces: a worldwide layer rich in iridium, shocked quartz, and a buried crater."),
-    ("When did the last giant earthquake strike the Pacific Northwest?", "H", "Answered with ghost forests, buried soils, tree rings, and Japanese tsunami records. See the Cascadia case."),
-    ("Where did the Moon come from?", "H", "No one can replay the Moon&rsquo;s formation. Scientists compare Moon rocks with Earth rocks and use computer models of collisions."),
-    ("When did people first arrive in the Americas?", "H", "Answered from archaeological sites, dated artifacts, ancient DNA, and footprints."),
+    ("Does water temperature change how fast sugar dissolves?", "E", "Easy to test directly, as many times as you like."),
+    ("How does trapped gas change how explosively magma erupts?", "E", "Scientists can vary the gas in melted rock, or in a model, and compare the results."),
     ("How old is the Earth?", "H", "Patterson made careful lab measurements, but the question is about a past event. See the age of the Earth case."),
+    ("When did people first arrive in the Americas?", "H", "Answered from archaeological sites, dated artifacts, ancient DNA, and footprints."),
+    ("Do pill bugs prefer damp places or dry places?", "E", "A choice experiment students can run in class."),
+    ("How did the Grand Canyon form?", "H", "It formed once, over a long history. Geologists also measure how fast rivers erode rock today and use that to reason about the past."),
+    ("Does fertilizer make bean plants grow taller?", "E", "A classic controlled experiment: change one variable, hold the others constant, repeat."),
+    ("Can bacteria evolve to resist an antibiotic?", "E", "Scientists can watch it happen in the lab, generation after generation. Asking how one hospital&rsquo;s outbreak began would be historical."),
+    ("What made Meteor Crater?", "H", "It was a one-time event. Shoemaker&rsquo;s comparison with nuclear test craters helped him read the traces, but the question is about what happened there. See the Meteor Crater case."),
+    ("How does the steepness of a ramp change how fast a ball rolls?", "E", "Repeatable, with a variable students can change."),
+    ("Where did the Moon come from?", "H", "No one can replay the Moon&rsquo;s formation. Scientists compare Moon rocks with Earth rocks and use computer models of collisions."),
+    ("When did the last giant earthquake strike the Pacific Northwest?", "H", "Answered with ghost forests, buried soils, tree rings, and Japanese tsunami records. See the Cascadia case."),
+    ("How do tsunamis travel across an ocean?", "E", "This is about how tsunamis behave in general. Scientists test ideas in wave tanks and with computer models, then check them against real tsunamis. Expect some debate, since no one can run a trial at ocean scale."),
+    ("How cold was Earth during the last ice age?", "H", "No one can rerun the ice age. Scientists use traces such as ice cores, pollen, and ocean sediments. Lab experiments help them read those traces."),
+    ("Which brand of paper towel soaks up the most water?", "E", "A fair test with controlled conditions."),
+    ("Does a new medicine lower blood pressure?", "E", "Answered with controlled trials that compare patients who get the medicine with patients who don&rsquo;t."),
     ("Which land animals did whales come from?", "H", "Answered with fossils, DNA, and anatomy. See the whale case."),
-    ("How did the Grand Canyon form?", "H", "Mostly historical, but geologists also measure how fast rivers erode rock today and use that to reason about the past."),
-    ("Is Earth&rsquo;s climate warming, and why?", "B", "Uses both: measurements and lab physics of greenhouse gases, plus records of past climate from ice cores, tree rings, and ocean sediments."),
-    ("Why do some volcanoes erupt explosively?", "B", "Lab experiments on melted rock and gas, combined with evidence from past eruptions."),
-    ("How do tsunamis travel across an ocean?", "B", "Wave tanks and computer models, plus records of past tsunamis like the Cascadia &ldquo;orphan tsunami.&rdquo;"),
-    ("What made Meteor Crater?", "B", "Mostly historical, but Shoemaker compared it with craters made by test explosions. See the Meteor Crater case."),
-    ("Can bacteria evolve to resist an antibiotic?", "B", "Lab experiments watch it happen over many generations, and hospital records and DNA show how it happened in the past."),
 ]
 
 
 def card_sort(page):
     letters = "ABCDEFGHIJKLMNOPQR"
     cards = "".join(f'<li class="q-card"><span class="q-id">{letters[i]}</span>{t}</li>' for i, (t, _, _) in enumerate(CARDS))
-    names = {"E": "Mainly experimental", "H": "Mainly historical", "B": "Both"}
+    names = {"E": "Experimental", "H": "Historical"}
     key_rows = "".join(f'<tr><td class="kid">{letters[i]}</td><td>{t}</td><td class="kk">{names[k]}</td><td>{n}</td></tr>' for i, (t, k, n) in enumerate(CARDS))
     pdf = RESOURCES[0][2]
     page("resources/card-sort.html", "Historical or experimental? Card sort | Teaching the Historical Sciences", f"""
-{_head("Historical or experimental? A card sort", "Eighteen real scientific questions to cut out and sort. Groups decide which are answered mainly by experiments, which mainly by reasoning from traces of the past, and which need both.", pdf)}
+{_head("Historical or experimental? A card sort", "Eighteen real scientific questions to cut out and sort. Groups decide which are experimental questions and which are historical ones, then defend their choices.", pdf)}
 <section class="template">
   <h2>How to run it</h2>
   <ol class="tpl-steps">
     <li>Print the cards (one set per group of three or four) and cut them apart.</li>
-    <li>Ask groups to sort the cards into two piles: questions answered <strong>mainly by experiments</strong> and questions answered <strong>mainly by reasoning from traces of the past</strong>. Don&rsquo;t mention a third pile yet.</li>
-    <li>Circulate and listen for cards groups argue about. When a group says &ldquo;this one is both,&rdquo; let them make a third pile.</li>
-    <li>Discuss as a class using the questions below, then share the teacher key. The key is a starting point, not the last word. Accept well-argued disagreements.</li>
+    <li>Ask groups to sort every card into one of two piles. <strong>Experimental:</strong> the question asks how something works in general, and we can test it by running trials. <strong>Historical:</strong> the question asks about something that happened in the past, and we answer it by reasoning from the traces it left.</li>
+    <li>Circulate and listen for cards groups argue about. If a group says &ldquo;this one is both,&rdquo; ask: &ldquo;Is the question about something that happened, or about how something works?&rdquo; Have them choose a pile and give their reason.</li>
+    <li>Discuss as a class using the questions below, then share the teacher key. Accept well-argued disagreements.</li>
   </ol>
   <h3>Discussion questions</h3>
   <ul>
     <li>Which card was hardest to place? Why?</li>
     <li>What can an experiment do that reasoning from traces can&rsquo;t? What can reasoning from traces do that an experiment can&rsquo;t?</li>
     <li>For one historical question, how could scientists test their answer without an experiment? (What traces would they look for?)</li>
+    <li>Pick a historical card. How could an experiment help answer it, even though it can&rsquo;t replay the event?</li>
     <li>Is a historical question less scientific than an experimental one? What would make an answer to either kind trustworthy?</li>
   </ul>
   <p class="template-key">Good for opening a unit, and for surfacing the common idea that experiments are the only real science. Pairs with <a href="{{r}}scientific-method.html">What about &ldquo;the scientific method&rdquo;?</a></p>
@@ -111,11 +112,11 @@ def card_sort(page):
 </section>
 <section class="template">
   <h2>Teacher key</h2>
-  <p class="template-key">Many real questions use both kinds of reasoning, and that&rsquo;s the point of the activity. The notes explain the usual placement.</p>
-  <table class="key-table"><thead><tr><th scope="col"></th><th scope="col">Question</th><th scope="col">Usually</th><th scope="col">Why</th></tr></thead><tbody>{key_rows}</tbody></table>
+  <p class="template-key">Sort by the question, not the tools. Scientists often use experiments to help answer historical questions, but the question is still about the past.</p>
+  <table class="key-table sort-key"><thead><tr><th scope="col"></th><th scope="col">Question</th><th scope="col">Pile</th><th scope="col">Why</th></tr></thead><tbody>{key_rows}</tbody></table>
   {_foot()}
 </section>
-""", section="classroom.html", description="A printable card sort: which scientific questions are answered by experiments, which by reasoning from traces of the past, and which need both.")
+""", section="classroom.html", description="A printable card sort: which scientific questions are experimental, and which are historical, answered by reasoning from traces of the past?")
 
 
 # ------------------------------------------------------------------ what traces
